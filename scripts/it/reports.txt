@@ -120,8 +120,8 @@ countries × powers
 = paesi × potenze
 tCO₂e · 11 flows
 = tCO₂e · 11 flussi
-Proof · Nutgraf.studio
-= Bozza · Nutgraf.studio
+We made reports for Afrobarometer, PPC and other companies.
+= Abbiamo realizzato report per Afrobarometer, PPC e altre aziende.
 
 # ---- statement
 Data report design, our flagship service
@@ -194,10 +194,6 @@ Citizen perspectives on a shifting global order.
 = Il punto di vista dei cittadini su un ordine globale che cambia.
 Afrobarometer’s flagship report for 2026 asks how Africans see a world in flux: free trade under the AfCFTA, migration, the great powers, the continent’s voice in global institutions and climate action. Survey data from 38 countries, carried by 38 figures and 4 tables in a single chart system, from a 38-country heatmap to one-page country scorecards.
 = Il report di punta 2026 di Afrobarometer chiede come gli africani vedono un mondo in trasformazione: il libero scambio dell’AfCFTA, le migrazioni, le grandi potenze, la voce del continente nelle istituzioni globali e l’azione per il clima. I dati di un’indagine in 38 paesi, raccontati da 38 figure e 4 tabelle in un unico sistema di grafici, da una heatmap di 38 paesi alle schede paese di una pagina.
-From the colophon:
-= Dal colophon:
-Report design by nutgraf.studio
-= Report design by nutgraf.studio
 Read the report on afrobarometer.org ↗
 = Leggete il report su afrobarometer.org ↗
 Pages
