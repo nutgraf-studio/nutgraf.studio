@@ -86,11 +86,6 @@ type="text/markdown" hreflang="en" href="https://nutgraf.studio/reports/index.ht
 ==
 ?subject=Richiesta%20per%20un%20report
 
-@@ email subjects
-?subject=Live%20report%20enquiry
-==
-?subject=Richiesta%20per%20un%20live%20report
-
 @@ numbers the Italian way, and the helpers the Italian sentences below need
 var fmt = function (n) { return n.toLocaleString('en-GB'); };
 ==

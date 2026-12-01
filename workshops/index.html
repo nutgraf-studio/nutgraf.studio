@@ -776,6 +776,35 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
 }
 
 /* ---------- Buttons (home-page pattern) ---------- */
+/* CTA decode (take 4 of cta-button-options.html): the label runs
+   through figures and settles letter by letter when the button comes
+   into view and on hover; the arrow slides on. Script: "CTA decode". */
+.btn.decode {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+}
+.btn.decode .lbl { display: inline-block; font-variant-numeric: tabular-nums; }
+.btn.decode .u { color: var(--violet); }
+.btn.decode .arr {
+  flex: none;
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: -0.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.btn.decode:hover .arr,
+.btn.decode:focus-visible .arr { transform: translate(3px, -3px); }
+@media (prefers-reduced-motion: reduce) {
+  .btn.decode .arr { transition: none; }
+}
+
 .btn {
   display: inline-block;
   font-weight: 700;
@@ -1092,7 +1121,7 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
       <h1>Teach your team to speak data <em class="fx">fluently.<svg class="fx-underline-svg" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 26 C 70 10, 160 34, 294 16"/></svg></em></h1>
       <p class="hero-sub">Flagship workshops in data research, data design and data storytelling, built around state-of-the-art AI, used well and used safely.</p>
       <div class="hero-actions">
-        <a class="btn" href="#book">Book a workshop</a>
+        <a class="btn decode" href="#book"><span class="lbl">Book a workshop</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg></a>
       </div>
     </div>
     <!-- Tumbling wireframe icosahedron, as in the home page's contact
@@ -1257,7 +1286,7 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
   <div class="wrap reveal">
     <h2>Your next superpower is already <em>in your&nbsp;data.</em></h2>
     <p>Tell us where your team struggles: the research, the visuals or the story. We will shape the modules around it and send a proposal within a week.</p>
-    <a class="btn" href="mailto:hello@nutgraf.studio?subject=Workshop%20booking">Book a workshop</a>
+    <a class="btn decode" href="mailto:hello@nutgraf.studio?subject=Workshop%20booking"><span class="lbl">Book a workshop</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg></a>
   </div>
 </section>
 
@@ -1500,6 +1529,73 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+})();
+
+/* CTA decode: once a CTA button is on screen and has faded in (after
+   the hero's entrance or the section's reveal), and again on hover or
+   focus, its label runs through figures and settles letter by letter.
+   Screen readers get the label from aria-label while it runs. Off
+   under reduced motion. */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var GLYPHS = '0123456789%+#▲';
+  function esc(c) { return c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : c; }
+  function shown(el) {
+    for (var o = 1; el && el.nodeType === 1; el = el.parentNode) o *= parseFloat(getComputedStyle(el).opacity);
+    return o > 0.9;
+  }
+  document.querySelectorAll('.btn.decode').forEach(function (b) {
+    var lbl = b.querySelector('.lbl');
+    if (!lbl) return;
+    var text = lbl.textContent, busy = false;
+    function run() {
+      if (busy) return;
+      busy = true;
+      b.setAttribute('aria-label', text);
+      lbl.setAttribute('aria-hidden', 'true');
+      lbl.style.width = lbl.getBoundingClientRect().width + 'px';
+      lbl.style.whiteSpace = 'nowrap';
+      lbl.style.overflow = 'hidden';
+      var t0 = performance.now(), swap = 0, rnd = [];
+      requestAnimationFrame(function tick(now) {
+        var done = Math.floor((now - t0 - 220) / 32);
+        if (now - swap > 45) {
+          swap = now;
+          rnd = text.split('').map(function () { return GLYPHS.charAt(Math.floor(Math.random() * GLYPHS.length)); });
+        }
+        if (done < text.length) {
+          var html = '';
+          for (var i = 0; i < text.length; i++) {
+            var c = text.charAt(i);
+            html += (i < done || c === ' ') ? esc(c) : '<span class="u">' + rnd[i] + '</span>';
+          }
+          lbl.innerHTML = html;
+          requestAnimationFrame(tick);
+        } else {
+          lbl.textContent = text;
+          lbl.style.width = lbl.style.whiteSpace = lbl.style.overflow = '';
+          lbl.removeAttribute('aria-hidden');
+          b.removeAttribute('aria-label');
+          busy = false;
+        }
+      });
+    }
+    // the first run waits until the button is on screen and faded in
+    // (checked every frame, for up to 8 s)
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      io.disconnect();
+      var start = performance.now();
+      requestAnimationFrame(function wait(now) {
+        if (shown(b)) setTimeout(run, 120);
+        else if (now - start < 8000) requestAnimationFrame(wait);
+      });
+    }, { threshold: 1 });
+    io.observe(b);
+    b.addEventListener('mouseenter', run);
+    b.addEventListener('focus', run);
+  });
 })();
 
 /* Menu drawer (phones): the menu button opens a panel with this page's

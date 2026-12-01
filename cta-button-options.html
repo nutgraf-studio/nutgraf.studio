@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CTA button — eye-candy takes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mint:   #9FF29A;
+  --violet: #7B7BF0;
+  --black:  #0A0A0A;
+  --cream:  #EDE9E1;
+  --white:  #FFFFFF;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Inter", -apple-system, sans-serif;
+  background: var(--cream);
+  color: var(--black);
+  padding: 3rem 1.5rem 5rem;
+}
+h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 900;
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+.sub { text-align: center; opacity: 0.7; margin: 0 auto 3rem; font-size: 0.95rem; max-width: 46rem; line-height: 1.5; }
+
+.opt {
+  max-width: 80rem;
+  margin: 0 auto 2rem;
+  background: var(--white);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgba(10,10,10,0.08);
+}
+.opt-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1rem; margin-bottom: 0.25rem; }
+.opt h2 { font-family: "Fraunces", Georgia, serif; font-size: 1.25rem; line-height: 1.25; }
+.opt h2 span {
+  display: inline-block;
+  background: var(--violet);
+  color: var(--white);
+  font-family: "Inter", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.1rem 0.55rem;
+  margin-right: 0.4rem;
+  vertical-align: 2px;
+}
+.opt > p { font-size: 0.875rem; line-height: 1.5; opacity: 0.75; max-width: 52rem; margin-bottom: 1rem; }
+.replay {
+  margin-left: auto;
+  font: 600 0.8125rem/1 "Inter", sans-serif;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid rgba(10,10,10,0.2);
+  border-radius: 999px;
+  background: var(--white);
+  cursor: pointer;
+}
+.replay:hover { background: var(--cream); }
+
+.tiles { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+.tile {
+  position: relative;
+  min-height: 11.5rem;
+  display: grid;
+  place-items: center;
+  padding: 2.75rem 2rem 2.25rem;
+  border-radius: 0.375rem;
+  overflow: hidden;
+  /* the hard shadow on hover, as on the page this background belongs to */
+  --sh: var(--violet);
+}
+.tile .where {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.tile.mint   { background: var(--mint); }
+.tile.violet { background: var(--violet); --sh: var(--mint); }
+.tile.violet .where { color: var(--white); opacity: 0.85; }
+.tile.black  { background: var(--black); }
+.tile.black .where { color: var(--cream); }
+.tile.cream  {
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 23px, rgba(10, 10, 10, 0.045) 23px 24px),
+    var(--cream);
+}
+/* phones: the home page stacks the button full width, up to 22rem */
+.tile.phone { background: var(--mint); justify-items: stretch; }
+.tile.phone .btn { width: 100%; max-width: 22rem; justify-self: center; justify-content: center; }
+
+/* ============================================================
+   The site's button as it is today
+   ============================================================ */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1;
+  text-decoration: none;
+  padding: 0.9375rem 1.5rem;
+  border: 2px solid var(--black);
+  background: var(--black);
+  color: var(--mint);
+  white-space: nowrap;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn:hover, .btn:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--sh);
+}
+.btn-mint { background: var(--mint); border-color: var(--mint); color: var(--black); }
+
+/* ============================================================
+   1. Live chart: a four-bar chart in the button, breathing like a
+   live feed. It grows in when the button comes into view; on hover
+   or focus the bars line up into a rising staircase.
+   ============================================================ */
+.t1 .spark {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 1.05em;
+  margin-left: -0.125rem;
+}
+.t1 .spark i {
+  display: block;
+  width: 3px;
+  height: 100%;
+  background: currentColor;
+  transform-origin: 50% 100%;
+  /* the grow-in runs on `scale`, the breathing on `transform`, so
+     hovering stops the breathing without replaying the grow-in */
+  scale: 1 0;
+  transform: scaleY(var(--h));
+  transition:
+    scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d),
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.t1 .spark i:nth-child(1) { --h: 0.45; --h2: 0.8;  --s: 0.3;  --d: 0s;    --b: 0s; }
+.t1 .spark i:nth-child(2) { --h: 0.8;  --h2: 0.4;  --s: 0.55; --d: 0.07s; --b: 0.5s; }
+.t1 .spark i:nth-child(3) { --h: 0.35; --h2: 0.95; --s: 0.8;  --d: 0.14s; --b: 0.25s; }
+.t1 .spark i:nth-child(4) { --h: 0.65; --h2: 0.3;  --s: 1;    --d: 0.21s; --b: 0.75s; }
+/* the delay lets the bars ease back from the staircase before the
+   breathing picks up again */
+.go .t1 .spark i {
+  scale: 1 1;
+  animation: t1-breathe 2.2s ease-in-out calc(0.3s + var(--b)) infinite;
+}
+.go .t1:hover .spark i, .go .t1:focus-visible .spark i {
+  animation: none;
+  transform: scaleY(var(--s));
+}
+@keyframes t1-breathe { 0%, 100% { transform: scaleY(var(--h)); } 50% { transform: scaleY(var(--h2)); } }
+.noanim * { transition: none !important; }
+
+/* ============================================================
+   2. Talk badge: a round sticker on the button's corner, the same
+   family as the film badge on Exhibitions. It stamps on when the
+   button comes into view and turns slowly; on hover its arrow
+   points the way.
+   ============================================================ */
+.t2-wrap { position: relative; display: inline-flex; }
+.tile.phone .t2-wrap { width: 100%; max-width: 22rem; justify-self: center; }
+.t2-badge {
+  position: absolute;
+  right: -2.75rem;
+  top: -2.6rem;
+  width: 4.25rem;
+  height: 4.25rem;
+  pointer-events: none;
+  color: var(--bfg, var(--black));
+  opacity: 0;
+}
+/* phones: the button is full width, so the badge sits on top of it
+   instead of hanging off the side */
+.tile.phone .t2-badge { right: -0.5rem; top: -2.9rem; width: 3.75rem; height: 3.75rem; }
+.t2-badge svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.t2-badge .disc { fill: var(--bbg, var(--mint)); stroke: var(--black); stroke-width: 2.5; }
+.t2-badge .ring { transform-origin: 50px 50px; animation: t2-spin 16s linear infinite; }
+.t2-badge text {
+  fill: currentColor;
+  font: 700 11.5px/1 "Inter", sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.t2-badge .arr {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-origin: 50px 50px;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.t2-wrap:hover .arr, .t2-wrap:focus-within .arr { transform: translate(4px, -4px); }
+.go .t2-badge { animation: t2-stamp 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) 0.25s both; }
+@keyframes t2-stamp {
+  from { opacity: 0; transform: scale(1.9) rotate(-35deg); }
+  60%  { opacity: 1; }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes t2-spin { to { transform: rotate(360deg); } }
+.tile.mint   .t2-badge, .tile.phone .t2-badge { --bbg: var(--violet); --bfg: var(--white); }
+.tile.violet .t2-badge { --bbg: var(--mint); }
+.tile.black  .t2-badge { --bbg: var(--violet); --bfg: var(--white); }
+.tile.black  .t2-badge .disc { stroke: var(--violet); }
+.tile.cream  .t2-badge { --bbg: var(--mint); }
+
+/* ============================================================
+   3. Data dots: points fly in from all over and file into a
+   dotted frame around the button, then keep moving round it like
+   a live feed. On hover the feed speeds up. Drawn by the script.
+   ============================================================ */
+.t3 .dots {
+  position: absolute;
+  inset: -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 24px);
+  overflow: visible;
+  pointer-events: none;
+}
+.t3 .dots circle { fill: var(--dot, var(--violet)); }
+.tile.violet .t3 { --dot: var(--mint); }
+.tile.black  .t3 { --dot: var(--mint); }
+.tile.cream  .t3 { --dot: var(--violet); }
+
+/* ============================================================
+   4. Decode: the label runs through figures and resolves letter
+   by letter, the way a chart's numbers settle. It plays when the
+   button comes into view and again on hover; the arrow slides on.
+   ============================================================ */
+.t4 .lbl { display: inline-block; font-variant-numeric: tabular-nums; }
+.t4 .u { color: var(--violet); }
+.btn-mint.t4 .u { color: var(--violet); }
+.t4 .arr {
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: -0.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.t4:hover .arr, .t4:focus-visible .arr { transform: translate(3px, -3px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .t2-badge .arr, .t4 .arr { transition: none; }
+  .t1 .spark i { scale: 1 1; transition: none; }
+  .go .t1 .spark i { animation: none; transform: scaleY(var(--s)); }
+  .t2-badge { opacity: 1; }
+  .go .t2-badge, .t2-badge .ring { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><path id="t2-circle" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs>
+</svg>
+
+<h1>CTA button — eye-candy takes</h1>
+<p class="sub">One lead button per page now. Each take is shown on the backgrounds that button sits on: the home page's mint contact section, the violet Workshops hero and every closing section, the black Exhibitions hero and the Reports hero. Hover or tab to a button; <b>Replay</b> runs the entrance again. Phones have no hover, so every take also moves on its own once the button is on screen.</p>
+
+<template id="tiles">
+  <div class="tiles">
+    <div class="tile mint"><span class="where">Home · contact</span><a class="btn btn-solid" href="#">Email the studio</a></div>
+    <div class="tile violet"><span class="where">Workshops hero · every closing section</span><a class="btn" href="#">Book a workshop</a></div>
+    <div class="tile black"><span class="where">Exhibitions hero</span><a class="btn btn-mint" href="#">Plan an exhibition</a></div>
+    <div class="tile cream"><span class="where">Reports hero</span><a class="btn" href="#">Commission a report</a></div>
+    <div class="tile phone"><span class="where">Phone width, stacked</span><a class="btn btn-solid" href="#">Email the studio</a></div>
+  </div>
+</template>
+
+<article class="opt" data-take="1">
+  <div class="opt-head"><h2><span>1</span>Live chart</h2><button class="replay" type="button">Replay</button></div>
+  <p>A small four-bar chart before the label, breathing like a live feed. It grows in when the button comes into view; on hover the bars line up into a rising staircase. The quietest of the four: it says “data” without saying a word.</p>
+</article>
+
+<article class="opt" data-take="2">
+  <div class="opt-head"><h2><span>2</span>Talk badge</h2><button class="replay" type="button">Replay</button></div>
+  <p>A round sticker on the button’s corner, from the same family as the film badge on Exhibitions, reading “Let’s talk”. It stamps on when the button comes into view and turns slowly; on hover its arrow points the way. The loudest of the four.</p>
+</article>
+
+<article class="opt" data-take="3">
+  <div class="opt-head"><h2><span>3</span>Data dots</h2><button class="replay" type="button">Replay</button></div>
+  <p>Data points fly in from all over and file into a dotted frame around the button, like the dots sorting into a chart in the Workshops hero, then keep moving round it. On hover the feed speeds up.</p>
+</article>
+
+<article class="opt" data-take="4">
+  <div class="opt-head"><h2><span>4</span>Decode</h2><button class="replay" type="button">Replay</button></div>
+  <p>The label runs through figures and settles letter by letter, the way a chart’s numbers land, then an arrow slides on. It plays when the button comes into view and again on hover; screen readers only ever hear the label.</p>
+</article>
+
+<article class="opt" data-take="0">
+  <div class="opt-head"><h2>Before</h2></div>
+  <p>The button as it is on the site today: a hard shadow on hover, nothing at rest.</p>
+</article>
+
+<script>
+var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var tpl = document.getElementById('tiles');
+
+/* each take gets its own copy of the five tiles, then its markup */
+document.querySelectorAll('.opt').forEach(function (opt) {
+  var take = opt.getAttribute('data-take');
+  opt.appendChild(tpl.content.cloneNode(true));
+  opt.querySelectorAll('.btn').forEach(function (b) {
+    b.addEventListener('click', function (e) { e.preventDefault(); });
+    if (take === '1') {
+      b.classList.add('t1');
+      b.insertAdjacentHTML('afterbegin', '<span class="spark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>');
+    }
+    if (take === '2') {
+      var wrap = document.createElement('span');
+      wrap.className = 't2-wrap';
+      b.parentNode.insertBefore(wrap, b);
+      wrap.appendChild(b);
+      wrap.insertAdjacentHTML('beforeend',
+        '<span class="t2-badge" aria-hidden="true"><svg viewBox="0 0 100 100">' +
+        '<circle class="disc" cx="50" cy="50" r="48"/>' +
+        '<g class="ring"><text><textPath href="#t2-circle" textLength="224" lengthAdjust="spacing">Let’s talk · Let’s talk · Let’s talk ·</textPath></text></g>' +
+        '<path class="arr" d="M41 59 59 41M46 41h13v13"/></svg></span>');
+    }
+    if (take === '3') { b.classList.add('t3'); dots(b); }
+    if (take === '4') { b.classList.add('t4'); decode(b); }
+  });
+});
+
+/* entrance: once the tile is on screen (Replay runs it again) */
+var io = new IntersectionObserver(function (entries) {
+  entries.forEach(function (e) {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('go');
+    e.target.dispatchEvent(new Event('enter'));
+    io.unobserve(e.target);
+  });
+}, { threshold: 0.6 });
+document.querySelectorAll('.tile').forEach(function (t) { io.observe(t); });
+document.querySelectorAll('.replay').forEach(function (r) {
+  r.addEventListener('click', function () {
+    r.closest('.opt').querySelectorAll('.tile').forEach(function (t) {
+      t.classList.remove('go');
+      t.classList.add('noanim');
+      void t.offsetWidth;
+      t.classList.remove('noanim');
+      t.classList.add('go');
+      t.dispatchEvent(new Event('enter'));
+    });
+  });
+});
+
+/* ---------- 3. Data dots ---------- */
+function dots(b) {
+  var NS = 'http://www.w3.org/2000/svg', PAD = 12, OUT = 6, GAP = 10;
+  var svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'dots');
+  svg.setAttribute('aria-hidden', 'true');
+  b.appendChild(svg);
+  var tile = b.closest('.tile');
+  var pts = [], w, h, per, n, shift = 0, speed = 14, target = 14, start = 0, running = false, last = 0;
+
+  function layout() {
+    w = b.offsetWidth; h = b.offsetHeight;
+    var W = w + 2 * OUT, H = h + 2 * OUT;
+    per = 2 * (W + H);
+    n = Math.round(per / GAP);
+    while (pts.length < n) {
+      var c = document.createElementNS(NS, 'circle');
+      c.setAttribute('r', 2.1);
+      svg.appendChild(c);
+      pts.push({ el: c });
+    }
+    while (pts.length > n) svg.removeChild(pts.pop().el);
+  }
+  /* a point at distance d along the frame, clockwise from top left */
+  function at(d) {
+    var W = w + 2 * OUT, H = h + 2 * OUT, x0 = PAD - OUT, y0 = PAD - OUT;
+    d = ((d % per) + per) % per;
+    if (d < W) return [x0 + d, y0];
+    d -= W; if (d < H) return [x0 + W, y0 + d];
+    d -= H; if (d < W) return [x0 + W - d, y0 + H];
+    d -= W; return [x0, y0 + H - d];
+  }
+  function scatter() {
+    pts.forEach(function (p) {
+      var a = Math.random() * Math.PI * 2, r = 60 + Math.random() * 110;
+      p.sx = PAD + w / 2 + Math.cos(a) * r * 1.4;
+      p.sy = PAD + h / 2 + Math.sin(a) * r * 0.6;
+      p.delay = Math.random() * 500;
+    });
+  }
+  function ease(t) { return 1 - Math.pow(1 - t, 3); }
+  function frame(now) {
+    var dt = last ? Math.min(now - last, 50) / 1000 : 0;
+    last = now;
+    speed += (target - speed) * Math.min(1, dt * 6);
+    shift += speed * dt;
+    var all = true;
+    pts.forEach(function (p, i) {
+      var q = at(i * per / n + shift);
+      var t = reduce ? 1 : Math.max(0, Math.min(1, (now - start - p.delay) / 700));
+      if (t < 1) all = false;
+      var k = ease(t);
+      p.el.setAttribute('cx', (p.sx + (q[0] - p.sx) * k).toFixed(1));
+      p.el.setAttribute('cy', (p.sy + (q[1] - p.sy) * k).toFixed(1));
+      p.el.setAttribute('opacity', Math.min(1, t * 3).toFixed(2));
+    });
+    if (reduce && all) { running = false; return; }
+    requestAnimationFrame(frame);
+  }
+  layout();
+  pts.forEach(function (p) { p.el.setAttribute('opacity', 0); });
+  tile.addEventListener('enter', function () {
+    layout(); scatter();
+    start = performance.now();
+    if (!running) { running = true; last = 0; requestAnimationFrame(frame); }
+  });
+  b.addEventListener('mouseenter', function () { target = 60; });
+  b.addEventListener('mouseleave', function () { target = 14; });
+  b.addEventListener('focus', function () { target = 60; });
+  b.addEventListener('blur', function () { target = 14; });
+  window.addEventListener('resize', layout);
+}
+
+/* ---------- 4. Decode ---------- */
+function decode(b) {
+  var text = b.textContent.trim();
+  b.setAttribute('aria-label', text);
+  b.textContent = '';
+  var lbl = document.createElement('span');
+  lbl.className = 'lbl';
+  lbl.setAttribute('aria-hidden', 'true');
+  lbl.textContent = text;
+  b.appendChild(lbl);
+  b.insertAdjacentHTML('beforeend', '<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg>');
+  var tile = b.closest('.tile');
+  var GLYPHS = '0123456789%+#▲';
+  var busy = false;
+  function run() {
+    if (busy || reduce) return;
+    busy = true;
+    var wd = lbl.getBoundingClientRect().width;
+    lbl.style.width = wd + 'px';
+    lbl.style.whiteSpace = 'nowrap';
+    lbl.style.overflow = 'hidden';
+    var t0 = performance.now(), STEP = 32, LEAD = 220, lastSwap = 0, rnd = [];
+    function tick(now) {
+      var el = now - t0, done = Math.floor((el - LEAD) / STEP);
+      if (now - lastSwap > 45) {
+        lastSwap = now;
+        rnd = text.split('').map(function () { return GLYPHS[Math.floor(Math.random() * GLYPHS.length)]; });
+      }
+      var html = '';
+      for (var i = 0; i < text.length; i++) {
+        var ch = text[i];
+        if (i < done || ch === ' ') html += ch === ' ' ? ' ' : ch.replace('&', '&amp;');
+        else html += '<span class="u">' + rnd[i] + '</span>';
+      }
+      lbl.innerHTML = html;
+      if (done < text.length) requestAnimationFrame(tick);
+      else {
+        lbl.textContent = text;
+        lbl.style.width = lbl.style.whiteSpace = lbl.style.overflow = '';
+        busy = false;
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  tile.addEventListener('enter', run);
+  b.addEventListener('mouseenter', run);
+  b.addEventListener('focus', run);
+}
+</script>
+</body>
+</html>

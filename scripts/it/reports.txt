@@ -708,8 +708,6 @@ Got a report full of numbers?
 = Avete un report pieno di numeri?
 State-of-the-art data design, bespoke craft, every number checked. A brief, a dataset or last year’s PDF is all we need to start.
 = Data design all’avanguardia, lavoro su misura, ogni numero verificato. Per iniziare ci bastano un brief, un dataset o il PDF dell’anno scorso.
-Ask about live reports
-= Chiedeteci dei live report
 Report pages
 = Pagine dei report
 Close page
