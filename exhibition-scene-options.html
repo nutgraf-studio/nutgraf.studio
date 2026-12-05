@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home · Exhibitions scene options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mint:   #9FF29A;
+  --violet: #7B7BF0;
+  --black:  #0A0A0A;
+  --cream:  #EDE9E1;
+  --white:  #FFFFFF;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --max-w: 72rem;
+  --pad: 1.5rem;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--black);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+  padding: 3rem 0 5rem;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; }
+.wrap { max-width: var(--max-w); margin-inline: auto; padding-inline: var(--pad); }
+
+/* ---------- options-page chrome ---------- */
+.page-head { max-width: 46rem; margin: 0 auto 3rem; padding-inline: var(--pad); text-align: center; }
+.page-head h1 { font-size: 2rem; margin-bottom: 0.6rem; }
+.sub { font-size: 0.95rem; line-height: 1.5; opacity: 0.75; }
+.opt { margin-bottom: 4rem; }
+.opt-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; margin-bottom: 0.4rem; }
+.opt-head h2 { font-size: 1.5rem; display: flex; align-items: center; gap: 0.6rem; }
+.opt-head h2 span {
+  display: inline-grid; place-items: center; min-width: 2.4rem; height: 1.75rem; padding: 0 0.5rem;
+  background: var(--black); color: var(--mint); font-size: 0.95rem;
+}
+.opt-ctl { display: flex; align-items: center; gap: 0.75rem; }
+.opt-ctl input { width: 11rem; accent-color: var(--violet); }
+.replay {
+  font: 700 0.8125rem var(--font-body); letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 0.45rem 0.9rem; border: 2px solid var(--black); background: var(--white); cursor: pointer;
+}
+.replay:hover, .replay:focus-visible { background: var(--mint); }
+.opt-desc { max-width: 46rem; font-size: 0.95rem; line-height: 1.55; opacity: 0.8; margin-bottom: 1.25rem; }
+
+/* ---------- the card, as in index.html (Exhibitions is the third, odd card: scene on the left) ---------- */
+.service-list { display: grid; gap: 1.5rem; }
+.service-card { display: grid; border: 2px solid var(--black); background: var(--white); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.service-card:hover { transform: translateY(-4px); box-shadow: 6px 6px 0 var(--black); }
+.svc-stage { position: relative; width: 100%; aspect-ratio: 7 / 5; max-height: 25rem; border-bottom: 2px solid var(--black); overflow: hidden; }
+.svc-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.svc-body { display: flex; flex-direction: column; align-items: flex-start; padding: 1.75rem 1.5rem 2rem; }
+.svc-label { display: flex; align-items: center; gap: 0.625rem; font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 1rem; }
+.svc-num { display: inline-grid; place-items: center; min-width: 2.125rem; height: 1.625rem; background: var(--black); color: var(--mint); font-family: var(--font-display); font-size: 0.875rem; font-weight: 900; letter-spacing: 0; }
+.svc-body h3 { font-size: clamp(1.625rem, 3.2vw, 2.25rem); max-width: 16ch; margin-bottom: 0.875rem; }
+.svc-body > p { max-width: 34rem; }
+.svc-spec { width: 100%; margin: 1.5rem 0 1.75rem; border-top: 2px solid var(--black); }
+.svc-spec div { display: grid; gap: 0.125rem; padding-block: 0.625rem; border-bottom: 1px solid rgba(10, 10, 10, 0.18); }
+.svc-spec dt { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; }
+.svc-spec dd { font-size: 0.9375rem; line-height: 1.5; }
+@media (min-width: 420px) {
+  .svc-spec div { grid-template-columns: 6.5rem 1fr; gap: 1rem; }
+  .svc-spec dt { padding-top: 0.2rem; }
+}
+.svc-link { display: inline-flex; align-items: center; font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--black); padding-bottom: 1px; }
+.svc-link:hover, .svc-link:focus-visible { background: var(--mint); }
+.svc-link .arr { width: 0.7em; height: 0.7em; margin-left: 0.4em; fill: none; stroke: var(--violet); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.svc-link:hover .arr, .svc-link:focus-visible .arr { transform: translate(2px, -2px); }
+@media (min-width: 960px) {
+  .service-card { grid-template-columns: 1.1fr 1fr; }
+  .svc-stage { aspect-ratio: auto; max-height: none; min-height: 26rem; border-bottom: 0; border-right: 2px solid var(--black); }
+  .svc-body { justify-content: center; padding: 2.5rem 2.75rem; }
+}
+.service-card.in:not(.svc-live) svg * { animation-play-state: paused; }
+
+/* ================= Was: Night gallery (copied from index.html) ================= */
+.svc-exhibitions .svc-stage { background: var(--black); }
+.ex-floor { fill: none; stroke: rgba(237, 233, 225, 0.13); stroke-width: 1; }
+.ex-shadow { fill: rgba(123, 123, 240, 0.4); }
+.ex-wire { fill: none; stroke: rgba(237, 233, 225, 0.6); stroke-width: 1; opacity: 0; }
+.ex-wire circle { stroke-dasharray: 3 5; }
+.ex-shard { fill: var(--mint); stroke: var(--black); stroke-width: 5; stroke-miterlimit: 10; }
+@media (prefers-reduced-motion: no-preference) {
+  .ex-in, .ex-shard, .ex-shadow { transform-box: fill-box; transform-origin: center; }
+  .service-card.in .ex-glow { animation: svc-fade 1.2s ease-out 0.1s both, ex-glow 6s ease-in-out 1.4s infinite; }
+  .service-card.in .ex-floor { animation: svc-fade 1s ease-out 0.2s both; }
+  .service-card.in .ex-in { animation: ex-in 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.3s + var(--i) * 0.08s) both; }
+  .service-card.in .ex-shard { animation: ex-open 12s cubic-bezier(0.65, 0, 0.35, 1) 2s infinite both; }
+  .service-card.in .ex-shadow { animation: ex-shadow 12s cubic-bezier(0.65, 0, 0.35, 1) 2s infinite both; }
+  .service-card.in .ex-wire { animation: ex-wire 12s ease-in-out 2s infinite both; }
+  .service-card.in .ex-bob { animation: ex-bob 6s ease-in-out 1.5s infinite; }
+}
+@keyframes svc-fade { from { opacity: 0; } }
+@keyframes ex-in {
+  from { transform: translate(calc(var(--ux) * 150px), calc(var(--uy) * 150px)) rotate(calc(var(--s) * 30deg)); opacity: 0; }
+}
+@keyframes ex-open {
+  0%, 18%   { transform: none; }
+  34%, 66%  { transform: translate(calc(var(--ux) * 64px), calc(var(--uy) * 64px)) rotate(calc(var(--s) * 9deg)); }
+  82%, 100% { transform: none; }
+}
+@keyframes ex-shadow {
+  0%, 18%, 82%, 100% { transform: none; }
+  34%, 66% { transform: scale(1.55, 1.2); opacity: 0.6; }
+}
+@keyframes ex-wire {
+  0%, 24%, 74%, 100% { opacity: 0; }
+  36%, 62% { opacity: 1; }
+}
+@keyframes ex-bob { 50% { transform: translateY(-8px); } }
+@keyframes ex-glow { 50% { opacity: 0.7; } }
+
+/* ================= A: Daylight ================= */
+/* The live motion, re-lit: cream wall, a slightly darker floor with a
+   black skirting line, a white pool of light where the violet spot was.
+   The shards keep the mint but trade the 5px black seams (which only
+   read as seams on black) for a 2px outline, as on the Reports cubes. */
+.svc-a .svc-stage { background: var(--cream); }
+.dl-ground { fill: rgba(10, 10, 10, 0.05); }
+.dl-floor { fill: none; stroke: rgba(10, 10, 10, 0.11); stroke-width: 1; }
+.dl-skirt { fill: none; stroke: var(--black); stroke-width: 1.5; }
+.dl-shadow { fill: rgba(10, 10, 10, 0.12); }
+.dl-wire { fill: none; stroke: rgba(10, 10, 10, 0.55); stroke-width: 1.2; opacity: 0; }
+.dl-wire circle { stroke-dasharray: 3 5; }
+.dl-shard { fill: var(--mint); stroke: var(--black); stroke-width: 2.75; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .dl-in, .dl-shard, .dl-shadow { transform-box: fill-box; transform-origin: center; }
+  .service-card.in .dl-glow { animation: svc-fade 1.2s ease-out 0.1s both, dl-glow 6s ease-in-out 1.4s infinite; }
+  .service-card.in .dl-floor, .service-card.in .dl-ground { animation: svc-fade 1s ease-out 0.2s both; }
+  .service-card.in .dl-in { animation: ex-in 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.3s + var(--i) * 0.08s) both; }
+  .service-card.in .dl-shard { animation: ex-open 12s cubic-bezier(0.65, 0, 0.35, 1) 2s infinite both; }
+  .service-card.in .dl-shadow { animation: dl-shadow 12s cubic-bezier(0.65, 0, 0.35, 1) 2s infinite both; }
+  .service-card.in .dl-wire { animation: ex-wire 12s ease-in-out 2s infinite both; }
+  .service-card.in .dl-bob { animation: ex-bob 6s ease-in-out 1.5s infinite; }
+}
+@keyframes dl-shadow {
+  0%, 18%, 82%, 100% { transform: none; }
+  34%, 66% { transform: scale(1.55, 1.2); opacity: 0.55; }
+}
+@keyframes dl-glow { 50% { opacity: 0.75; } }
+
+/* ================= B: Opening ================= */
+/* Rest frame: three panels on the wall, charts complete, four visitors
+   standing in front of them. The "wow" strokes rest hidden. */
+.svc-b .svc-stage { background: var(--white); }
+.op-floor { fill: var(--cream); }
+.op-plank { fill: none; stroke: rgba(10, 10, 10, 0.09); stroke-width: 1; }
+.op-skirt { fill: none; stroke: var(--black); stroke-width: 2; }
+.op-wire { fill: none; stroke: var(--black); stroke-width: 1; }
+.op-shadow { fill: var(--violet); }
+.op-frame { fill: var(--cream); stroke: var(--black); stroke-width: 2; }
+.op-hl { fill: var(--black); }
+.op-tx { fill: rgba(10, 10, 10, 0.28); }
+.op-axis { fill: none; stroke: var(--black); stroke-width: 1.5; }
+.op-bar { fill: var(--white); stroke: var(--black); stroke-width: 1.5; }
+.op-bar.hi { fill: var(--mint); }
+.op-land { fill: var(--white); stroke: var(--black); stroke-width: 1.5; stroke-linejoin: round; }
+.op-arc { fill: none; stroke: var(--violet); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 100 101; stroke-dashoffset: 0; }
+.op-arc.back { stroke: var(--black); stroke-width: 1.5; }
+.op-dot { fill: var(--black); }
+.op-ping { fill: none; stroke: var(--violet); stroke-width: 2; opacity: 0; }
+.op-ring-bg { fill: none; stroke: var(--white); stroke-width: 16; }
+.op-seg { fill: none; stroke-width: 16; }
+.op-seg.v { stroke: var(--violet); stroke-dasharray: 42 58; }
+.op-seg.m { stroke: var(--mint); stroke-dasharray: 28 72; stroke-dashoffset: -42; }
+.op-ring-ln { fill: none; stroke: var(--black); stroke-width: 1.5; }
+.op-sh { fill: rgba(10, 10, 10, 0.13); }
+.op-leg { fill: var(--black); }
+.op-torso, .op-head { stroke: var(--black); stroke-width: 2; }
+.op-wow { fill: none; stroke: var(--black); stroke-width: 2.5; stroke-linecap: round; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .op-panel, .op-bar, .op-ping, .op-wow, .op-wire { transform-box: fill-box; transform-origin: center; }
+  .op-bar { transform-origin: 50% 100%; }
+  .op-wire { transform-origin: 50% 0; }
+  .op-wow { transform-origin: 50% 100%; }
+  .service-card.in .op-panel { animation: op-drop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.15s + var(--i) * 0.15s) both; }
+  .service-card.in .op-bar { animation: op-grow 12s cubic-bezier(0.65, 0, 0.35, 1) calc(1s + var(--i) * 0.06s) infinite both; }
+  .service-card.in .op-bar.hi { animation: op-grow 12s cubic-bezier(0.65, 0, 0.35, 1) 1.18s infinite both, op-hi 12s linear 1s infinite both; }
+  .service-card.in .op-arc { animation: op-arc 12s ease-in-out 1s infinite both; }
+  .service-card.in .op-arc.back { animation-delay: 1.6s; }
+  .service-card.in .op-ping { animation: op-ping 12s ease-out 1s infinite both; }
+  .service-card.in .op-ping.two { animation-delay: 1.9s; }
+  .service-card.in .op-seg.v { animation: op-seg-v 12s cubic-bezier(0.65, 0, 0.35, 1) 1s infinite both; }
+  .service-card.in .op-seg.m { animation: op-seg-m 12s cubic-bezier(0.65, 0, 0.35, 1) 1s infinite both; }
+  .service-card.in .op-wow1 { animation: op-wow1 12s ease-out 1s infinite both; }
+  .service-card.in .op-wow4 { animation: op-wow4 12s ease-out 1s infinite both; }
+
+  .service-card.in .op-v1 { animation: op-v1 12s linear 1s infinite both; }
+  .service-card.in .op-b1 { animation: op-b1 12s linear 1s infinite both; }
+  .service-card.in .op-v2 { animation: op-v2 12s linear 1s infinite both; }
+  .service-card.in .op-b2 { animation: op-b2 12s linear 1s infinite both; }
+  .service-card.in .op-v3 { animation: op-v3 12s linear 1s infinite both; }
+  .service-card.in .op-b3 { animation: op-b3 12s linear 1s infinite both; }
+  .service-card.in .op-v4 { animation: op-v4 12s linear 1s infinite both; }
+  .service-card.in .op-b4 { animation: op-b4 12s linear 1s infinite both; }
+}
+@keyframes op-drop { from { transform: translateY(-28px); opacity: 0; } }
+@keyframes op-grow {
+  0%, 25% { transform: scaleY(0.04); }
+  33.33%, 90% { transform: none; }
+  96.67%, 100% { transform: scaleY(0.04); }
+}
+@keyframes op-hi {
+  0%, 35.83% { fill: #FFFFFF; }
+  38.33%, 90% { fill: #9FF29A; }
+  93.33%, 100% { fill: #FFFFFF; }
+}
+@keyframes op-arc {
+  0%, 36.67% { stroke-dashoffset: 100; }
+  45%, 90% { stroke-dashoffset: 0; }
+  96.67%, 100% { stroke-dashoffset: 100; }
+}
+@keyframes op-ping {
+  0%, 44.17% { opacity: 0; transform: scale(1); }
+  45% { opacity: 1; transform: scale(1); }
+  55%, 100% { opacity: 0; transform: scale(3.2); }
+}
+@keyframes op-seg-v {
+  0%, 30% { stroke-dasharray: 0 100; }
+  36.67%, 90% { stroke-dasharray: 42 58; }
+  96.67%, 100% { stroke-dasharray: 0 100; }
+}
+@keyframes op-seg-m {
+  0%, 36.67% { stroke-dasharray: 0 100; }
+  41.67%, 88.33% { stroke-dasharray: 28 72; }
+  93.33%, 100% { stroke-dasharray: 0 100; }
+}
+@keyframes op-wow1 {
+  0%, 35.83% { opacity: 0; transform: scale(0.4); }
+  38.33% { opacity: 1; transform: scale(1.1); }
+  45% { opacity: 1; transform: none; }
+  48.33%, 100% { opacity: 0; transform: none; }
+}
+@keyframes op-wow4 {
+  0%, 52.5% { opacity: 0; transform: scale(0.4); }
+  55% { opacity: 1; transform: scale(1.1); }
+  60.83% { opacity: 1; transform: none; }
+  64.17%, 100% { opacity: 0; transform: none; }
+}
+@keyframes op-v1 {
+  0% { transform: translate(-375px, 0px); }
+  5% { transform: translate(-375px, 0px); }
+  25% { transform: translate(0px, 0px); }
+  76.67% { transform: translate(0px, 0px); }
+  96.67% { transform: translate(-375px, 0px); }
+  100% { transform: translate(-375px, 0px); }
+}
+@keyframes op-b1 {
+  0% { transform: translateY(0px); }
+  5% { transform: translateY(0px); }
+  6.25% { transform: translateY(-3px); }
+  7.5% { transform: translateY(0px); }
+  8.75% { transform: translateY(-3px); }
+  10% { transform: translateY(0px); }
+  11.25% { transform: translateY(-3px); }
+  12.5% { transform: translateY(0px); }
+  13.75% { transform: translateY(-3px); }
+  15% { transform: translateY(0px); }
+  16.25% { transform: translateY(-3px); }
+  17.5% { transform: translateY(0px); }
+  18.75% { transform: translateY(-3px); }
+  20% { transform: translateY(0px); }
+  21.25% { transform: translateY(-3px); }
+  22.5% { transform: translateY(0px); }
+  23.75% { transform: translateY(-3px); }
+  25% { transform: translateY(0px); }
+  76.67% { transform: translateY(0px); }
+  77.92% { transform: translateY(-3px); }
+  79.17% { transform: translateY(0px); }
+  80.42% { transform: translateY(-3px); }
+  81.67% { transform: translateY(0px); }
+  82.92% { transform: translateY(-3px); }
+  84.17% { transform: translateY(0px); }
+  85.42% { transform: translateY(-3px); }
+  86.67% { transform: translateY(0px); }
+  87.92% { transform: translateY(-3px); }
+  89.17% { transform: translateY(0px); }
+  90.42% { transform: translateY(-3px); }
+  91.67% { transform: translateY(0px); }
+  92.92% { transform: translateY(-3px); }
+  94.17% { transform: translateY(0px); }
+  95.42% { transform: translateY(-3px); }
+  96.67% { transform: translateY(0px); }
+  100% { transform: translateY(0px); }
+}
+@keyframes op-v2 {
+  0% { transform: translate(-470px, 0px); }
+  7.5% { transform: translate(-470px, 0px); }
+  35.83% { transform: translate(0px, 0px); }
+  71.67% { transform: translate(0px, 0px); }
+  100% { transform: translate(-470px, 0px); }
+}
+@keyframes op-b2 {
+  0% { transform: translateY(0px); }
+  7.5% { transform: translateY(0px); }
+  8.79% { transform: translateY(-3px); }
+  10.08% { transform: translateY(0px); }
+  11.36% { transform: translateY(-3px); }
+  12.65% { transform: translateY(0px); }
+  13.94% { transform: translateY(-3px); }
+  15.23% { transform: translateY(0px); }
+  16.52% { transform: translateY(-3px); }
+  17.8% { transform: translateY(0px); }
+  19.09% { transform: translateY(-3px); }
+  20.38% { transform: translateY(0px); }
+  21.67% { transform: translateY(-3px); }
+  22.95% { transform: translateY(0px); }
+  24.24% { transform: translateY(-3px); }
+  25.53% { transform: translateY(0px); }
+  26.82% { transform: translateY(-3px); }
+  28.11% { transform: translateY(0px); }
+  29.39% { transform: translateY(-3px); }
+  30.68% { transform: translateY(0px); }
+  31.97% { transform: translateY(-3px); }
+  33.26% { transform: translateY(0px); }
+  34.55% { transform: translateY(-3px); }
+  35.83% { transform: translateY(0px); }
+  71.67% { transform: translateY(0px); }
+  72.95% { transform: translateY(-3px); }
+  74.24% { transform: translateY(0px); }
+  75.53% { transform: translateY(-3px); }
+  76.82% { transform: translateY(0px); }
+  78.11% { transform: translateY(-3px); }
+  79.39% { transform: translateY(0px); }
+  80.68% { transform: translateY(-3px); }
+  81.97% { transform: translateY(0px); }
+  83.26% { transform: translateY(-3px); }
+  84.55% { transform: translateY(0px); }
+  85.83% { transform: translateY(-3px); }
+  87.12% { transform: translateY(0px); }
+  88.41% { transform: translateY(-3px); }
+  89.7% { transform: translateY(0px); }
+  90.98% { transform: translateY(-3px); }
+  92.27% { transform: translateY(0px); }
+  93.56% { transform: translateY(-3px); }
+  94.85% { transform: translateY(0px); }
+  96.14% { transform: translateY(-3px); }
+  97.42% { transform: translateY(0px); }
+  98.71% { transform: translateY(-3px); }
+  100% { transform: translateY(0px); }
+}
+@keyframes op-v3 {
+  0% { transform: translate(375px, 0px); }
+  10% { transform: translate(375px, 0px); }
+  30% { transform: translate(0px, 0px); }
+  75% { transform: translate(0px, 0px); }
+  95% { transform: translate(375px, 0px); }
+  100% { transform: translate(375px, 0px); }
+}
+@keyframes op-b3 {
+  0% { transform: translateY(0px); }
+  10% { transform: translateY(0px); }
+  11.25% { transform: translateY(-3px); }
+  12.5% { transform: translateY(0px); }
+  13.75% { transform: translateY(-3px); }
+  15% { transform: translateY(0px); }
+  16.25% { transform: translateY(-3px); }
+  17.5% { transform: translateY(0px); }
+  18.75% { transform: translateY(-3px); }
+  20% { transform: translateY(0px); }
+  21.25% { transform: translateY(-3px); }
+  22.5% { transform: translateY(0px); }
+  23.75% { transform: translateY(-3px); }
+  25% { transform: translateY(0px); }
+  26.25% { transform: translateY(-3px); }
+  27.5% { transform: translateY(0px); }
+  28.75% { transform: translateY(-3px); }
+  30% { transform: translateY(0px); }
+  75% { transform: translateY(0px); }
+  76.25% { transform: translateY(-3px); }
+  77.5% { transform: translateY(0px); }
+  78.75% { transform: translateY(-3px); }
+  80% { transform: translateY(0px); }
+  81.25% { transform: translateY(-3px); }
+  82.5% { transform: translateY(0px); }
+  83.75% { transform: translateY(-3px); }
+  85% { transform: translateY(0px); }
+  86.25% { transform: translateY(-3px); }
+  87.5% { transform: translateY(0px); }
+  88.75% { transform: translateY(-3px); }
+  90% { transform: translateY(0px); }
+  91.25% { transform: translateY(-3px); }
+  92.5% { transform: translateY(0px); }
+  93.75% { transform: translateY(-3px); }
+  95% { transform: translateY(0px); }
+  100% { transform: translateY(0px); }
+}
+@keyframes op-v4 {
+  0% { transform: translate(677.42px, 0px); }
+  15% { transform: translate(677.42px, 0px); }
+  40% { transform: translate(0px, 0px); }
+  73.33% { transform: translate(0px, 0px); }
+  98.33% { transform: translate(677.42px, 0px); }
+  100% { transform: translate(677.42px, 0px); }
+}
+@keyframes op-b4 {
+  0% { transform: translateY(0px); }
+  15% { transform: translateY(0px); }
+  16.25% { transform: translateY(-3px); }
+  17.5% { transform: translateY(0px); }
+  18.75% { transform: translateY(-3px); }
+  20% { transform: translateY(0px); }
+  21.25% { transform: translateY(-3px); }
+  22.5% { transform: translateY(0px); }
+  23.75% { transform: translateY(-3px); }
+  25% { transform: translateY(0px); }
+  26.25% { transform: translateY(-3px); }
+  27.5% { transform: translateY(0px); }
+  28.75% { transform: translateY(-3px); }
+  30% { transform: translateY(0px); }
+  31.25% { transform: translateY(-3px); }
+  32.5% { transform: translateY(0px); }
+  33.75% { transform: translateY(-3px); }
+  35% { transform: translateY(0px); }
+  36.25% { transform: translateY(-3px); }
+  37.5% { transform: translateY(0px); }
+  38.75% { transform: translateY(-3px); }
+  40% { transform: translateY(0px); }
+  51.67% { transform: translateY(0px); }
+  53.75% { transform: translateY(-14px); }
+  55.83% { transform: translateY(0px); }
+  57.5% { transform: translateY(-6px); }
+  59.17% { transform: translateY(0px); }
+  73.33% { transform: translateY(0px); }
+  74.58% { transform: translateY(-3px); }
+  75.83% { transform: translateY(0px); }
+  77.08% { transform: translateY(-3px); }
+  78.33% { transform: translateY(0px); }
+  79.58% { transform: translateY(-3px); }
+  80.83% { transform: translateY(0px); }
+  82.08% { transform: translateY(-3px); }
+  83.33% { transform: translateY(0px); }
+  84.58% { transform: translateY(-3px); }
+  85.83% { transform: translateY(0px); }
+  87.08% { transform: translateY(-3px); }
+  88.33% { transform: translateY(0px); }
+  89.58% { transform: translateY(-3px); }
+  90.83% { transform: translateY(0px); }
+  92.08% { transform: translateY(-3px); }
+  93.33% { transform: translateY(0px); }
+  94.58% { transform: translateY(-3px); }
+  95.83% { transform: translateY(0px); }
+  97.08% { transform: translateY(-3px); }
+  98.33% { transform: translateY(0px); }
+  100% { transform: translateY(0px); }
+}
+
+/* ================= C: Walk-through ================= */
+/* An isometric cutaway of a gallery room on a white, dotted stage: two
+   walls with panels, a plinth with a cube chart, a dashed route on the
+   floor. Rest frame: every panel lit, the cubes stacked, one visitor at
+   the far panel, one at the plinth. */
+.svc-c .svc-stage {
+  background-color: var(--white);
+  background-image: radial-gradient(rgba(10, 10, 10, 0.16) 1.1px, transparent 1.6px);
+  background-size: 20px 20px;
+}
+.wt-top { fill: var(--cream); stroke: var(--black); stroke-width: 1.5; stroke-linejoin: round; }
+.wt-l { fill: var(--violet); stroke: var(--black); stroke-width: 1.5; stroke-linejoin: round; }
+.wt-r { fill: var(--white); stroke: var(--black); stroke-width: 1.5; stroke-linejoin: round; }
+.wt-grid { fill: none; stroke: rgba(10, 10, 10, 0.1); stroke-width: 1; }
+.wt-wall { fill: var(--white); stroke: var(--black); stroke-width: 1.5; stroke-linejoin: round; }
+.wt-end { fill: var(--cream); stroke: var(--black); stroke-width: 1.5; stroke-linejoin: round; }
+.wt-cap { fill: var(--violet); stroke: var(--black); stroke-width: 1.5; stroke-linejoin: round; }
+.wt-frame { fill: var(--cream); stroke: var(--black); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.wt-hl { fill: var(--black); }
+.wt-tx { fill: rgba(10, 10, 10, 0.3); }
+.wt-axis { fill: none; stroke: var(--black); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.wt-bar { fill: var(--white); stroke: var(--black); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.wt-bar.hi { fill: var(--mint); }
+.wt-ring { fill: none; stroke: var(--white); stroke-width: 9; }
+.wt-seg { fill: none; stroke-width: 9; }
+.wt-seg.v { stroke: var(--violet); stroke-dasharray: 44 56; }
+.wt-seg.m { stroke: var(--mint); stroke-dasharray: 30 70; stroke-dashoffset: -44; }
+.wt-ln { fill: none; stroke: var(--black); stroke-width: 1.1; vector-effect: non-scaling-stroke; }
+.wt-land { fill: var(--white); stroke: var(--black); stroke-width: 1.1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.wt-arc { fill: none; stroke: var(--violet); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 100 101; stroke-dashoffset: 0; }
+.wt-dot { fill: var(--black); }
+.wt-route { fill: none; stroke: rgba(10, 10, 10, 0.45); stroke-width: 1.6; stroke-dasharray: 1 6; stroke-linecap: round; stroke-linejoin: round; }
+.wt-pl { fill: var(--cream); stroke: var(--black); stroke-width: 1.5; stroke-linejoin: round; }
+.wt-pr { fill: var(--white); stroke: var(--black); stroke-width: 1.5; stroke-linejoin: round; }
+.wt-pt { fill: var(--white); stroke: var(--black); stroke-width: 1.5; stroke-linejoin: round; }
+.wt-cube path { stroke: var(--black); stroke-width: 1.3; stroke-linejoin: round; }
+.wt-ct { fill: var(--white); }
+.wt-ct.hi { fill: var(--mint); }
+.wt-cl { fill: var(--violet); }
+.wt-cr { fill: var(--cream); }
+.wt-sh { fill: rgba(10, 10, 10, 0.14); }
+.wt-leg { fill: var(--black); }
+.wt-torso, .wt-head { stroke: var(--black); stroke-width: 1.6; }
+
+.wt-v1 { transform: translate(344.08px, 214px); }
+.wt-v2 { transform: translate(207.26px, 321px); }
+@media (prefers-reduced-motion: no-preference) {
+  .wt-bar, .wt-cube { transform-box: fill-box; transform-origin: 50% 100%; }
+  .service-card.in .wt-room { animation: wt-rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both; }
+  .service-card.in .wt-plinth { animation: wt-rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both; }
+  .service-card.in .wt-route { animation: svc-fade 0.8s ease-out 0.7s both; }
+  .service-card.in .wt-v1 { animation: wt-v1 12s linear 1s infinite both; }
+  .service-card.in .wt-b1 { animation: wt-b1 12s linear 1s infinite both; }
+  .service-card.in .wt-v2 { animation: wt-v2 12s linear 1s infinite both; }
+  .service-card.in .wt-b2 { animation: wt-b2 12s linear 1s infinite both; }
+  .service-card.in .wt-bar.hi { animation: wt-lit1 12s linear 1s infinite both; }
+  .service-card.in .wt-seg.m { animation: wt-lit2 12s cubic-bezier(0.65, 0, 0.35, 1) 1s infinite both; }
+  .service-card.in .wt-arc { animation: wt-lit3 12s ease-in-out 1s infinite both; }
+  .service-card.in .wt-cube { animation: wt-cube 12s cubic-bezier(0.34, 1.56, 0.64, 1) calc(1s + var(--i) * 0.12s) infinite both; }
+  .service-card.in .wt-ct.hi { animation: wt-top 12s linear 1s infinite both; }
+}
+@keyframes wt-rise { from { transform: translateY(18px); opacity: 0; } }
+@keyframes wt-v1 {
+  0% { transform: translate(153.56px, 296px); opacity: 0; }
+  2.5% { transform: translate(153.56px, 296px); opacity: 1; }
+  12.5% { transform: translate(157.03px, 248px); opacity: 1; }
+  23.33% { transform: translate(157.03px, 248px); opacity: 1; }
+  40% { transform: translate(252.29px, 193px); opacity: 1; }
+  50% { transform: translate(252.29px, 193px); opacity: 1; }
+  62.5% { transform: translate(344.08px, 214px); opacity: 1; }
+  72.5% { transform: translate(344.08px, 214px); opacity: 1; }
+  85% { transform: translate(399.51px, 262px); opacity: 1; }
+  93.33% { transform: translate(376.99px, 311px); opacity: 1; }
+  95% { transform: translate(376.99px, 311px); opacity: 1; }
+  100% { transform: translate(376.99px, 311px); opacity: 0; }
+}
+@keyframes wt-b1 {
+  0% { transform: translateY(0px); }
+  2.5% { transform: translateY(0px); }
+  3.75% { transform: translateY(-2px); }
+  5% { transform: translateY(0px); }
+  6.25% { transform: translateY(-2px); }
+  7.5% { transform: translateY(0px); }
+  8.75% { transform: translateY(-2px); }
+  10% { transform: translateY(0px); }
+  11.25% { transform: translateY(-2px); }
+  12.5% { transform: translateY(0px); }
+  23.33% { transform: translateY(0px); }
+  24.72% { transform: translateY(-2px); }
+  26.11% { transform: translateY(0px); }
+  27.5% { transform: translateY(-2px); }
+  28.89% { transform: translateY(0px); }
+  30.28% { transform: translateY(-2px); }
+  31.67% { transform: translateY(0px); }
+  33.06% { transform: translateY(-2px); }
+  34.44% { transform: translateY(0px); }
+  35.83% { transform: translateY(-2px); }
+  37.22% { transform: translateY(0px); }
+  38.61% { transform: translateY(-2px); }
+  40% { transform: translateY(0px); }
+  50% { transform: translateY(0px); }
+  51.25% { transform: translateY(-2px); }
+  52.5% { transform: translateY(0px); }
+  53.75% { transform: translateY(-2px); }
+  55% { transform: translateY(0px); }
+  56.25% { transform: translateY(-2px); }
+  57.5% { transform: translateY(0px); }
+  58.75% { transform: translateY(-2px); }
+  60% { transform: translateY(0px); }
+  61.25% { transform: translateY(-2px); }
+  62.5% { transform: translateY(0px); }
+  72.5% { transform: translateY(0px); }
+  73.75% { transform: translateY(-2px); }
+  75% { transform: translateY(0px); }
+  76.25% { transform: translateY(-2px); }
+  77.5% { transform: translateY(0px); }
+  78.75% { transform: translateY(-2px); }
+  80% { transform: translateY(0px); }
+  81.25% { transform: translateY(-2px); }
+  82.5% { transform: translateY(0px); }
+  83.75% { transform: translateY(-2px); }
+  85% { transform: translateY(0px); }
+  86.25% { transform: translateY(-2px); }
+  87.5% { transform: translateY(0px); }
+  88.75% { transform: translateY(-2px); }
+  90% { transform: translateY(0px); }
+  91.25% { transform: translateY(-2px); }
+  92.5% { transform: translateY(0px); }
+  93.75% { transform: translateY(-2px); }
+  95% { transform: translateY(0px); }
+  100% { transform: translateY(0px); }
+}
+@keyframes wt-v2 {
+  0% { transform: translate(108.53px, 270px); opacity: 0; }
+  22.5% { transform: translate(108.53px, 270px); opacity: 0; }
+  25% { transform: translate(108.53px, 270px); opacity: 1; }
+  41.67% { transform: translate(207.26px, 321px); opacity: 1; }
+  75% { transform: translate(207.26px, 321px); opacity: 1; }
+  88.33% { transform: translate(125.85px, 280px); opacity: 1; }
+  90% { transform: translate(125.85px, 280px); opacity: 1; }
+  100% { transform: translate(125.85px, 280px); opacity: 0; }
+}
+@keyframes wt-b2 {
+  0% { transform: translateY(0px); }
+  25% { transform: translateY(0px); }
+  26.39% { transform: translateY(-2px); }
+  27.78% { transform: translateY(0px); }
+  29.17% { transform: translateY(-2px); }
+  30.56% { transform: translateY(0px); }
+  31.94% { transform: translateY(-2px); }
+  33.33% { transform: translateY(0px); }
+  34.72% { transform: translateY(-2px); }
+  36.11% { transform: translateY(0px); }
+  37.5% { transform: translateY(-2px); }
+  38.89% { transform: translateY(0px); }
+  40.28% { transform: translateY(-2px); }
+  41.67% { transform: translateY(0px); }
+  75% { transform: translateY(0px); }
+  76.25% { transform: translateY(-2px); }
+  77.5% { transform: translateY(0px); }
+  78.75% { transform: translateY(-2px); }
+  80% { transform: translateY(0px); }
+  81.25% { transform: translateY(-2px); }
+  82.5% { transform: translateY(0px); }
+  83.75% { transform: translateY(-2px); }
+  85% { transform: translateY(0px); }
+  86.25% { transform: translateY(-2px); }
+  87.5% { transform: translateY(0px); }
+  88.75% { transform: translateY(-2px); }
+  90% { transform: translateY(0px); }
+  100% { transform: translateY(0px); }
+}
+@keyframes wt-lit1 {
+  0%, 13.33% { fill: #FFFFFF; }
+  15.83%, 90% { fill: #9FF29A; }
+  94.17%, 100% { fill: #FFFFFF; }
+}
+@keyframes wt-lit2 {
+  0%, 40.83% { stroke-dasharray: 0 100; }
+  46.67%, 90% { stroke-dasharray: 30 70; }
+  95%, 100% { stroke-dasharray: 0 100; }
+}
+@keyframes wt-lit3 {
+  0%, 63.33% { stroke-dashoffset: 100; }
+  70.83%, 90% { stroke-dashoffset: 0; }
+  95%, 100% { stroke-dashoffset: 100; }
+}
+@keyframes wt-cube {
+  0%, 42.5% { transform: scale(0); opacity: 0; }
+  45.83%, 90.83% { transform: none; opacity: 1; }
+  95%, 100% { transform: scale(0); opacity: 0; }
+}
+@keyframes wt-top {
+  0%, 53.33% { fill: #FFFFFF; }
+  55.83%, 90% { fill: #9FF29A; }
+  93.33%, 100% { fill: #FFFFFF; }
+}
+</style>
+</head>
+<body>
+<header class="page-head">
+  <h1>Home · Exhibitions scene</h1>
+  <p class="sub">The “03 Exhibitions” card in What you get: the dark scene that was on the home, and three light ones (C is live). Only the scene changes; the copy is the live card’s. Drag a slider to stop on any moment, Replay to run it again. Reduced motion shows each scene’s finished frame.</p>
+</header>
+<main class="wrap">
+  <section class="opt" id="opt-0">
+    <div class="opt-head">
+      <h2><span>Was</span>Night gallery</h2>
+      <div class="opt-ctl">
+        <input type="range" min="0" max="14" step="0.05" value="0" aria-label="Scrub Night gallery">
+        <button type="button" class="replay">Replay</button>
+      </div>
+    </div>
+    <p class="opt-desc">On the home until 5 December 2026: the logo’s eight shards over a perspective floor on black, under a violet spot. They open into an exploded view inside a dashed ring, hold, and close. 12 s loop. Replaced because the black stage was too dark.</p>
+    <div class="service-list">
+      <article class="service-card svc-exhibitions">
+        <div class="svc-stage" aria-hidden="true">
+          <svg viewBox="0 0 560 400" preserveAspectRatio="xMidYMax meet">
+            <defs>
+              <radialGradient id="ex-spot" gradientUnits="userSpaceOnUse" cx="280" cy="170" r="250">
+                <stop offset="0" stop-color="#7B7BF0" stop-opacity="0.55"/>
+                <stop offset="1" stop-color="#7B7BF0" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle class="ex-glow" cx="280" cy="170" r="250" fill="url(#ex-spot)"/>
+            <path class="ex-floor" d="M99.7 300L-520 520M117.7 300L-440 520M135.8 300L-360 520M153.8 300L-280 520M171.8 300L-200 520M189.9 300L-120 520M207.9 300L-40 520M225.9 300L40 520M243.9 300L120 520M262 300L200 520M280 300L280 520M298 300L360 520M316.1 300L440 520M334.1 300L520 520M352.1 300L600 520M370.1 300L680 520M388.2 300L760 520M406.2 300L840 520M424.2 300L920 520M442.3 300L1000 520M460.3 300L1080 520M-260 300H820M-260 312H820M-260 328H820M-260 350H820M-260 380H820M-260 420H820M-260 470H820"/>
+            <ellipse class="ex-shadow" cx="280" cy="338" rx="92" ry="11"/>
+            <g class="ex-wire"><circle cx="280" cy="178" r="150"/><path d="M280 14v20M280 322v20M116 178h20M424 178h20"/></g>
+            <g class="ex-bob">
+              <g class="ex-nut" transform="translate(166 64) scale(0.73)">
+                <g class="ex-in" style="--ux:.86;--uy:-.51;--s:1;--i:0"><path class="ex-shard" d="M171.31,38.57c8.05-1.02,16.81,5.26,21.27,11.5l66.44,108.05c2.65,4.56,2.14,10.3-.89,14.55-25.33,21.88-51.55,42.82-77.19,64.37-4.74,3.7-11.81,3.92-16.89.78-15.49-12.69-33.56-23.67-48.77-36.53-4.41-3.73-6.73-8.27-6.44-14.2,16.11-46.81,34.2-93.03,51.03-139.62,1.78-4.41,6.7-8.3,11.45-8.91Z"/></g>
+                <g class="ex-in" style="--ux:-.79;--uy:-.61;--s:1;--i:1"><path class="ex-shard" d="M153.06,37.09c1.83-.05,6.68-1.03,5.99,1.78l-53.1,143.55c-3.1,5.42-7.55,5.53-12.48,2.37-16.12-10.31-31.23-24.93-47.34-35.57-11.08-9.79-5.75-23.94-1.28-35.68,17.11-44.96,60.04-75.08,108.21-76.46Z"/></g>
+                <g class="ex-in" style="--ux:.75;--uy:.66;--s:1;--i:2"><path class="ex-shard" d="M264.98,173.25c4.51-.73,6.4,4.92,6.66,8.46.35,4.85-2.75,12.91-4.56,17.58-8.85,22.79-24.98,42.64-45.33,56.14-15.48,10.27-21.88,10.66-36.45-1.45-5.89-4.9-6.64-9.62-.77-15.11,25.46-20.08,49.51-42.05,74.99-62.09,1.46-1.15,3.66-3.24,5.45-3.53Z"/></g>
+                <g class="ex-in" style="--ux:-.35;--uy:.94;--s:1;--i:3"><path class="ex-shard" d="M106.65,202.58c2.24-.34,4.65.46,6.46,1.78l47.04,35.27c5.44,4.77,5.35,9.6.16,14.51-3.5,3.31-8.58,7.28-12.43,10.31-13.8,10.86-23.15,7.61-38.14,1.34-11.1-4.64-25.3-10.07-21.26-24.84,3.05-11.16,9.11-22.69,12.52-33.87,1.05-1.98,3.39-4.17,5.66-4.51Z"/></g>
+                <g class="ex-in" style="--ux:-.91;--uy:.42;--s:-1;--i:4"><path class="ex-shard" d="M37.38,151.71c.2-.18.77-.15,1.13-.5,1.25-1.18.84-2.54,3.07-.72l51.23,38.56c3.94,3.52,5.67,8.66,5.24,13.9-3.98,11.34-7.66,23.84-12.42,34.87-1.66,3.85-3.97,6.71-8.66,5.97-2.5-.4-6.89-5.2-8.7-7.16-17.97-19.43-29.05-45.53-30.97-71.99-.25-3.43-.57-8.01-.31-11.38.03-.46.05-1.25.4-1.55Z"/></g>
+                <g class="ex-in" style="--ux:.84;--uy:-.54;--s:-1;--i:5"><path class="ex-shard" d="M198.23,46.04c1.47-.43,3.27.12,4.65.61,2.92,1.03,6.73,3.07,9.51,4.56,38.94,20.9,63.23,62.16,62.85,106.56-.16,1.71-4.11,4.99-5.56,5.21-1.33.21-2.53-.04-3.58-.87l-68.14-110.54c-.87-1.35-1.83-4.92.27-5.53Z"/></g>
+                <g class="ex-in" style="--ux:.12;--uy:.99;--s:-1;--i:6"><path class="ex-shard" d="M149.89,274.87c-.15-.09-.24-.64-.49-.84-1.3-1.07-3.43-2.06-2.28-4.05l16.8-14.02c5.62-3.99,12.01-3.86,17.73-.12,1.91,1.25,8.6,6.25,9.43,7.93,2.96,6.01-3.84,7.34-8.02,8.33-8.55,2.03-18.62,3.18-27.4,3.15-.75,0-5.51-.23-5.76-.38Z"/></g>
+                <g class="ex-in" style="--ux:.99;--uy:.11;--s:-1;--i:7"><path class="ex-shard" d="M272.05,166.4c.53-.5,1.67-1.03,2.31-.57.55.39.43,9.03-2.24,6.43-1.45-1.41-1.54-4.45-.07-5.86Z"/></g>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="svc-body">
+          <p class="svc-label"><span class="svc-num">03</span>Exhibitions</p>
+          <h3>Data you can<br>walk through.</h3>
+          <p>Data exhibitions for embassies, cultural institutes, universities and festivals: we turn the story in your numbers into panels, maps and installations the public stops for.</p>
+          <dl class="svc-spec">
+            <div><dt>Made for</dt><dd>Embassies, cultural institutes, universities, festivals, trade agencies and chambers of commerce</dd></div>
+            <div><dt>You get</dt><dd>Sourced research, then panels, maps and installations legible from three metres</dd></div>
+            <div><dt>Plus</dt><dd>Print-ready files, installation support, and a film and social kit for after the opening</dd></div>
+          </dl>
+          <a class="svc-link" href="/exhibitions/">See the exhibitions<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="opt" id="opt-1">
+    <div class="opt-head">
+      <h2><span>A</span>Daylight</h2>
+      <div class="opt-ctl">
+        <input type="range" min="0" max="14" step="0.05" value="0" aria-label="Scrub Daylight">
+        <button type="button" class="replay">Replay</button>
+      </div>
+    </div>
+    <p class="opt-desc">The same nut and the same motion, re-lit. Ground: cream wall, a shade-darker floor below a black skirting line, a white pool of light where the violet spot was. The shards keep the mint with a thin black outline, as on the Reports cubes, so they still read when they open. 12 s loop.</p>
+    <div class="service-list">
+      <article class="service-card svc-a">
+        <div class="svc-stage" aria-hidden="true">
+          <svg viewBox="0 0 560 400" preserveAspectRatio="xMidYMax meet">
+            <defs>
+              <radialGradient id="dl-pool" gradientUnits="userSpaceOnUse" cx="280" cy="176" r="230">
+                <stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/>
+                <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.55"/>
+                <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect class="dl-ground" x="-700" y="300" width="1960" height="420"/>
+            <circle class="dl-glow" cx="280" cy="176" r="230" fill="url(#dl-pool)"/>
+            <path class="dl-floor" d="M99.7 300L-520 520M117.7 300L-440 520M135.8 300L-360 520M153.8 300L-280 520M171.8 300L-200 520M189.9 300L-120 520M207.9 300L-40 520M225.9 300L40 520M243.9 300L120 520M262 300L200 520M280 300L280 520M298 300L360 520M316.1 300L440 520M334.1 300L520 520M352.1 300L600 520M370.1 300L680 520M388.2 300L760 520M406.2 300L840 520M424.2 300L920 520M442.3 300L1000 520M460.3 300L1080 520M-260 300H820M-260 312H820M-260 328H820M-260 350H820M-260 380H820M-260 420H820M-260 470H820"/>
+            <path class="dl-skirt" d="M-700 300H1260"/>
+            <ellipse class="dl-shadow" cx="280" cy="338" rx="92" ry="11"/>
+            <g class="dl-wire"><circle cx="280" cy="178" r="150"/><path d="M280 14v20M280 322v20M116 178h20M424 178h20"/></g>
+            <g class="dl-bob">
+              <g class="dl-nut" transform="translate(166 64) scale(0.73)">
+                <g class="dl-in" style="--ux:.86;--uy:-.51;--s:1;--i:0"><path class="dl-shard" d="M171.31,38.57c8.05-1.02,16.81,5.26,21.27,11.5l66.44,108.05c2.65,4.56,2.14,10.3-.89,14.55-25.33,21.88-51.55,42.82-77.19,64.37-4.74,3.7-11.81,3.92-16.89.78-15.49-12.69-33.56-23.67-48.77-36.53-4.41-3.73-6.73-8.27-6.44-14.2,16.11-46.81,34.2-93.03,51.03-139.62,1.78-4.41,6.7-8.3,11.45-8.91Z"/></g>
+                <g class="dl-in" style="--ux:-.79;--uy:-.61;--s:1;--i:1"><path class="dl-shard" d="M153.06,37.09c1.83-.05,6.68-1.03,5.99,1.78l-53.1,143.55c-3.1,5.42-7.55,5.53-12.48,2.37-16.12-10.31-31.23-24.93-47.34-35.57-11.08-9.79-5.75-23.94-1.28-35.68,17.11-44.96,60.04-75.08,108.21-76.46Z"/></g>
+                <g class="dl-in" style="--ux:.75;--uy:.66;--s:1;--i:2"><path class="dl-shard" d="M264.98,173.25c4.51-.73,6.4,4.92,6.66,8.46.35,4.85-2.75,12.91-4.56,17.58-8.85,22.79-24.98,42.64-45.33,56.14-15.48,10.27-21.88,10.66-36.45-1.45-5.89-4.9-6.64-9.62-.77-15.11,25.46-20.08,49.51-42.05,74.99-62.09,1.46-1.15,3.66-3.24,5.45-3.53Z"/></g>
+                <g class="dl-in" style="--ux:-.35;--uy:.94;--s:1;--i:3"><path class="dl-shard" d="M106.65,202.58c2.24-.34,4.65.46,6.46,1.78l47.04,35.27c5.44,4.77,5.35,9.6.16,14.51-3.5,3.31-8.58,7.28-12.43,10.31-13.8,10.86-23.15,7.61-38.14,1.34-11.1-4.64-25.3-10.07-21.26-24.84,3.05-11.16,9.11-22.69,12.52-33.87,1.05-1.98,3.39-4.17,5.66-4.51Z"/></g>
+                <g class="dl-in" style="--ux:-.91;--uy:.42;--s:-1;--i:4"><path class="dl-shard" d="M37.38,151.71c.2-.18.77-.15,1.13-.5,1.25-1.18.84-2.54,3.07-.72l51.23,38.56c3.94,3.52,5.67,8.66,5.24,13.9-3.98,11.34-7.66,23.84-12.42,34.87-1.66,3.85-3.97,6.71-8.66,5.97-2.5-.4-6.89-5.2-8.7-7.16-17.97-19.43-29.05-45.53-30.97-71.99-.25-3.43-.57-8.01-.31-11.38.03-.46.05-1.25.4-1.55Z"/></g>
+                <g class="dl-in" style="--ux:.84;--uy:-.54;--s:-1;--i:5"><path class="dl-shard" d="M198.23,46.04c1.47-.43,3.27.12,4.65.61,2.92,1.03,6.73,3.07,9.51,4.56,38.94,20.9,63.23,62.16,62.85,106.56-.16,1.71-4.11,4.99-5.56,5.21-1.33.21-2.53-.04-3.58-.87l-68.14-110.54c-.87-1.35-1.83-4.92.27-5.53Z"/></g>
+                <g class="dl-in" style="--ux:.12;--uy:.99;--s:-1;--i:6"><path class="dl-shard" d="M149.89,274.87c-.15-.09-.24-.64-.49-.84-1.3-1.07-3.43-2.06-2.28-4.05l16.8-14.02c5.62-3.99,12.01-3.86,17.73-.12,1.91,1.25,8.6,6.25,9.43,7.93,2.96,6.01-3.84,7.34-8.02,8.33-8.55,2.03-18.62,3.18-27.4,3.15-.75,0-5.51-.23-5.76-.38Z"/></g>
+                <g class="dl-in" style="--ux:.99;--uy:.11;--s:-1;--i:7"><path class="dl-shard" d="M272.05,166.4c.53-.5,1.67-1.03,2.31-.57.55.39.43,9.03-2.24,6.43-1.45-1.41-1.54-4.45-.07-5.86Z"/></g>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="svc-body">
+          <p class="svc-label"><span class="svc-num">03</span>Exhibitions</p>
+          <h3>Data you can<br>walk through.</h3>
+          <p>Data exhibitions for embassies, cultural institutes, universities and festivals: we turn the story in your numbers into panels, maps and installations the public stops for.</p>
+          <dl class="svc-spec">
+            <div><dt>Made for</dt><dd>Embassies, cultural institutes, universities, festivals, trade agencies and chambers of commerce</dd></div>
+            <div><dt>You get</dt><dd>Sourced research, then panels, maps and installations legible from three metres</dd></div>
+            <div><dt>Plus</dt><dd>Print-ready files, installation support, and a film and social kit for after the opening</dd></div>
+          </dl>
+          <a class="svc-link" href="/exhibitions/">See the exhibitions<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="opt" id="opt-2">
+    <div class="opt-head">
+      <h2><span>B</span>Opening</h2>
+      <div class="opt-ctl">
+        <input type="range" min="0" max="14" step="0.05" value="0" aria-label="Scrub Opening">
+        <button type="button" class="replay">Replay</button>
+      </div>
+    </div>
+    <p class="opt-desc">A gallery wall, seen from the front. Ground: white wall, cream floor. Three panels drop in on their wires (bars, two places joined by flows, a donut), then four visitors walk in and stop. As each one arrives the chart in front of them builds and the key number turns mint; a child hops. They wander off and it starts again. Says “the public stops for”. 12 s loop.</p>
+    <div class="service-list">
+      <article class="service-card svc-b">
+        <div class="svc-stage" aria-hidden="true">
+          <svg viewBox="0 0 560 400" preserveAspectRatio="xMidYMid meet">
+            <rect class="op-floor" x="-700" y="300" width="1960" height="420"/>
+            <path class="op-plank" d="M-700 318H1260M-700 342H1260M-700 374H1260"/>
+            <path class="op-skirt" d="M-700 300H1260"/>
+            <g class="op-panel" style="--i:0"><path class="op-wire" d="M70 -420V92M146 -420V92"/><rect class="op-shadow" x="51" y="99" width="128" height="168"/><rect class="op-frame" x="44" y="92" width="128" height="168"/><rect class="op-hl" x="58" y="108" width="64" height="8"/><rect class="op-tx" x="58" y="122" width="96" height="3"/><rect class="op-tx" x="58" y="130" width="70" height="3"/><rect class="op-bar" style="--i:0" x="62" y="202" width="14" height="40"/><rect class="op-bar" style="--i:1" x="81" y="180" width="14" height="62"/><rect class="op-bar" style="--i:2" x="100" y="192" width="14" height="50"/><rect class="op-bar hi" style="--i:3" x="119" y="150" width="14" height="92"/><rect class="op-bar" style="--i:4" x="138" y="168" width="14" height="74"/><path class="op-axis" d="M56 242H160"/></g>
+            <g class="op-panel" style="--i:1"><path class="op-wire" d="M242 -420V92M318 -420V92"/><rect class="op-shadow" x="223" y="99" width="128" height="168"/><rect class="op-frame" x="216" y="92" width="128" height="168"/><rect class="op-hl" x="230" y="108" width="52" height="8"/><rect class="op-tx" x="230" y="122" width="96" height="3"/><rect class="op-tx" x="230" y="130" width="70" height="3"/><path class="op-land" d="M232 178l10-14 16 2 10 12-2 16 8 12-10 14-18-4-8-14-10-6z"/><path class="op-land" d="M292 192l14-10 18 4 6 14-4 16-16 8-14-6-6-14z"/><path class="op-arc" pathLength="100" d="M252 188Q282 142 310 204"/><path class="op-arc back" pathLength="100" d="M310 204Q282 242 252 188"/><circle class="op-ping" cx="310" cy="204" r="5"/><circle class="op-ping two" cx="252" cy="188" r="5"/><circle class="op-dot" cx="252" cy="188" r="4"/><circle class="op-dot" cx="310" cy="204" r="4"/></g>
+            <g class="op-panel" style="--i:2"><path class="op-wire" d="M414 -420V92M490 -420V92"/><rect class="op-shadow" x="395" y="99" width="128" height="168"/><rect class="op-frame" x="388" y="92" width="128" height="168"/><rect class="op-hl" x="402" y="108" width="70" height="8"/><rect class="op-tx" x="402" y="122" width="96" height="3"/><rect class="op-tx" x="402" y="130" width="70" height="3"/><circle class="op-ring-bg" cx="452" cy="196" r="36"/><circle class="op-seg v" pathLength="100" cx="452" cy="196" r="36" transform="rotate(-90 452 196)"/><circle class="op-seg m" pathLength="100" cx="452" cy="196" r="36" transform="rotate(-90 452 196)"/><circle class="op-ring-ln" cx="452" cy="196" r="44"/><circle class="op-ring-ln" cx="452" cy="196" r="28"/></g>
+            <g transform="translate(108 352) scale(0.88)"><g class="op-walk op-v1"><ellipse class="op-sh" cx="0" cy="0" rx="22" ry="4.5"/><g class="op-bob op-b1"><rect class="op-leg" x="-11" y="-32" width="9" height="32" rx="2"/><rect class="op-leg" x="2" y="-32" width="9" height="32" rx="2"/><rect class="op-torso" x="-16" y="-75" width="32" height="47" rx="13" style="fill:var(--violet)"/><circle class="op-head" cx="0" cy="-87" r="11.5" style="fill:var(--black)"/></g><g class="op-wow op-wow1"><path d="M-14 -112l-6-8M0 -116v-10M14 -112l6-8"/></g></g></g>
+            <g transform="translate(452 352) scale(0.88)"><g class="op-walk op-v3"><ellipse class="op-sh" cx="0" cy="0" rx="22" ry="4.5"/><g class="op-bob op-b3"><rect class="op-leg" x="-11" y="-32" width="9" height="32" rx="2"/><rect class="op-leg" x="2" y="-32" width="9" height="32" rx="2"/><rect class="op-torso" x="-16" y="-75" width="32" height="47" rx="13" style="fill:var(--white)"/><circle class="op-head" cx="0" cy="-87" r="11.5" style="fill:var(--black)"/></g></g></g>
+            <g transform="translate(236 388) scale(1.0)"><g class="op-walk op-v2"><ellipse class="op-sh" cx="0" cy="0" rx="22" ry="4.5"/><g class="op-bob op-b2"><rect class="op-leg" x="-11" y="-32" width="9" height="32" rx="2"/><rect class="op-leg" x="2" y="-32" width="9" height="32" rx="2"/><rect class="op-torso" x="-16" y="-75" width="32" height="47" rx="13" style="fill:var(--mint)"/><circle class="op-head" cx="0" cy="-87" r="11.5" style="fill:var(--cream)"/></g></g></g>
+            <g transform="translate(304 388) scale(0.62)"><g class="op-walk op-v4"><ellipse class="op-sh" cx="0" cy="0" rx="22" ry="4.5"/><g class="op-bob op-b4"><rect class="op-leg" x="-11" y="-32" width="9" height="32" rx="2"/><rect class="op-leg" x="2" y="-32" width="9" height="32" rx="2"/><rect class="op-torso" x="-16" y="-75" width="32" height="47" rx="13" style="fill:var(--cream)"/><circle class="op-head" cx="0" cy="-87" r="11.5" style="fill:var(--violet)"/></g><g class="op-wow op-wow4"><path d="M-14 -112l-6-8M0 -116v-10M14 -112l6-8"/></g></g></g>
+            </svg>
+        </div>
+        <div class="svc-body">
+          <p class="svc-label"><span class="svc-num">03</span>Exhibitions</p>
+          <h3>Data you can<br>walk through.</h3>
+          <p>Data exhibitions for embassies, cultural institutes, universities and festivals: we turn the story in your numbers into panels, maps and installations the public stops for.</p>
+          <dl class="svc-spec">
+            <div><dt>Made for</dt><dd>Embassies, cultural institutes, universities, festivals, trade agencies and chambers of commerce</dd></div>
+            <div><dt>You get</dt><dd>Sourced research, then panels, maps and installations legible from three metres</dd></div>
+            <div><dt>Plus</dt><dd>Print-ready files, installation support, and a film and social kit for after the opening</dd></div>
+          </dl>
+          <a class="svc-link" href="/exhibitions/">See the exhibitions<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="opt" id="opt-3">
+    <div class="opt-head">
+      <h2><span>C</span>Walk-through</h2>
+      <div class="opt-ctl">
+        <input type="range" min="0" max="14" step="0.05" value="0" aria-label="Scrub Walk-through">
+        <button type="button" class="replay">Replay</button>
+      </div>
+    </div>
+    <p class="opt-desc">An isometric cutaway of a room, in the cube look of the Reports card. Ground: white with a light dot grid, cream floor. A visitor follows the dotted route along the walls and each panel lights up as they pass; a second visitor stops at the plinth and a cube chart stacks itself. Says “Data you can walk through”. 12 s loop. Picked, live on the home since 5 December 2026.</p>
+    <div class="service-list">
+      <article class="service-card svc-c">
+        <div class="svc-stage" aria-hidden="true">
+          <svg viewBox="0 0 560 400" preserveAspectRatio="xMidYMid meet">
+            <g class="wt-room">
+            <path class="wt-l" d="M72.16 265L280 385L280 371L72.16 251Z"/>
+            <path class="wt-r" d="M487.84 265L280 385L280 371L487.84 251Z"/>
+            <path class="wt-top" d="M280 131L487.84 251L280 371L72.16 251Z"/>
+            <path class="wt-grid" d="M314.64 151L106.8 271M245.36 151L453.2 271M349.28 171L141.44 291M210.72 171L418.56 291M383.92 191L176.08 311M176.08 191L383.92 311M418.56 211L210.72 331M141.44 211L349.28 331M453.2 231L245.36 351M106.8 231L314.64 351"/>
+            <path class="wt-wall" d="M280 131L72.16 251L72.16 133L280 13Z"/>
+            <path class="wt-end" d="M63.5 260L72.16 265L72.16 133L63.5 128Z"/>
+            <path class="wt-wall" d="M280 131L487.84 251L487.84 133L280 13Z"/>
+            <path class="wt-end" d="M496.5 260L487.84 265L487.84 133L496.5 128Z"/>
+            <path class="wt-cap" d="M280 3L496.5 128L487.84 133L280 13L72.16 133L63.5 128Z"/>
+            <g transform="matrix(0.866 -0.5 0 1 82.55 151)"><rect class="wt-frame" width="80" height="64"/><rect class="wt-hl" x="7" y="7" width="40" height="5"/><rect class="wt-tx" x="7" y="15" width="52" height="2"/><rect class="wt-bar" x="10" y="42" width="10" height="16"/><rect class="wt-bar" x="26" y="32" width="10" height="26"/><rect class="wt-bar" x="42" y="38" width="10" height="20"/><rect class="wt-bar hi" x="58" y="24" width="10" height="34"/><path class="wt-axis" d="M6 58H74"/></g>
+            <g transform="matrix(0.866 -0.5 0 1 177.81 96)"><rect class="wt-frame" width="80" height="64"/><rect class="wt-hl" x="7" y="7" width="34" height="5"/><rect class="wt-tx" x="7" y="15" width="52" height="2"/><circle class="wt-ring" cx="40" cy="40" r="14"/><circle class="wt-seg v" pathLength="100" cx="40" cy="40" r="14" transform="rotate(-90 40 40)"/><circle class="wt-seg m" pathLength="100" cx="40" cy="40" r="14" transform="rotate(-90 40 40)"/><circle class="wt-ln" cx="40" cy="40" r="18.5"/><circle class="wt-ln" cx="40" cy="40" r="9.5"/></g>
+            <g transform="matrix(0.866 0.5 0 1 325.03 63)"><rect class="wt-frame" width="136" height="64"/><rect class="wt-hl" x="7" y="7" width="48" height="5"/><rect class="wt-tx" x="7" y="15" width="52" height="2"/><path class="wt-land" d="M14 34l9-8 12 2 6 9-3 11 5 8-9 6-12-4-5-10-7-5z"/><path class="wt-land" d="M92 30l12-6 14 4 4 10-3 12-12 6-11-4-5-11z"/><path class="wt-arc" pathLength="100" d="M26 40Q66 4 106 38"/><circle class="wt-dot" cx="26" cy="40" r="2.6"/><circle class="wt-dot" cx="106" cy="38" r="2.6"/></g>
+            </g>
+            <path class="wt-route" d="M153.56 296L157.03 248L157.03 248L252.29 193L252.29 193L344.08 214L344.08 214L399.51 262L376.99 311"/>
+            <g class="wt-walk wt-v1"><ellipse class="wt-sh" cx="0" cy="0" rx="9" ry="4.5"/><g class="wt-bob wt-b1"><rect class="wt-leg" x="-5" y="-13" width="4" height="13" rx="1"/><rect class="wt-leg" x="1" y="-13" width="4" height="13" rx="1"/><rect class="wt-torso" x="-7.5" y="-33" width="15" height="22" rx="6" style="fill:var(--mint)"/><circle class="wt-head" cx="0" cy="-39" r="6" style="fill:var(--black)"/></g></g>
+            <g class="wt-plinth">
+            <path class="wt-pl" d="M240.16 322L280 345L280 319L240.16 296Z"/>
+            <path class="wt-pr" d="M319.84 322L280 345L280 319L319.84 296Z"/>
+            <path class="wt-pt" d="M280 273L319.84 296L280 319L240.16 296Z"/>
+            <g class="wt-cube" style="--i:0"><path class="wt-cl" d="M257.48 290L267.88 296L267.88 284L257.48 278Z"/><path class="wt-cr" d="M278.27 290L267.88 296L267.88 284L278.27 278Z"/><path class="wt-ct" d="M267.88 272L278.27 278L267.88 284L257.48 278Z"/></g>
+            <g class="wt-cube" style="--i:1"><path class="wt-cl" d="M269.61 297L280 303L280 291L269.61 285Z"/><path class="wt-cr" d="M290.39 297L280 303L280 291L290.39 285Z"/><path class="wt-ct" d="M280 279L290.39 285L280 291L269.61 285Z"/></g>
+            <g class="wt-cube" style="--i:2"><path class="wt-cl" d="M269.61 285L280 291L280 279L269.61 273Z"/><path class="wt-cr" d="M290.39 285L280 291L280 279L290.39 273Z"/><path class="wt-ct" d="M280 267L290.39 273L280 279L269.61 273Z"/></g>
+            <g class="wt-cube" style="--i:3"><path class="wt-cl" d="M281.73 304L292.12 310L292.12 298L281.73 292Z"/><path class="wt-cr" d="M302.52 304L292.12 310L292.12 298L302.52 292Z"/><path class="wt-ct" d="M292.12 286L302.52 292L292.12 298L281.73 292Z"/></g>
+            <g class="wt-cube" style="--i:4"><path class="wt-cl" d="M281.73 292L292.12 298L292.12 286L281.73 280Z"/><path class="wt-cr" d="M302.52 292L292.12 298L292.12 286L302.52 280Z"/><path class="wt-ct" d="M292.12 274L302.52 280L292.12 286L281.73 280Z"/></g>
+            <g class="wt-cube" style="--i:5"><path class="wt-cl" d="M281.73 280L292.12 286L292.12 274L281.73 268Z"/><path class="wt-cr" d="M302.52 280L292.12 286L292.12 274L302.52 268Z"/><path class="wt-ct hi" d="M292.12 262L302.52 268L292.12 274L281.73 268Z"/></g>
+            </g>
+            <g class="wt-walk wt-v2"><ellipse class="wt-sh" cx="0" cy="0" rx="9" ry="4.5"/><g class="wt-bob wt-b2"><rect class="wt-leg" x="-5" y="-13" width="4" height="13" rx="1"/><rect class="wt-leg" x="1" y="-13" width="4" height="13" rx="1"/><rect class="wt-torso" x="-7.5" y="-33" width="15" height="22" rx="6" style="fill:var(--violet)"/><circle class="wt-head" cx="0" cy="-39" r="6" style="fill:var(--cream)"/></g></g>
+            </svg>
+        </div>
+        <div class="svc-body">
+          <p class="svc-label"><span class="svc-num">03</span>Exhibitions</p>
+          <h3>Data you can<br>walk through.</h3>
+          <p>Data exhibitions for embassies, cultural institutes, universities and festivals: we turn the story in your numbers into panels, maps and installations the public stops for.</p>
+          <dl class="svc-spec">
+            <div><dt>Made for</dt><dd>Embassies, cultural institutes, universities, festivals, trade agencies and chambers of commerce</dd></div>
+            <div><dt>You get</dt><dd>Sourced research, then panels, maps and installations legible from three metres</dd></div>
+            <div><dt>Plus</dt><dd>Print-ready files, installation support, and a film and social kit for after the opening</dd></div>
+          </dl>
+          <a class="svc-link" href="/exhibitions/">See the exhibitions<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var solo = q.get('solo'), at = q.get('at');
+  var opts = document.querySelectorAll('.opt');
+  if (solo !== null) opts.forEach(function (o, i) { if (String(i) !== solo) o.remove(); });
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function anims(card) { return card.querySelector('svg').getAnimations({ subtree: true }); }
+  function replay(card) {
+    card.classList.remove('in'); void card.offsetWidth; card.classList.add('in');
+  }
+  function seek(card, s) {
+    card.classList.add('in', 'svc-live');
+    anims(card).forEach(function (a) { a.pause(); a.currentTime = s * 1000; });
+  }
+  document.querySelectorAll('.opt').forEach(function (o) {
+    var card = o.querySelector('.service-card'), range = o.querySelector('input'), btn = o.querySelector('.replay');
+    range.addEventListener('input', function () { seek(card, +range.value); });
+    btn.addEventListener('click', function () { range.value = 0; replay(card); });
+  });
+
+  var cards = document.querySelectorAll('.service-card');
+  if (at !== null) {
+    cards.forEach(function (c) { c.classList.add('in', 'svc-live'); });
+    requestAnimationFrame(function () { cards.forEach(function (c) { seek(c, +at); }); });
+    return;
+  }
+  if (reduce) { cards.forEach(function (c) { c.classList.add('in'); }); return; }
+  /* as on the home: build in when the card first shows, loop only while on screen */
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) e.target.classList.add('in');
+      e.target.classList.toggle('svc-live', e.isIntersecting);
+    });
+  }, { threshold: 0.15 });
+  cards.forEach(function (c) { io.observe(c); });
+})();
+</script>
+</body>
+</html>
