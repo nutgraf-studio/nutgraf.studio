@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workshops — CTA background options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mint:   #9FF29A;
+  --violet: #7B7BF0;
+  --black:  #0A0A0A;
+  --cream:  #EDE9E1;
+  --white:  #FFFFFF;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Inter", -apple-system, sans-serif;
+  background: var(--cream);
+  color: var(--black);
+  padding: 3rem 1.5rem 5rem;
+}
+h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 900;
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+.sub { text-align: center; opacity: 0.7; margin: 0 auto 3rem; font-size: 0.95rem; max-width: 46rem; line-height: 1.5; }
+.sub code, .foot code { font-size: 0.85em; background: rgba(10,10,10,0.07); padding: 0.05rem 0.35rem; border-radius: 0.3rem; }
+
+/* ============================================================
+   Overview — the real "Your next superpower" section at 1280
+   wide, on its own and scaled down, once per option. Click one
+   to see it full size, in the page, below.
+   ============================================================ */
+.overview {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 80rem;
+  margin: 0 auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 760px) {
+  .overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.opt {
+  background: var(--white);
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: 0 1px 3px rgba(10,10,10,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+.opt h2 { font-family: "Fraunces", Georgia, serif; font-size: 1.15rem; line-height: 1.25; }
+.opt h2 span, .seg button span {
+  display: inline-block;
+  background: var(--violet);
+  color: var(--white);
+  font-family: "Inter", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.1rem 0.55rem;
+  margin-right: 0.4rem;
+  vertical-align: 2px;
+}
+.opt p { font-size: 0.875rem; line-height: 1.5; opacity: 0.75; }
+
+.thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1280 / 480;
+  padding: 0;
+  border: 1px solid rgba(10,10,10,0.15);
+  border-radius: 0.375rem;
+  overflow: hidden;
+  background: var(--violet);
+  cursor: zoom-in;
+  outline: 3px solid transparent;
+  outline-offset: 3px;
+  transition: outline-color 0.2s ease;
+}
+.thumb:hover, .thumb:focus-visible { outline-color: rgba(10,10,10,0.25); }
+.thumb.active { outline-color: var(--violet); }
+.thumb iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 480px;
+  border: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+/* ============================================================
+   Viewer — the whole page, scrolled to the section; switching
+   reloads it, so the animation starts from its first frame.
+   ============================================================ */
+.viewer { max-width: 90rem; margin: 4rem auto 0; scroll-margin-top: 0.5rem; }
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  background: var(--cream);
+}
+.bar h2 { font-family: "Fraunces", Georgia, serif; font-size: 1.25rem; }
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.125rem;
+  background: var(--white);
+  border-radius: 999px;
+  padding: 0.25rem;
+  box-shadow: 0 1px 3px rgba(10,10,10,0.08);
+}
+.seg button {
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border: 0;
+  background: transparent;
+  color: var(--black);
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.seg button span { margin-right: 0.3rem; }
+.seg button[aria-pressed="true"] { background: var(--black); color: var(--mint); }
+.seg button[aria-pressed="true"] span { background: var(--mint); color: var(--black); }
+.stage { display: flex; justify-content: center; }
+.stage iframe {
+  width: 100%;
+  height: min(60rem, calc(100svh - 6rem));
+  border: 1px solid rgba(10,10,10,0.15);
+  border-radius: 0.75rem;
+  background: var(--violet);
+}
+.stage.phone iframe { width: 390px; height: min(844px, calc(100svh - 6rem)); }
+.alone { font-size: 0.8125rem; font-weight: 600; color: var(--black); }
+/* opened from disk or in the preview pane: the section alone, from the copy in this file */
+.local-note { display: none; font-size: 0.8125rem; opacity: 0.7; }
+.local .local-note { display: inline; }
+.local .alone { display: none; }
+
+/* ?solo=N: one option, the section alone, filling the window */
+body.solo { padding: 0; }
+.solo > :not(.viewer), .solo .bar { display: none; }
+.solo .viewer { margin: 0; max-width: none; }
+.solo .stage iframe { height: 100svh; border: 0; border-radius: 0; }
+.foot { max-width: 46rem; margin: 2rem auto 0; text-align: center; font-size: 0.85rem; opacity: 0.65; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<h1>Workshops — “Your next superpower” backgrounds</h1>
+<p class="sub">Option 1, Clusters, went into the page on 6 December 2026. Four moving backgrounds for the closing call to action of <code>/workshops/</code>, on its violet. Sort is left out because it already runs in this page’s hero. Each take stays faint behind the white headline and black copy, pauses when the section scrolls away, and shows one still frame to visitors who ask for reduced motion. The frames show the section on its own; click one to open it full size, in the page, below.</p>
+
+<div class="overview">
+  <article class="opt" data-opt="1">
+    <h2><span>1</span>Clusters (live)</h2>
+    <button class="thumb" type="button" data-opt="1" aria-label="Open option 1 full size"><iframe title="Option 1: clusters" tabindex="-1"></iframe></button>
+    <p>Signal from noise. Loose data points drift across the violet, then gather into a few clusters in the margins beside the copy (above and below it on phones). Each cluster turns mint and gets a ring, holds, then scatters again. A 14-second loop.</p>
+  </article>
+
+  <article class="opt" data-opt="2">
+    <h2><span>2</span>Decode</h2>
+    <button class="thumb" type="button" data-opt="2" aria-label="Open option 2 full size"><iframe title="Option 2: decode" tabindex="-1"></iframe></button>
+    <p>A faint wall of digits that never stops changing, like the Decode button. Every 12 seconds a scan crosses it, and the digits along the foot of the section freeze and light up mint as a rising bar chart, then fall back into noise. The digits fade out around the copy, so it sits in a clearing.</p>
+  </article>
+
+  <article class="opt" data-opt="3">
+    <h2><span>3</span>Ripple</h2>
+    <button class="thumb" type="button" data-opt="3" aria-label="Open option 3 full size"><iframe title="Option 3: ripple" tabindex="-1"></iframe></button>
+    <p>A dot grid, with slow rings pulsing out from behind the headline. The dots swell and turn mint as a ring passes, like a power switching on. Drawn for Exhibitions in October but never used.</p>
+  </article>
+
+  <article class="opt" data-opt="4">
+    <h2><span>4</span>Contours (as on Exhibitions)</h2>
+    <button class="thumb" type="button" data-opt="4" aria-label="Open option 4 full size"><iframe title="Option 4: contours" tabindex="-1"></iframe></button>
+    <p>The contour lines that close the Exhibitions page, with one level in mint, so both pages end the same way. The calmest of the four: the lines never stop, but barely move.</p>
+  </article>
+
+  <article class="opt" data-opt="0">
+    <h2>Before</h2>
+    <button class="thumb" type="button" data-opt="0" aria-label="Open the section as it was before, full size"><iframe title="Before: flat violet" tabindex="-1"></iframe></button>
+    <p>The section as it was before: flat violet.</p>
+  </article>
+</div>
+
+<section class="viewer" id="viewer" aria-label="Full-size preview">
+  <div class="bar">
+    <h2>Full size</h2>
+    <div class="seg" role="group" aria-label="Option">
+      <button type="button" data-opt="0" aria-pressed="false">Before</button>
+      <button type="button" data-opt="1" aria-pressed="true"><span>1</span>Clusters (live)</button>
+      <button type="button" data-opt="2" aria-pressed="false"><span>2</span>Decode</button>
+      <button type="button" data-opt="3" aria-pressed="false"><span>3</span>Ripple</button>
+      <button type="button" data-opt="4" aria-pressed="false"><span>4</span>Contours</button>
+    </div>
+    <div class="seg" role="group" aria-label="Width">
+      <button type="button" data-width="desktop" aria-pressed="true">Desktop</button>
+      <button type="button" data-width="phone" aria-pressed="false">Phone</button>
+    </div>
+    <a class="alone" href="?solo=1" target="_blank">Open alone ↗</a>
+    <span class="local-note">The section on its own, from a copy kept in this file</span>
+  </div>
+  <div class="stage"><iframe id="view" title="Workshops page, full size"></iframe></div>
+</section>
+
+<p class="foot">Clusters lives in <code>workshops/index.html</code> (the CTA background CSS and the “CTA background” script). Served over http, the other frames fetch that page, hide its canvas and slip their own in behind the CTA’s content; opened from disk or in the app’s preview pane, the frames use a copy of the section kept in this file instead. The <code>&lt;template&gt;</code> blocks at the end of this file hold the shared runner (the canvas, sizing, pausing and the reduced-motion still, as in <code>exhibitions-cta-options.html</code>) and one short scene per option. <code>?solo=N&amp;at=S</code> shows option N alone, stopped S seconds in, for still captures.</p>
+
+<!-- ============================================================
+     Shared by every option: the canvas layer behind the section's
+     content, and the runner that sizes it, plays the scene only
+     while the section is on screen and the tab is in front, and
+     draws one still frame under prefers-reduced-motion.
+     ============================================================ -->
+<template id="opt-base"><style>
+.cta-bg:not(.opt-bg) { display: none; }
+.cta { position: relative; overflow: hidden; isolation: isolate; }
+.cta > .wrap { position: relative; z-index: 1; }
+.cta-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.cta-bg canvas { display: block; width: 100%; height: 100%; }
+</style><script>
+/* Section background: one canvas behind the CTA's content. make(W, H,
+   at) builds a scene for the section's size and returns { draw(ctx, t),
+   still, fps }; at(sel) gives an element's box inside the section,
+   ignoring the reveal's transform. The scene runs only while the
+   section is on screen and the tab is in front; under reduced motion
+   it paints the frame at `still` once. */
+window.ctaBg = function (make) {
+  var host = document.querySelector('.cta');
+  if (!host) return;
+  var box = document.createElement('div');
+  box.className = 'cta-bg opt-bg';
+  box.setAttribute('aria-hidden', 'true');
+  var cv = document.createElement('canvas');
+  box.appendChild(cv);
+  host.insertBefore(box, host.firstChild);
+  var ctx = cv.getContext('2d');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var scene = null, W = 0, H = 0, t = 0, painted = -1, last = 0, raf = 0, inView = true;
+
+  function at(el) {
+    var x = 0, y = 0, w = el.offsetWidth, h = el.offsetHeight;
+    for (; el && el !== host; el = el.offsetParent) { x += el.offsetLeft; y += el.offsetTop; }
+    return { x: x, y: y, w: w, h: h, cx: x + w / 2, cy: y + h / 2, right: x + w, bottom: y + h };
+  }
+  function size() {
+    var w = box.clientWidth, h = box.clientHeight;
+    if (scene && w === W && Math.abs(h - H) < 2) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = w; H = h;
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    scene = make(W, H, function (sel) { return at(host.querySelector(sel)); });
+    paint();
+  }
+  function paint() {
+    ctx.clearRect(0, 0, W, H);
+    scene.draw(ctx, still ? scene.still || 0 : t);
+    ctx.globalAlpha = 1;
+    painted = t;
+  }
+  function running() { return !still && inView && !document.hidden; }
+  function tick(now) {
+    t += Math.min((now - last) / 1000, 0.1);
+    last = now;
+    if (!scene.fps || t - painted >= 1 / scene.fps) paint();
+    raf = running() ? requestAnimationFrame(tick) : 0;
+  }
+  function start() {
+    if (raf || !running()) return;
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
+  }
+  size();
+  /* web fonts move the copy, and the scenes steer around it */
+  if (document.fonts) document.fonts.ready.then(function () { scene = null; size(); });
+  new ResizeObserver(size).observe(box);
+  new IntersectionObserver(function (e) { inView = e[0].isIntersecting; start(); }).observe(host);
+  document.addEventListener('visibilitychange', start);
+  start();
+};
+/* a small seeded random, so each scene lays out the same way every time */
+window.ctaBg.rng = function (seed) {
+  return function () {
+    seed = seed + 0x6D2B79F5 | 0;
+    var r = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    r = r + Math.imul(r ^ r >>> 7, 61 | r) ^ r;
+    return ((r ^ r >>> 14) >>> 0) / 4294967296;
+  };
+};
+/* the box around the headline, the copy and the button */
+window.ctaBg.copy = function (at) {
+  var h = at('.cta h2'), p = at('.cta p'), b = at('.cta .btn');
+  var x = Math.min(h.x, p.x, b.x), r = Math.max(h.right, p.right, b.right);
+  return { x: x, y: h.y, right: r, bottom: b.bottom, w: r - x, h: b.bottom - h.y, btn: b };
+};
+window.ctaBg.ease = function (u) {
+  u = Math.min(Math.max(u, 0), 1);
+  return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+};
+</script></template>
+
+<!-- 1 · Clusters: dots wander; most of them gather into four
+     clusters outside the copy (beside it when the margins are wide
+     enough, above and below it otherwise), turn mint, get a dashed
+     ring, hold, and scatter. The rest stay loose, as noise. -->
+<template id="opt-1"><script>
+ctaBg(function (W, H, at) {
+  var rnd = ctaBg.rng(7), ease = ctaBg.ease, box = ctaBg.copy(at), C, i;
+  if (box.x > 170) {
+    var l = box.x / 2, r = (box.right + W) / 2, m = Math.min(box.x / 2 - 28, 78);
+    C = [[l - m * 0.3, H * 0.3, m * 0.8], [l + m * 0.35, H * 0.74, m * 0.5],
+         [r, H * 0.6, m], [r - m * 0.4, H * 0.22, m * 0.42]];
+  } else {
+    var top = box.y, bot = H - box.bottom, yb = box.bottom + bot / 2;
+    var mt = Math.max(12, Math.min(top / 2 - 20, 34)), mb = Math.max(12, Math.min(bot / 2 - 20, 34));
+    C = [[W * 0.24, top / 2, mt], [W * 0.72, top * 0.46, mt * 0.6],
+         [W * 0.7, yb, mb], [W * 0.24, yb + 4, mb * 0.55]];
+  }
+  var area = 0;
+  C.forEach(function (c) { area += c[2] * c[2]; });
+  var N = Math.round(Math.min(Math.max(W * H / 2300, 110), 300)), dots = [];
+  for (i = 0; i < N; i++) {
+    var d = { bx: rnd() * W, by: rnd() * H, ax: 15 + rnd() * 40, ay: 15 + rnd() * 40,
+              wx: 0.12 + rnd() * 0.25, wy: 0.12 + rnd() * 0.25, px: rnd() * 6.2832, py: rnd() * 6.2832,
+              lag: rnd(), k: -1 };
+    if (rnd() < 0.78) {
+      var q = rnd() * area, k = 0;
+      while (k < C.length - 1 && q > C[k][2] * C[k][2]) { q -= C[k][2] * C[k][2]; k++; }
+      var a = rnd() * 6.2832, rad = C[k][2] * 0.92 * Math.pow(rnd(), 0.75);
+      d.k = k; d.tx = C[k][0] + Math.cos(a) * rad; d.ty = C[k][1] + Math.sin(a) * rad;
+    }
+    dots.push(d);
+  }
+  var CYCLE = 14;
+  return {
+    still: 9,
+    draw: function (c, t) {
+      var p = t % CYCLE;
+      dots.forEach(function (d) {
+        var x = d.bx + d.ax * Math.sin(t * d.wx + d.px);
+        var y = d.by + d.ay * Math.sin(t * d.wy + d.py);
+        var s = 0;
+        if (d.k >= 0) {
+          // gather from 4 s, hold, scatter from 11 s
+          s = p < 11 ? ease((p - 4 - d.lag * 1.2) / 2) : 1 - ease((p - 11 - d.lag * 0.8) / 2);
+          x += (d.tx - x) * s; y += (d.ty - y) * s;
+        }
+        c.globalAlpha = 0.3 + 0.45 * s;
+        c.fillStyle = 'rgb(' + Math.round(255 - 96 * s) + ',' + Math.round(255 - 13 * s) + ',' + Math.round(255 - 101 * s) + ')';
+        c.beginPath();
+        c.arc(x, y, 1.9 + 0.5 * s, 0, 6.2832);
+        c.fill();
+      });
+      // a ring round each cluster once it has formed
+      var ring = p < 11 ? ease((p - 6.2) / 1) : 1 - ease((p - 11) / 0.8);
+      if (ring > 0) {
+        c.globalAlpha = 0.5 * ring;
+        c.strokeStyle = '#9FF29A';
+        c.lineWidth = 1.2;
+        c.setLineDash([3, 4]);
+        C.forEach(function (k) {
+          c.beginPath();
+          c.arc(k[0], k[1], k[2] * 1.18 + 4, 0, 6.2832);
+          c.stroke();
+        });
+        c.setLineDash([]);
+      }
+    }
+  };
+});
+</script></template>
+
+<!-- 2 · Decode: a grid of digits, each changing at its own pace.
+     A scan runs left to right every 12 s; behind it the digits
+     inside a bar chart along the foot of the section freeze and
+     go mint. They let go again, left to right, at 9.5 s. Drawn
+     20 times a second. -->
+<template id="opt-2"><script>
+ctaBg(function (W, H, at) {
+  var rnd = ctaBg.rng(3), ease = ctaBg.ease, box = ctaBg.copy(at);
+  var fs = W < 600 ? 10 : 12, cw = Math.round(fs * 0.95), ch = Math.round(fs * 1.55);
+  var cols = Math.ceil(W / cw), rows = Math.floor(H / ch);
+  var ox = (W - (cols - 1) * cw) / 2, oy = (H - rows * ch) / 2 + ch / 2;
+  // the chart: bars two cells wide along the foot, never up into the button
+  var room = Math.floor((H - box.bottom - 14) / ch);
+  var hmax = Math.max(2, Math.min(room, 6));
+  var heights = [], i, j;
+  for (i = 0; i < cols; i++) {
+    var u = i / (cols - 1), bar = Math.floor(i / 3);
+    var f = 0.22 + 0.6 * u + 0.18 * Math.sin(bar * 1.7) * Math.sin(bar * 0.53);
+    heights.push(i % 3 === 2 ? 0 : Math.max(1, Math.round(hmax * Math.min(f, 1))));
+  }
+  // digits fade out towards the copy, so it sits in a soft clearing
+  var cells = [];
+  for (j = 0; j < rows; j++) {
+    for (i = 0; i < cols; i++) {
+      var x = ox + i * cw, y = oy + j * ch;
+      var dx = Math.max(box.x - x, 0, x - box.right), dy = Math.max(box.y - y, 0, y - box.bottom);
+      cells.push({
+        x: x, y: y, seed: rnd() * 1000, rate: 0.4 + rnd() * 2.2,
+        dim: Math.min(Math.hypot(dx, dy) / 56, 1),
+        chart: rows - 1 - j < heights[i]
+      });
+    }
+  }
+  function digit(cell, n) {
+    var v = Math.sin(cell.seed * 12.9898 + n * 78.233) * 43758.5453;
+    return String(Math.floor((v - Math.floor(v)) * 10));
+  }
+  var CYCLE = 12, S0 = 1.5, SWEEP = 2.6, OFF = 9.5;
+  var font = '500 ' + fs + 'px Inter, ui-monospace, monospace';
+  var bold = '700 ' + fs + 'px Inter, ui-monospace, monospace';
+  return {
+    still: 7,
+    fps: 20,
+    draw: function (c, t) {
+      var p = t % CYCLE, n0 = Math.floor(t / CYCLE);
+      var sx = (p - S0) / SWEEP * (W + 160) - 80;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.font = font;
+      c.fillStyle = '#FFFFFF';
+      var mint = [];
+      cells.forEach(function (cell) {
+        // when the scan passes this column, and how lit the cell is now
+        var tLock = S0 + (cell.x + 80) / (W + 160) * SWEEP;
+        var m = 0;
+        if (cell.chart) {
+          m = p < OFF ? Math.min(Math.max((p - tLock) / 0.25, 0), 1) : 1 - ease((p - OFF - cell.x / W * 0.9) / 0.6);
+          if (m > 0.02) { mint.push([cell, m, n0 * CYCLE + tLock]); return; }
+        }
+        // the scan brightens what it passes for a moment
+        var near = p > S0 && p < S0 + SWEEP ? Math.max(0, 1 - Math.abs(sx - cell.x) / 70) : 0;
+        c.globalAlpha = (0.04 + 0.07 * cell.dim) * (1 + 2.5 * near);
+        c.fillText(digit(cell, Math.floor(t * cell.rate + cell.seed)), cell.x, cell.y);
+      });
+      c.font = bold;
+      c.fillStyle = '#9FF29A';
+      mint.forEach(function (e) {
+        c.globalAlpha = 0.15 + 0.8 * e[1];
+        // frozen on the digit it showed when the scan went by
+        c.fillText(digit(e[0], Math.floor(e[2] * e[0].rate + e[0].seed)), e[0].x, e[0].y);
+      });
+      // the scan line itself, brightest along the chart
+      if (p > S0 && p < S0 + SWEEP) {
+        var g = c.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, 'rgba(159,242,154,0)');
+        g.addColorStop(0.55, 'rgba(159,242,154,0.12)');
+        g.addColorStop(1, 'rgba(159,242,154,0.6)');
+        c.globalAlpha = 1;
+        c.fillStyle = g;
+        c.fillRect(sx - 1, 0, 2, H);
+      }
+    }
+  };
+});
+</script></template>
+
+<!-- 3 · Ripple: a dot grid; three rings run out from behind the
+     headline, a third of a period apart, and the dots they cross
+     swell and go mint -->
+<template id="opt-3"><script>
+ctaBg(function (W, H, at) {
+  var S = W < 600 ? 22 : 28;
+  var cols = Math.floor(W / S) + 2, rows = Math.floor(H / S) + 2;
+  var ox = (W - (cols - 1) * S) / 2, oy = (H - (rows - 1) * S) / 2;
+  var cx = W / 2, cy = at('.cta h2').cy;
+  var R = Math.max(Math.hypot(cx, cy), Math.hypot(cx, H - cy));
+  var PERIOD = 9, BAND = 60, RINGS = 3;
+  return {
+    still: 2.6,
+    draw: function (c, t) {
+      for (var i = 0; i < cols; i++) {
+        for (var j = 0; j < rows; j++) {
+          var x = ox + i * S, y = oy + j * S;
+          var d = Math.hypot(x - cx, y - cy), k = 0;
+          for (var n = 0; n < RINGS; n++) {
+            var u = (t / PERIOD + n / RINGS) % 1, r = u * (R + BAND);
+            var e = Math.exp(-Math.pow((d - r) / BAND * 1.6, 2)) * (1 - 0.6 * u);
+            if (e > k) k = e;
+          }
+          c.globalAlpha = 0.26 + 0.55 * k;
+          c.fillStyle = k > 0.5 ? '#9FF29A' : '#FFFFFF';
+          c.beginPath();
+          c.arc(x, y, 1.3 + 1.9 * k, 0, 6.2832);
+          c.fill();
+        }
+      }
+    }
+  };
+});
+</script></template>
+
+<!-- 4 · Contours, as on Exhibitions: marching squares over two
+     octaves of 3D Perlin noise, the third axis being time; nine
+     levels, the middle one in mint. Redrawn 24 times a second. -->
+<template id="opt-4"><script>
+ctaBg(function (W, H) {
+  var rnd = ctaBg.rng(5), P = [], i;
+  for (i = 0; i < 256; i++) P[i] = i;
+  for (i = 255; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), tmp = P[i]; P[i] = P[j]; P[j] = tmp; }
+  for (i = 0; i < 256; i++) P[256 + i] = P[i];
+  function fade(x) { return x * x * x * (x * (x * 6 - 15) + 10); }
+  function mix(t, a, b) { return a + t * (b - a); }
+  function grad(h, x, y, z) {
+    h &= 15;
+    var u = h < 8 ? x : y, v = h < 4 ? y : h === 12 || h === 14 ? x : z;
+    return ((h & 1) ? -u : u) + ((h & 2) ? -v : v);
+  }
+  function noise(x, y, z) {
+    var X = Math.floor(x) & 255, Y = Math.floor(y) & 255, Z = Math.floor(z) & 255;
+    x -= Math.floor(x); y -= Math.floor(y); z -= Math.floor(z);
+    var u = fade(x), v = fade(y), w = fade(z);
+    var A = P[X] + Y, AA = P[A] + Z, AB = P[A + 1] + Z, B = P[X + 1] + Y, BA = P[B] + Z, BB = P[B + 1] + Z;
+    return mix(w, mix(v, mix(u, grad(P[AA], x, y, z), grad(P[BA], x - 1, y, z)),
+                         mix(u, grad(P[AB], x, y - 1, z), grad(P[BB], x - 1, y - 1, z))),
+                  mix(v, mix(u, grad(P[AA + 1], x, y, z - 1), grad(P[BA + 1], x - 1, y, z - 1)),
+                         mix(u, grad(P[AB + 1], x, y - 1, z - 1), grad(P[BB + 1], x - 1, y - 1, z - 1))));
+  }
+  var g = W < 600 ? 10 : 12;
+  var nx = Math.ceil(W / g) + 1, ny = Math.ceil(H / g) + 1;
+  var val = new Float32Array(nx * ny);
+  var LEVELS = [];
+  for (i = -4; i <= 4; i++) LEVELS.push(i * 0.1);
+  // which cell edges each corner pattern crosses: 0 top, 1 right, 2 bottom, 3 left
+  var CASES = [null, [3, 2], [2, 1], [3, 1], [0, 1], [0, 1, 2, 3], [0, 2], [3, 0],
+               [3, 0], [0, 2], [0, 3, 1, 2], [0, 1], [3, 1], [2, 1], [3, 2], null];
+  return {
+    still: 0,
+    fps: 24,
+    draw: function (c, t) {
+      var z = t * 0.05, a, b, cc, d, x, y, L;
+      for (var jj = 0; jj < ny; jj++) {
+        for (var ii = 0; ii < nx; ii++) {
+          val[jj * nx + ii] = noise(ii * g / 380, jj * g / 380, z) + 0.2 * noise(ii * g / 150 + 40, jj * g / 150, z * 1.6);
+        }
+      }
+      function edge(e) {
+        if (e === 0) return [x + g * (L - a) / (b - a), y];
+        if (e === 1) return [x + g, y + g * (L - b) / (cc - b)];
+        if (e === 2) return [x + g * (L - d) / (cc - d), y + g];
+        return [x, y + g * (L - a) / (d - a)];
+      }
+      LEVELS.forEach(function (lev, n) {
+        L = lev;
+        var accent = n === 4;
+        c.strokeStyle = accent ? 'rgba(159,242,154,0.55)' : 'rgba(255,255,255,0.17)';
+        c.lineWidth = accent ? 1.6 : 1.1;
+        c.beginPath();
+        for (var j = 0; j < ny - 1; j++) {
+          for (var i = 0; i < nx - 1; i++) {
+            a = val[j * nx + i]; b = val[j * nx + i + 1]; cc = val[(j + 1) * nx + i + 1]; d = val[(j + 1) * nx + i];
+            var segs = CASES[(a > L ? 8 : 0) | (b > L ? 4 : 0) | (cc > L ? 2 : 0) | (d > L ? 1 : 0)];
+            if (!segs) continue;
+            x = i * g; y = j * g;
+            for (var s = 0; s < segs.length; s += 2) {
+              var p0 = edge(segs[s]), p1 = edge(segs[s + 1]);
+              c.moveTo(p0[0], p0[1]);
+              c.lineTo(p1[0], p1[1]);
+            }
+          }
+        }
+        c.stroke();
+      });
+    }
+  };
+});
+</script></template>
+
+<!-- ============================================================
+     A copy of the section, with the page's CSS it uses, for when
+     this file can't fetch the live page: opened from disk, or in the
+     app's preview pane, which serves local files as data: URLs. Taken
+     from workshops/index.html on 6 December 2026.
+     ============================================================ -->
+<script type="text/html" id="snapshot"><!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mint:   #9FF29A;
+  --violet: #7B7BF0;
+  --black:  #0A0A0A;
+  --cream:  #EDE9E1;
+  --white:  #FFFFFF;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --max-w: 72rem;
+  --pad: 1.5rem;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--black);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.wrap {
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+.btn.decode {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+}
+.btn.decode .lbl { display: inline-block; font-variant-numeric: tabular-nums; }
+.btn.decode .arr {
+  flex: none;
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: -0.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.btn {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  padding: 0.875rem 1.75rem;
+  border: 2px solid var(--black);
+  background: var(--black);
+  color: var(--mint);
+}
+.cta {
+  background: var(--violet);
+  padding-block: 6.5rem;
+  text-align: center;
+}
+.cta h2 {
+  color: var(--white);
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  max-width: 18ch;
+  margin-inline: auto;
+}
+.cta h2 em { font-style: normal; font-weight: 600; }
+.cta p {
+  margin: 1.5rem auto 2.5rem;
+  max-width: 36rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+</style>
+</head>
+<body>
+<main>
+<section class="cta" id="book">
+  <div class="wrap reveal">
+    <h2>Your next superpower is already <em>in your&nbsp;data.</em></h2>
+    <p>Tell us where your team struggles: the research, the visuals or the story. We will shape the modules around it and send a proposal within a week.</p>
+    <a class="btn decode" href="mailto:hello@nutgraf.studio?subject=Workshop%20booking"><span class="lbl">Book a workshop</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg></a>
+  </div>
+</section>
+</main>
+</body>
+</html>
+</script>
+
+<script>
+(function () {
+  /* over http the frames fetch the live page; opened from disk or in
+     the app's preview pane (a data: URL) they use the copy above */
+  var served = /^https?:$/.test(location.protocol);
+  var local = false;
+  var pageUrl = served ? new URL('workshops/', location.href).href : '';
+  /* the page's GA4 snippet comes out, so previews don't count as visits */
+  var GA = /<script async src="https:\/\/www\.googletagmanager\.com[\s\S]*?<\/script>\s*<script>[\s\S]*?<\/script>/;
+  /* the overview, and ?solo: the section alone, without the page's own
+     scripts (so the reveal never runs: the copy is shown outright); the
+     overview draws at 1x, since the frame is shown at half size */
+  var ALONE = 'html { scroll-behavior: auto; } body { background: #0A0A0A; } .reveal { opacity: 1; transform: none; }';
+  var SOLO = '.cta { min-height: 100svh; display: grid; align-content: center; }';
+  var THUMB_JS = 'Object.defineProperty(window, "devicePixelRatio", { get: function () { return 1; } });';
+  /* ?solo=N&at=S, for still captures: a clock that steps 1/60 s a frame
+     and stops S seconds in, so a headless browser lands on that moment */
+  var at = parseFloat(new URLSearchParams(location.search).get('at'));
+  var CLOCK = isFinite(at) ? '(function () { var f = 0, s = ' + at * 1000 + '; performance.now = function () { return f; };' +
+    ' window.requestAnimationFrame = function (cb) { return setTimeout(function () { if (f < s) f += 1000 / 60; cb(f); }, 0); }; })();' : '';
+
+  function part(id, tag) {
+    var n = document.getElementById(id).content.querySelector(tag);
+    return n ? n.textContent : '';
+  }
+  /* the section alone: everything else in the body, and every script,
+     comes out */
+  function alone(html) {
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    doc.querySelectorAll('script').forEach(function (s) { s.remove(); });
+    Array.prototype.slice.call(doc.body.children).forEach(function (n) { if (n.tagName !== 'MAIN') n.remove(); });
+    Array.prototype.slice.call(doc.querySelector('main').children).forEach(function (n) { if (!n.classList.contains('cta')) n.remove(); });
+    return '<!DOCTYPE html>' + doc.documentElement.outerHTML;
+  }
+  /* option 1 is the page as served; "before" hides its canvas; the
+     others hide it and add their own. In the overview, ?solo and the
+     local copy the page's scripts are gone, so option 1 brings its
+     scene back too. */
+  function inject(html, opt, mode) {
+    var own = opt !== '0' && (opt !== '1' || mode !== 'page');
+    if (mode !== 'page') html = alone(html);
+    var style = (opt === '0' ? '.cta-bg { display: none; }' : own ? part('opt-base', 'style') : '') + (mode === 'page' ? 'html { scroll-behavior: auto; }' : ALONE) + (mode === 'solo' ? SOLO : '');
+    var pre = mode === 'thumb' ? THUMB_JS : CLOCK;   /* in the head, so the page's own scripts get it too */
+    html = html.replace('</head>', (pre ? '<script>' + pre + '<\/script>' : '') + '<style id="cta-opt">' + style + '</style></head>');
+    if (!own) return html;
+    return html.replace(/<\/body>(?![\s\S]*<\/body>)/,
+      '<script>' + part('opt-base', 'script') + part('opt-' + opt, 'script') + '<\/script></body>');
+  }
+
+  var view = document.getElementById('view');
+  var stage = view.parentNode;
+  var solo = new URLSearchParams(location.search).get('solo');
+  var current = /^[0-4]$/.test(solo) ? solo : '1';
+  var page = null;
+  if (solo) document.body.classList.add('solo');
+
+  (served ? fetch(pageUrl, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r; return r.text(); }) : Promise.reject())
+  .then(function (html) {
+    return html.replace(GA, '').replace('<head>', '<head><base href="' + pageUrl + '">');
+  }, function () {
+    local = true;
+    document.body.classList.add('local');
+    return document.getElementById('snapshot').textContent;
+  }).then(function (html) {
+    page = html;
+    if (!solo) document.querySelectorAll('.thumb').forEach(function (box) {
+      var f = box.querySelector('iframe');
+      f.srcdoc = inject(page, box.dataset.opt, 'thumb');
+      fit(box, f);
+      box.addEventListener('click', function () {
+        show(box.dataset.opt);
+        document.getElementById('viewer').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+    view.addEventListener('load', function () {
+      if (solo || local) return;
+      var d = view.contentDocument, w = view.contentWindow;
+      /* open on the section, just under the fixed menu bar; again once
+         the fonts have settled the layout above it */
+      function toCta() {
+        var cta = d.getElementById('book'), nav = d.querySelector('.nav');
+        if (cta) w.scrollTo(0, cta.getBoundingClientRect().top + w.scrollY - (nav ? nav.offsetHeight : 0));
+      }
+      toCta();
+      d.fonts.ready.then(toCta);
+      /* in-page anchors would resolve against <base> and leave the
+         preview, so they scroll inside it instead */
+      d.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!a) return;
+        e.preventDefault();
+        var t = d.getElementById(a.getAttribute('href').slice(1));
+        (t || d.documentElement).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+    show(current);
+  });
+
+  /* a 1280-wide section scaled to the card; the frame takes the
+     section's own height */
+  function fit(box, f) {
+    function measure() {
+      var d = f.contentDocument, h = d && d.querySelector('.cta') ? d.querySelector('.cta').offsetHeight : 0;
+      if (h) { f.style.height = h + 'px'; box.style.aspectRatio = '1280 / ' + h; }
+      f.style.transform = 'scale(' + box.clientWidth / 1280 + ')';
+    }
+    measure();
+    f.addEventListener('load', function () { measure(); f.contentDocument.fonts.ready.then(measure); });
+    new ResizeObserver(measure).observe(box);
+  }
+
+  function show(opt) {
+    current = opt;
+    if (page) view.srcdoc = inject(page, opt, solo || local ? 'solo' : 'page');
+    document.querySelectorAll('.seg [data-opt]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.opt === opt ? 'true' : 'false');
+    });
+    document.querySelectorAll('.thumb').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.opt === opt);
+    });
+    document.querySelector('.alone').href = '?solo=' + opt;
+  }
+
+  document.querySelectorAll('.seg [data-opt]').forEach(function (b) {
+    b.addEventListener('click', function () { show(b.dataset.opt); });
+  });
+  document.querySelectorAll('.seg [data-width]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var phone = b.dataset.width === 'phone';
+      stage.classList.toggle('phone', phone);
+      document.querySelectorAll('.seg [data-width]').forEach(function (o) {
+        o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
+      });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

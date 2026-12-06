@@ -1015,6 +1015,14 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
   font-weight: 500;
 }
 
+/* ---------- Background: data points that gather into clusters ----------
+   A canvas behind the section's content, drawn by the "CTA background"
+   script at the end of the page (option 1 of workshop-cta-options.html). */
+.cta { position: relative; overflow: hidden; isolation: isolate; }
+.cta > .wrap { position: relative; z-index: 1; }
+.cta-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.cta-bg canvas { display: block; width: 100%; height: 100%; }
+
 /* ============================================================
    8. FOOTER — black, same as home
    ============================================================ */
@@ -1516,6 +1524,152 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
   if ('ResizeObserver' in window) new ResizeObserver(size).observe(box);
   else window.addEventListener('resize', size);
   new IntersectionObserver(function (e) { inView = e[0].isIntersecting; start(); }).observe(hero);
+  document.addEventListener('visibilitychange', start);
+  start();
+})();
+
+/* CTA background: signal from noise. Loose data points drift across the
+   violet; most of them gather into four clusters outside the copy (in
+   the margins beside it when there is room, above and below it on
+   phones), turn mint, get a dashed ring, hold, and scatter again: a
+   14-second loop on a canvas behind the closing section. The rest stay
+   loose, as noise. It runs only while the section is on screen and the
+   tab is in front; under reduced motion it draws the clusters formed. */
+(function () {
+  var cta = document.querySelector('.cta');
+  if (!cta) return;
+  var box = document.createElement('div');
+  box.className = 'cta-bg';
+  box.setAttribute('aria-hidden', 'true');
+  var cv = document.createElement('canvas');
+  box.appendChild(cv);
+  cta.insertBefore(box, cta.firstChild);
+  var ctx = cv.getContext('2d');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var CYCLE = 14;
+  var W = 0, H = 0, dots = [], groups = [];
+
+  /* a small seeded random, so the dots lay out the same way every time */
+  function rng(seed) {
+    return function () {
+      seed = seed + 0x6D2B79F5 | 0;
+      var r = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      r = r + Math.imul(r ^ r >>> 7, 61 | r) ^ r;
+      return ((r ^ r >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function ease(u) {
+    u = Math.min(Math.max(u, 0), 1);
+    return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+  }
+  /* an element's box inside the section, ignoring the reveal's transform */
+  function at(el) {
+    var x = 0, y = 0, w = el.offsetWidth, h = el.offsetHeight;
+    for (; el && el !== cta; el = el.offsetParent) { x += el.offsetLeft; y += el.offsetTop; }
+    return { x: x, y: y, right: x + w, bottom: y + h };
+  }
+
+  /* four clusters [x, y, radius] clear of the headline, copy and
+     button; then the dots, most of them with a place in a cluster */
+  function layout() {
+    var rnd = rng(7), i;
+    var h = at(cta.querySelector('h2')), p = at(cta.querySelector('p')), b = at(cta.querySelector('.btn'));
+    var left = Math.min(h.x, p.x, b.x), right = Math.max(h.right, p.right, b.right);
+    if (left > 170) {
+      var l = left / 2, r = (right + W) / 2, m = Math.min(left / 2 - 28, 78);
+      groups = [[l - m * 0.3, H * 0.3, m * 0.8], [l + m * 0.35, H * 0.74, m * 0.5],
+                [r, H * 0.6, m], [r - m * 0.4, H * 0.22, m * 0.42]];
+    } else {
+      var top = h.y, bot = H - b.bottom, yb = b.bottom + bot / 2;
+      var mt = Math.max(12, Math.min(top / 2 - 20, 34)), mb = Math.max(12, Math.min(bot / 2 - 20, 34));
+      groups = [[W * 0.24, top / 2, mt], [W * 0.72, top * 0.46, mt * 0.6],
+                [W * 0.7, yb, mb], [W * 0.24, yb + 4, mb * 0.55]];
+    }
+    var area = 0;
+    groups.forEach(function (g) { area += g[2] * g[2]; });
+    var n = Math.round(Math.min(Math.max(W * H / 2300, 110), 300));
+    dots = [];
+    for (i = 0; i < n; i++) {
+      var d = { bx: rnd() * W, by: rnd() * H, ax: 15 + rnd() * 40, ay: 15 + rnd() * 40,
+                wx: 0.12 + rnd() * 0.25, wy: 0.12 + rnd() * 0.25, px: rnd() * 6.2832, py: rnd() * 6.2832,
+                lag: rnd(), k: -1 };
+      if (rnd() < 0.78) {
+        /* bigger clusters draw more dots, packed towards the middle */
+        var q = rnd() * area, k = 0;
+        while (k < groups.length - 1 && q > groups[k][2] * groups[k][2]) { q -= groups[k][2] * groups[k][2]; k++; }
+        var a = rnd() * 6.2832, rad = groups[k][2] * 0.92 * Math.pow(rnd(), 0.75);
+        d.k = k; d.tx = groups[k][0] + Math.cos(a) * rad; d.ty = groups[k][1] + Math.sin(a) * rad;
+      }
+      dots.push(d);
+    }
+  }
+
+  function draw(t) {
+    var p = t % CYCLE;
+    ctx.clearRect(0, 0, W, H);
+    dots.forEach(function (d) {
+      var x = d.bx + d.ax * Math.sin(t * d.wx + d.px);
+      var y = d.by + d.ay * Math.sin(t * d.wy + d.py);
+      var s = 0;
+      if (d.k >= 0) {
+        /* gather from 4 s, hold, scatter from 11 s */
+        s = p < 11 ? ease((p - 4 - d.lag * 1.2) / 2) : 1 - ease((p - 11 - d.lag * 0.8) / 2);
+        x += (d.tx - x) * s; y += (d.ty - y) * s;
+      }
+      ctx.globalAlpha = 0.3 + 0.45 * s;
+      /* white to mint (#9FF29A) as the dot finds its cluster */
+      ctx.fillStyle = 'rgb(' + Math.round(255 - 96 * s) + ',' + Math.round(255 - 13 * s) + ',' + Math.round(255 - 101 * s) + ')';
+      ctx.beginPath();
+      ctx.arc(x, y, 1.9 + 0.5 * s, 0, 6.2832);
+      ctx.fill();
+    });
+    /* a dashed ring round each cluster once it has formed */
+    var ring = p < 11 ? ease((p - 6.2) / 1) : 1 - ease((p - 11) / 0.8);
+    if (ring > 0) {
+      ctx.globalAlpha = 0.5 * ring;
+      ctx.strokeStyle = '#9FF29A';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([3, 4]);
+      groups.forEach(function (g) {
+        ctx.beginPath();
+        ctx.arc(g[0], g[1], g[2] * 1.18 + 4, 0, 6.2832);
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  var t = 0, last = 0, raf = 0, inView = false;
+  function size(force) {
+    var w = box.clientWidth, h = box.clientHeight;
+    if (!force && dots.length && w === W && Math.abs(h - H) < 2) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = w; H = h;
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    layout();
+    draw(still ? 9 : t);
+  }
+  function running() { return !still && inView && !document.hidden; }
+  function tick(now) {
+    t += Math.min((now - last) / 1000, 0.1);
+    last = now;
+    draw(t);
+    raf = running() ? requestAnimationFrame(tick) : 0;
+  }
+  function start() {
+    if (raf || !running()) return;
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
+  }
+  size();
+  /* the web fonts reflow the copy, and the clusters keep clear of it */
+  if (document.fonts) document.fonts.ready.then(function () { size(true); });
+  if ('ResizeObserver' in window) new ResizeObserver(function () { size(); }).observe(box);
+  else window.addEventListener('resize', function () { size(); });
+  new IntersectionObserver(function (e) { inView = e[0].isIntersecting; start(); }).observe(cta);
   document.addEventListener('visibilitychange', start);
   start();
 })();
