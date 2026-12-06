@@ -23,10 +23,8 @@ Plan an exhibition
 = Ideiamo una mostra
 · opening the doors
 = · si aprono le porte
-Exhibitions · Cultural diplomacy
-= Mostre · Diplomazia culturale
-We design data exhibitions for embassies, cultural institutes and trade agencies, turning the ties between two countries into a show the public stops for.
-= Progettiamo mostre di dati per ambasciate, istituti di cultura e agenzie per il commercio estero, e trasformiamo i legami tra due paesi in un racconto che il pubblico si ferma a guardare.
+Like the exhibition we created for the Italian Embassy in Romania, we design data exhibitions for embassies, cultural institutes and trade agencies, turning the ties between two countries into a show the public stops for.
+= Come abbiamo fatto con la mostra per l’Ambasciata d’Italia in Romania, progettiamo mostre di dati per ambasciate, istituti di cultura e agenzie per il commercio estero, e trasformiamo i legami tra due paesi in un racconto che il pubblico si ferma a guardare.
 Pause background video
 = Metti in pausa il video di sfondo
 Pause

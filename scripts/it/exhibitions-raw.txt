@@ -2,13 +2,13 @@
 # See scripts/build_it.py.
 
 @@ hero headline: three lines, the underline on the last
-        <span class="hero-line"><span>Diplomacy</span></span>
-        <span class="hero-line"><span>takes <em>shape</em></span></span>
-        <span class="hero-line"><span><em class="fx">through data.<svg
+        <span class="hero-line"><span>We turn your data</span></span>
+        <span class="hero-line"><span>into a <em>real-life</em></span></span>
+        <span class="hero-line"><span><em class="fx">experience.<svg
 ==
-        <span class="hero-line"><span>La diplomazia</span></span>
-        <span class="hero-line"><span>prende <em>forma</em></span></span>
-        <span class="hero-line"><span><em class="fx">nei dati.<svg
+        <span class="hero-line"><span>Trasformiamo i vostri dati</span></span>
+        <span class="hero-line"><span>in <em>esperienze</em></span></span>
+        <span class="hero-line"><span><em class="fx">da vivere.<svg
 
 @@ case study tagline: the Italian title alone, no English gloss
 <p class="case-tag"><em lang="it">Italia e Romania, raccontate con i dati.</em> Italy and Romania, told with data.</p>
