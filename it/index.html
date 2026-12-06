@@ -326,23 +326,23 @@ h1, h2, h3 {
 .nav-links a:hover,
 .nav-links a:focus-visible { border-bottom-color: var(--black); }
 
-/* Workshops / Exhibitions / Reports are pages of their own: an accent arrow
-   follows the label and nudges up and out on hover */
-.nav-links a.page-link .arr {
-  display: inline-block;
-  width: 0.6em;
-  height: 0.6em;
-  margin-left: 0.3em;
-  vertical-align: 0.02em;
-  fill: none;
-  stroke: var(--violet);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+/* Reports / Workshops / Exhibitions are pages of their own: a short
+   hairline sets them apart from this page's sections, wherever those
+   sections show in the bar */
+@media (min-width: 960px) {
+  .nav-links li.pages-start { position: relative; margin-left: 1.25rem; }
+  .nav-links li.pages-start::before {
+    content: "";
+    position: absolute;
+    left: -1.25rem;
+    top: 50%;
+    width: 1px;
+    height: 0.875rem;
+    margin: -0.4375rem 0 0 -0.5px;
+    background: currentColor;
+    opacity: 0.3;
+  }
 }
-.nav-links a.page-link:hover .arr,
-.nav-links a.page-link:focus-visible .arr { transform: translate(2px, -2px); }
 
 .nav-links a.chip {
   background: var(--black);
@@ -377,8 +377,7 @@ h1, h2, h3 {
   transform: translateX(0);
 }
 @media (prefers-reduced-motion: reduce) {
-  .nav-links a.chip, .nav-links a.chip::before,
-  .nav-links a.page-link .arr { transition: none; }
+  .nav-links a.chip, .nav-links a.chip::before { transition: none; }
 }
 
 .nav-links a.icon-link {
@@ -423,7 +422,7 @@ h1, h2, h3 {
   .nav-links { gap: 0.75rem; }
   .nav-links a { font-size: 0.875rem; }
 }
-/* a page link never breaks its arrow onto a line of its own */
+/* a page link never breaks onto two lines */
 .nav-links a.page-link { white-space: nowrap; }
 /* Italian edition: the labels run longer, so up to small tablets the
    menu chip keeps only its first word ("Scriveteci", "Prenotate") and
@@ -680,7 +679,7 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
 .nav:not(.scrolled) .menu-toggle { color: var(--cream); }
 .nav:not(.scrolled) .nav-links a:hover,
 .nav:not(.scrolled) .nav-links a:focus-visible { border-bottom-color: var(--mint); }
-.nav:not(.scrolled) .nav-links a.page-link .arr { stroke: var(--mint); }
+.nav:not(.scrolled) .nav-links li.pages-start::before { background: var(--cream); }
 .nav:not(.scrolled) .nav-links a.chip { background: var(--mint); color: var(--black); }
 .nav:not(.scrolled) .nav-links a.chip:hover,
 .nav:not(.scrolled) .nav-links a.chip:focus-visible { color: var(--white); }
@@ -1821,9 +1820,9 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
         <li><a href="#services">Servizi</a></li>
         <li><a href="#methodology">Metodo</a></li>
         <li><a href="#partners">Partner</a></li>
-        <li><a class="page-link" href="/it/reports/">Report<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a></li>
-        <li><a class="page-link" href="/it/workshops/">Workshop<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a></li>
-        <li><a class="page-link" href="/it/exhibitions/">Mostre<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a></li>
+        <li class="pages-start"><a class="page-link" href="/it/reports/">Report</a></li>
+        <li><a class="page-link" href="/it/workshops/">Workshop</a></li>
+        <li><a class="page-link" href="/it/exhibitions/">Mostre</a></li>
         <!-- Work nav link disabled for v1 launch — re-enable with the section below -->
         <!-- <li><a href="#work">Work</a></li> -->
         <li><a class="chip" href="#contact">Scriveteci</a></li>

@@ -354,23 +354,23 @@ h1, h2, h3 {
 .nav-links a:hover,
 .nav-links a:focus-visible { border-bottom-color: var(--black); }
 
-/* Workshops / Exhibitions / Reports are pages of their own: an accent arrow
-   follows the label and nudges up and out on hover */
-.nav-links a.page-link .arr {
-  display: inline-block;
-  width: 0.6em;
-  height: 0.6em;
-  margin-left: 0.3em;
-  vertical-align: 0.02em;
-  fill: none;
-  stroke: var(--mint);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+/* Studio and the other pages lead off this page: a short hairline
+   sets them apart from this page's sections, wherever those
+   sections show in the bar */
+@media (min-width: 1024px) {
+  .nav-links li.pages-start { position: relative; margin-left: 1.25rem; }
+  .nav-links li.pages-start::before {
+    content: "";
+    position: absolute;
+    left: -1.25rem;
+    top: 50%;
+    width: 1px;
+    height: 0.875rem;
+    margin: -0.4375rem 0 0 -0.5px;
+    background: currentColor;
+    opacity: 0.3;
+  }
 }
-.nav-links a.page-link:hover .arr,
-.nav-links a.page-link:focus-visible .arr { transform: translate(2px, -2px); }
 
 /* booking chip: black pill, mint wipe on hover (home-page pattern) */
 .nav-links a.chip {
@@ -406,8 +406,7 @@ h1, h2, h3 {
   transform: translateX(0);
 }
 @media (prefers-reduced-motion: reduce) {
-  .nav-links a.chip, .nav-links a.chip::before,
-  .nav-links a.page-link .arr { transition: none; }
+  .nav-links a.chip, .nav-links a.chip::before { transition: none; }
 }
 
 .nav-links a.icon-link {
@@ -454,7 +453,7 @@ h1, h2, h3 {
   .nav-links { gap: 0.875rem; }
   .nav-links a { font-size: 0.875rem; }
 }
-/* a page link never breaks its arrow onto a line of its own */
+/* a page link never breaks onto two lines */
 .nav-links a.page-link { white-space: nowrap; }
 /* Italian edition: the labels run longer, so up to small tablets the
    menu chip keeps only its first word ("Scriveteci", "Prenotate") and
@@ -1097,11 +1096,11 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
     </a>
     <nav aria-label="Navigazione principale">
       <ul class="nav-links">
-        <li><a href="/it/">Studio</a></li>
         <li><a href="#modules">Moduli</a></li>
         <li><a href="#faq">FAQ</a></li>
-        <li><a class="page-link" href="/it/reports/">Report<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a></li>
-        <li><a class="page-link" href="/it/exhibitions/">Mostre<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a></li>
+        <li class="pages-start"><a href="/it/">Studio</a></li>
+        <li><a class="page-link" href="/it/reports/">Report</a></li>
+        <li><a class="page-link" href="/it/exhibitions/">Mostre</a></li>
         <li><a class="chip" href="#book">Prenotate<span class="chip-more"> un workshop</span></a></li>
         <li><a class="lang-switch" href="/workshops/" hreflang="en" lang="en" title="English">EN</a></li>
         <li>
