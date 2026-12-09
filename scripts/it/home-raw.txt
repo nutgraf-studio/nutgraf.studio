@@ -50,3 +50,8 @@ v.src = '/media/intre-noi-loop-piero-' + size + '.mp4';
 content="https://nutgraf.studio/og-image.jpg?v=2"
 ==
 content="https://nutgraf.studio/it/og-image.jpg?v=1"
+
+@@ structured data: the FAQ lives under /it/
+"@id": "https://nutgraf.studio/#faq",
+==
+"@id": "https://nutgraf.studio/it/#faq",

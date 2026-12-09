@@ -156,6 +156,38 @@ Back to Research
 back to Research
 = si torna alla Ricerca
 
+# ---- why us (FAQ; the same pairs translate the FAQPage JSON-LD)
+Why Nutgraf
+= Perché Nutgraf
+Why bring us your data
+= Perché portarci i vostri dati
+Questions to ask before you hire us.
+= Le domande da farci prima di affidarci un lavoro.
+Why work with nutgraf.studio instead of just asking AI?
+= Perché lavorare con nutgraf.studio invece di chiedere semplicemente all’AI?
+AI gives everyone the same generic answer. Our work is bespoke. We start from your question and your data, cross-check every figure against its source, and tailor the result to the people who will read it: a board, funders, the press or the public. We use AI too, where it saves time, but a person checks every number before anything is published.
+= L’AI dà a tutti la stessa risposta generica. Il nostro lavoro è su misura. Partiamo dalla vostra domanda e dai vostri dati, verifichiamo ogni cifra sulla fonte e adattiamo il risultato a chi lo leggerà: un consiglio di amministrazione, i finanziatori, la stampa o il grande pubblico. Usiamo anche noi l’AI, dove fa risparmiare tempo, ma prima della pubblicazione ogni numero lo controlla una persona.
+Will working with Nutgraf help us improve our data?
+= Lavorare con Nutgraf ci aiuterà a migliorare i nostri dati?
+Yes. Charting data is a quick way to find what's wrong with it: gaps, duplicates, totals that don't add up. While visualising our clients' data we have caught errors nobody had noticed, and suggested better ways to collect and record it.
+= Sì. Mettere i dati in un grafico è un modo rapido per scoprire che cosa non va: buchi, doppioni, totali che non tornano. Visualizzando i dati dei nostri clienti abbiamo trovato errori che nessuno aveva notato, e suggerito modi migliori per raccoglierli e registrarli.
+Our data is messy and incomplete. Is that a problem?
+= I nostri dati sono disordinati e incompleti. È un problema?
+No. Cleaning data is part of our job. We structure and check it, and where we can we fill the gaps from public records, field data and other sources. Before we design anything, we tell you what the data can and can't show.
+= No. Pulire i dati fa parte del nostro lavoro. Li strutturiamo e li controlliamo e, dove possibile, colmiamo le lacune con registri pubblici, rilevazioni sul campo e altre fonti. Prima di disegnare qualsiasi cosa, vi diciamo che cosa i dati possono mostrare e che cosa no.
+Will people actually read what you make?
+= Le persone leggeranno davvero quello che fate?
+We design for that. Each piece opens with its main finding, and each chart is chosen for what it has to show. Then we test the work with the people it is for and change what they find confusing, whether it's a printed report, a live report, a map or an exhibition panel.
+= Progettiamo per questo. Ogni lavoro parte dal risultato principale, e ogni grafico è scelto per ciò che deve mostrare. Poi lo mettiamo alla prova con le persone a cui è destinato e cambiamo ciò che trovano poco chiaro, che sia un report stampato, un live report, una mappa o un pannello di mostra.
+We already have a design team. Why bring you in?
+= Abbiamo già un team di design. Perché coinvolgere voi?
+Data design needs research and statistics as much as graphic design. We do the data work and leave your designers a chart system they can reuse, next year's report included. If you'd rather do it yourselves, our workshops train your team on your own data.
+= Il data design richiede ricerca e statistica quanto graphic design. Noi facciamo il lavoro sui dati e lasciamo ai vostri designer un sistema di grafici da riusare, anche per il report dell’anno prossimo. Se preferite farlo da soli, i nostri workshop formano il vostro team sui vostri dati.
+Have you worked with organisations like ours?
+= Avete già lavorato con organizzazioni come la nostra?
+Most likely. We work with media, NGOs, institutions, academia and companies. Clients and partners include the BBC, the Financial Times, Médecins Sans Frontières, Afrobarometer, PPC Group, the UiPath Foundation, the Istituto Italiano di Cultura and the Italian Trade Agency. We work worldwide, on site or remote, and our latest reports came out in English, French and Romanian.
+= Molto probabilmente sì. Lavoriamo con media, ONG, istituzioni, università e aziende. Tra clienti e partner ci sono la BBC, il Financial Times, Medici Senza Frontiere, Afrobarometer, PPC Group, la UiPath Foundation, l’Istituto Italiano di Cultura e l’Agenzia ICE. Lavoriamo in tutto il mondo, in presenza o da remoto, e i nostri ultimi report sono usciti in inglese, francese e rumeno.
+
 # ---- reach (the Sankey)
 Reach
 = Ambiti

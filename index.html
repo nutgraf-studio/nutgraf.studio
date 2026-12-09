@@ -151,6 +151,65 @@ gtag('config', 'G-Q8YD4TDRXT');
 }
 </script>
 
+<!-- The questions in the "Why bring us your data" section, word for word -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://nutgraf.studio/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why work with nutgraf.studio instead of just asking AI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AI gives everyone the same generic answer. Our work is bespoke. We start from your question and your data, cross-check every figure against its source, and tailor the result to the people who will read it: a board, funders, the press or the public. We use AI too, where it saves time, but a person checks every number before anything is published."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will working with Nutgraf help us improve our data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Charting data is a quick way to find what's wrong with it: gaps, duplicates, totals that don't add up. While visualising our clients' data we have caught errors nobody had noticed, and suggested better ways to collect and record it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Our data is messy and incomplete. Is that a problem?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Cleaning data is part of our job. We structure and check it, and where we can we fill the gaps from public records, field data and other sources. Before we design anything, we tell you what the data can and can't show."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will people actually read what you make?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We design for that. Each piece opens with its main finding, and each chart is chosen for what it has to show. Then we test the work with the people it is for and change what they find confusing, whether it's a printed report, a live report, a map or an exhibition panel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "We already have a design team. Why bring you in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Data design needs research and statistics as much as graphic design. We do the data work and leave your designers a chart system they can reuse, next year's report included. If you'd rather do it yourselves, our workshops train your team on your own data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Have you worked with organisations like ours?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most likely. We work with media, NGOs, institutions, academia and companies. Clients and partners include the BBC, the Financial Times, Médecins Sans Frontières, Afrobarometer, PPC Group, the UiPath Foundation, the Istituto Italiano di Cultura and the Italian Trade Agency. We work worldwide, on site or remote, and our latest reports came out in English, French and Romanian."
+      }
+    }
+  ]
+}
+</script>
+
 <!-- Single font import: Fraunces (display) + Inter (body) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -159,7 +218,7 @@ gtag('config', 'G-Q8YD4TDRXT');
 <style>
 /* ============================================================
    NUTGRAF.STUDIO — single-file landing page
-   Sections: NAV / HERO / SERVICES / METHODOLOGY / REACH / PARTNERS / WORK / CTA / FOOTER
+   Sections: NAV / HERO / SERVICES / METHODOLOGY / WHY US (FAQ) / REACH / PARTNERS / WORK / CTA / FOOTER
    Brand palette + type tokens below. Mobile-first CSS.
    ============================================================ */
 
@@ -1441,6 +1500,26 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
 }
 
 /* ============================================================
+   4a. WHY US — cream, six questions a client weighs before hiring
+   us, every answer in the open (the FAQPage JSON-LD in the head
+   carries the same text; keep the two in step)
+   ============================================================ */
+.faq { background: var(--cream); padding-block: 5rem; }
+.faq-list { margin-top: 2.5rem; display: grid; gap: 2rem; }
+@media (min-width: 800px) { .faq-list { grid-template-columns: 1fr 1fr; gap: 2.5rem 3rem; } }
+.faq-item { border-top: 2px solid var(--black); padding-top: 1rem; }
+.faq-item dt {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.375rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  margin-bottom: 0.625rem;
+}
+.faq-item dd { font-size: 0.9375rem; max-width: 36rem; }
+
+/* ============================================================
    4b. REACH — black, animated sankey (disciplines → sectors)
    ============================================================ */
 .sankey { background: var(--black); color: var(--cream); padding-block: 5rem; }
@@ -2190,6 +2269,47 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
         </li>
       </ol>
     </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     4a. WHY US — six questions a client weighs before hiring us.
+     The FAQPage JSON-LD in the head carries the same text: keep the
+     two in step (plain text only, no links or entities).
+     ============================================================ -->
+<section class="faq" id="faq" aria-labelledby="faq-heading">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Why Nutgraf</span>
+      <h2 id="faq-heading">Why bring us your data</h2>
+      <p>Questions to ask before you hire us.</p>
+    </div>
+    <dl class="faq-list reveal">
+      <div class="faq-item">
+        <dt>Why work with nutgraf.studio instead of just asking AI?</dt>
+        <dd>AI gives everyone the same generic answer. Our work is bespoke. We start from your question and your data, cross-check every figure against its source, and tailor the result to the people who will read it: a board, funders, the press or the public. We use AI too, where it saves time, but a person checks every number before anything is published.</dd>
+      </div>
+      <div class="faq-item">
+        <dt>Will working with Nutgraf help us improve our data?</dt>
+        <dd>Yes. Charting data is a quick way to find what's wrong with it: gaps, duplicates, totals that don't add up. While visualising our clients' data we have caught errors nobody had noticed, and suggested better ways to collect and record it.</dd>
+      </div>
+      <div class="faq-item">
+        <dt>Our data is messy and incomplete. Is that a problem?</dt>
+        <dd>No. Cleaning data is part of our job. We structure and check it, and where we can we fill the gaps from public records, field data and other sources. Before we design anything, we tell you what the data can and can't show.</dd>
+      </div>
+      <div class="faq-item">
+        <dt>Will people actually read what you make?</dt>
+        <dd>We design for that. Each piece opens with its main finding, and each chart is chosen for what it has to show. Then we test the work with the people it is for and change what they find confusing, whether it's a printed report, a live report, a map or an exhibition panel.</dd>
+      </div>
+      <div class="faq-item">
+        <dt>We already have a design team. Why bring you in?</dt>
+        <dd>Data design needs research and statistics as much as graphic design. We do the data work and leave your designers a chart system they can reuse, next year's report included. If you'd rather do it yourselves, our workshops train your team on your own data.</dd>
+      </div>
+      <div class="faq-item">
+        <dt>Have you worked with organisations like ours?</dt>
+        <dd>Most likely. We work with media, NGOs, institutions, academia and companies. Clients and partners include the BBC, the Financial Times, Médecins Sans Frontières, Afrobarometer, PPC Group, the UiPath Foundation, the Istituto Italiano di Cultura and the Italian Trade Agency. We work worldwide, on site or remote, and our latest reports came out in English, French and Romanian.</dd>
+      </div>
+    </dl>
   </div>
 </section>
 

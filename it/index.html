@@ -153,6 +153,65 @@ gtag('config', 'G-Q8YD4TDRXT');
 }
 </script>
 
+<!-- The questions in the "Why bring us your data" section, word for word -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://nutgraf.studio/it/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Perché lavorare con nutgraf.studio invece di chiedere semplicemente all’AI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "L’AI dà a tutti la stessa risposta generica. Il nostro lavoro è su misura. Partiamo dalla vostra domanda e dai vostri dati, verifichiamo ogni cifra sulla fonte e adattiamo il risultato a chi lo leggerà: un consiglio di amministrazione, i finanziatori, la stampa o il grande pubblico. Usiamo anche noi l’AI, dove fa risparmiare tempo, ma prima della pubblicazione ogni numero lo controlla una persona."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Lavorare con Nutgraf ci aiuterà a migliorare i nostri dati?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sì. Mettere i dati in un grafico è un modo rapido per scoprire che cosa non va: buchi, doppioni, totali che non tornano. Visualizzando i dati dei nostri clienti abbiamo trovato errori che nessuno aveva notato, e suggerito modi migliori per raccoglierli e registrarli."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I nostri dati sono disordinati e incompleti. È un problema?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Pulire i dati fa parte del nostro lavoro. Li strutturiamo e li controlliamo e, dove possibile, colmiamo le lacune con registri pubblici, rilevazioni sul campo e altre fonti. Prima di disegnare qualsiasi cosa, vi diciamo che cosa i dati possono mostrare e che cosa no."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Le persone leggeranno davvero quello che fate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Progettiamo per questo. Ogni lavoro parte dal risultato principale, e ogni grafico è scelto per ciò che deve mostrare. Poi lo mettiamo alla prova con le persone a cui è destinato e cambiamo ciò che trovano poco chiaro, che sia un report stampato, un live report, una mappa o un pannello di mostra."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Abbiamo già un team di design. Perché coinvolgere voi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Il data design richiede ricerca e statistica quanto graphic design. Noi facciamo il lavoro sui dati e lasciamo ai vostri designer un sistema di grafici da riusare, anche per il report dell’anno prossimo. Se preferite farlo da soli, i nostri workshop formano il vostro team sui vostri dati."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Avete già lavorato con organizzazioni come la nostra?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Molto probabilmente sì. Lavoriamo con media, ONG, istituzioni, università e aziende. Tra clienti e partner ci sono la BBC, il Financial Times, Medici Senza Frontiere, Afrobarometer, PPC Group, la UiPath Foundation, l’Istituto Italiano di Cultura e l’Agenzia ICE. Lavoriamo in tutto il mondo, in presenza o da remoto, e i nostri ultimi report sono usciti in inglese, francese e rumeno."
+      }
+    }
+  ]
+}
+</script>
+
 <!-- Single font import: Fraunces (display) + Inter (body) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -161,7 +220,7 @@ gtag('config', 'G-Q8YD4TDRXT');
 <style>
 /* ============================================================
    NUTGRAF.STUDIO — single-file landing page
-   Sections: NAV / HERO / SERVICES / METHODOLOGY / REACH / PARTNERS / WORK / CTA / FOOTER
+   Sections: NAV / HERO / SERVICES / METHODOLOGY / WHY US (FAQ) / REACH / PARTNERS / WORK / CTA / FOOTER
    Brand palette + type tokens below. Mobile-first CSS.
    ============================================================ */
 
@@ -1449,6 +1508,26 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
 }
 
 /* ============================================================
+   4a. WHY US — cream, six questions a client weighs before hiring
+   us, every answer in the open (the FAQPage JSON-LD in the head
+   carries the same text; keep the two in step)
+   ============================================================ */
+.faq { background: var(--cream); padding-block: 5rem; }
+.faq-list { margin-top: 2.5rem; display: grid; gap: 2rem; }
+@media (min-width: 800px) { .faq-list { grid-template-columns: 1fr 1fr; gap: 2.5rem 3rem; } }
+.faq-item { border-top: 2px solid var(--black); padding-top: 1rem; }
+.faq-item dt {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.375rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  margin-bottom: 0.625rem;
+}
+.faq-item dd { font-size: 0.9375rem; max-width: 36rem; }
+
+/* ============================================================
    4b. REACH — black, animated sankey (disciplines → sectors)
    ============================================================ */
 .sankey { background: var(--black); color: var(--cream); padding-block: 5rem; }
@@ -2198,6 +2277,47 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
         </li>
       </ol>
     </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     4a. WHY US — six questions a client weighs before hiring us.
+     The FAQPage JSON-LD in the head carries the same text: keep the
+     two in step (plain text only, no links or entities).
+     ============================================================ -->
+<section class="faq" id="faq" aria-labelledby="faq-heading">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Perché Nutgraf</span>
+      <h2 id="faq-heading">Perché portarci i vostri dati</h2>
+      <p>Le domande da farci prima di affidarci un lavoro.</p>
+    </div>
+    <dl class="faq-list reveal">
+      <div class="faq-item">
+        <dt>Perché lavorare con nutgraf.studio invece di chiedere semplicemente all’AI?</dt>
+        <dd>L’AI dà a tutti la stessa risposta generica. Il nostro lavoro è su misura. Partiamo dalla vostra domanda e dai vostri dati, verifichiamo ogni cifra sulla fonte e adattiamo il risultato a chi lo leggerà: un consiglio di amministrazione, i finanziatori, la stampa o il grande pubblico. Usiamo anche noi l’AI, dove fa risparmiare tempo, ma prima della pubblicazione ogni numero lo controlla una persona.</dd>
+      </div>
+      <div class="faq-item">
+        <dt>Lavorare con Nutgraf ci aiuterà a migliorare i nostri dati?</dt>
+        <dd>Sì. Mettere i dati in un grafico è un modo rapido per scoprire che cosa non va: buchi, doppioni, totali che non tornano. Visualizzando i dati dei nostri clienti abbiamo trovato errori che nessuno aveva notato, e suggerito modi migliori per raccoglierli e registrarli.</dd>
+      </div>
+      <div class="faq-item">
+        <dt>I nostri dati sono disordinati e incompleti. È un problema?</dt>
+        <dd>No. Pulire i dati fa parte del nostro lavoro. Li strutturiamo e li controlliamo e, dove possibile, colmiamo le lacune con registri pubblici, rilevazioni sul campo e altre fonti. Prima di disegnare qualsiasi cosa, vi diciamo che cosa i dati possono mostrare e che cosa no.</dd>
+      </div>
+      <div class="faq-item">
+        <dt>Le persone leggeranno davvero quello che fate?</dt>
+        <dd>Progettiamo per questo. Ogni lavoro parte dal risultato principale, e ogni grafico è scelto per ciò che deve mostrare. Poi lo mettiamo alla prova con le persone a cui è destinato e cambiamo ciò che trovano poco chiaro, che sia un report stampato, un live report, una mappa o un pannello di mostra.</dd>
+      </div>
+      <div class="faq-item">
+        <dt>Abbiamo già un team di design. Perché coinvolgere voi?</dt>
+        <dd>Il data design richiede ricerca e statistica quanto graphic design. Noi facciamo il lavoro sui dati e lasciamo ai vostri designer un sistema di grafici da riusare, anche per il report dell’anno prossimo. Se preferite farlo da soli, i nostri workshop formano il vostro team sui vostri dati.</dd>
+      </div>
+      <div class="faq-item">
+        <dt>Avete già lavorato con organizzazioni come la nostra?</dt>
+        <dd>Molto probabilmente sì. Lavoriamo con media, ONG, istituzioni, università e aziende. Tra clienti e partner ci sono la BBC, il Financial Times, Medici Senza Frontiere, Afrobarometer, PPC Group, la UiPath Foundation, l’Istituto Italiano di Cultura e l’Agenzia ICE. Lavoriamo in tutto il mondo, in presenza o da remoto, e i nostri ultimi report sono usciti in inglese, francese e rumeno.</dd>
+      </div>
+    </dl>
   </div>
 </section>
 
