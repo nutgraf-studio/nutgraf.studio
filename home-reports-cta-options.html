@@ -171,12 +171,12 @@ body.solo { padding: 0; }
 <body>
 
 <h1>Home and Reports — closing CTA backgrounds</h1>
-<p class="sub">Option 1, Flow, went into the home page and option 2, Checked, into Reports on 9 December 2026. Four moving backgrounds for the two closing calls to action that were a flat colour: the mint bar at the end of the home page and the violet one at the end of <code>/reports/</code>. Each take is drawn for both pages, in that page’s colours: black and violet on mint, white and mint on violet. None of them repeats Clusters (Workshops) or Contours (Exhibitions). Pick one take for both pages, or a different one for each. Every take stays faint, keeps clear of the copy and of the home page’s icosahedron, pauses when the section scrolls away, and shows one still frame to visitors who ask for reduced motion. Click a frame to open it full size, in its page, below.</p>
+<p class="sub">Option 1, Flow, went into the home page and option 2, Checked, into Reports on 9 December 2026. Later that day the home page switched to a quieter take, Baseline, from <code>home-cta-quiet-options.html</code>. Four moving backgrounds for the two closing calls to action that were a flat colour: the mint bar at the end of the home page and the violet one at the end of <code>/reports/</code>. Each take is drawn for both pages, in that page’s colours: black and violet on mint, white and mint on violet. None of them repeats Clusters (Workshops) or Contours (Exhibitions). Pick one take for both pages, or a different one for each. Every take stays faint, keeps clear of the copy and of the home page’s icosahedron, pauses when the section scrolls away, and shows one still frame to visitors who ask for reduced motion. Click a frame to open it full size, in its page, below.</p>
 
 <div class="overview">
   <article class="opt" data-opt="1">
     <div class="opt-head">
-      <h2><span>1</span>Flow (live on Home)</h2>
+      <h2><span>1</span>Flow (on Home until Baseline replaced it)</h2>
       <p>Streams of data run left to right and part around the message, like water around a rock. Short dashes travel along them. Every 8 seconds one band of streams lights up from left to right, like a link in a Sankey diagram, then fades.</p>
     </div>
     <div class="pair">
@@ -254,7 +254,7 @@ body.solo { padding: 0; }
   <div class="stage home"><iframe id="view" title="Page, full size"></iframe></div>
 </section>
 
-<p class="foot">Flow lives in <code>index.html</code> and Checked in <code>reports/index.html</code> (the CTA background CSS and the “CTA background” script in each). Served over http, the frames fetch those pages: the live take is the page as served, the others hide its canvas and slip their own in behind the CTA’s content. Opened from disk or in the app’s preview pane, they use copies of the two sections kept in this file instead. The <code>&lt;template&gt;</code> blocks at the end of this file hold the shared runner (the canvas, sizing, the page’s palette, pausing and the reduced-motion still) and one short scene per option. <code>?page=home&amp;solo=N&amp;at=S</code> shows option N alone, stopped S seconds in, for still captures.</p>
+<p class="foot">Checked lives in <code>reports/index.html</code> (the CTA background CSS and the “CTA background” script); the home page now runs Baseline. Served over http, the frames fetch those pages: on Reports the live take is the page as served, the others hide its canvas and slip their own in behind the CTA’s content. Opened from disk or in the app’s preview pane, they use copies of the two sections kept in this file instead. The <code>&lt;template&gt;</code> blocks at the end of this file hold the shared runner (the canvas, sizing, the page’s palette, pausing and the reduced-motion still) and one short scene per option. <code>?page=home&amp;solo=N&amp;at=S</code> shows option N alone, stopped S seconds in, for still captures.</p>
 
 <!-- ============================================================
      Shared by every option: the canvas layer behind the section's
@@ -1257,7 +1257,7 @@ h1, h2, h3 {
      its canvas; the others hide it and add their own. In the overview,
      ?solo and the local copies the page's scripts are gone, so the live
      take brings its scene back too. */
-  var LIVE = { home: '1', reports: '2' };
+  var LIVE = { home: '', reports: '2' };   /* Home runs Baseline, which is not among these takes */
   function inject(pg, opt, mode) {
     var html = PAGES[pg].html, own = opt !== '0' && (opt !== LIVE[pg] || mode !== 'page'), ico = '';
     if (mode !== 'page') { var a = alone(html); html = a.html; ico = a.ico; }

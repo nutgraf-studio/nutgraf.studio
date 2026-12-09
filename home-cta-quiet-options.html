@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home CTA — quieter backgrounds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mint:   #9FF29A;
+  --violet: #7B7BF0;
+  --black:  #0A0A0A;
+  --cream:  #EDE9E1;
+  --white:  #FFFFFF;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Inter", -apple-system, sans-serif;
+  background: var(--cream);
+  color: var(--black);
+  padding: 3rem 1.5rem 5rem;
+}
+h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 900;
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+.sub { text-align: center; opacity: 0.7; margin: 0 auto 3rem; font-size: 0.95rem; max-width: 48rem; line-height: 1.5; }
+.sub code, .foot code { font-size: 0.85em; background: rgba(10,10,10,0.07); padding: 0.05rem 0.35rem; border-radius: 0.3rem; }
+
+/* ============================================================
+   Overview — one row per option: the home page's closing CTA
+   at 1280 and at 390 wide, on its own and scaled down. Click
+   one to see it full size, in its page, below.
+   ============================================================ */
+.overview {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 84rem;
+  margin: 0 auto;
+}
+.opt {
+  background: var(--white);
+  border-radius: 1rem;
+  padding: 1rem 1rem 1.125rem;
+  border: 1px solid rgba(10,10,10,0.08);
+  display: grid;
+  gap: 0.875rem;
+}
+.opt.ref { background: rgba(255,255,255,0.55); }
+.opt-head { display: grid; gap: 0.35rem; max-width: 52rem; }
+.opt h2 { font-family: "Fraunces", Georgia, serif; font-size: 1.15rem; line-height: 1.25; }
+.opt h2 span, .seg button span {
+  display: inline-block;
+  background: var(--violet);
+  color: var(--white);
+  font-family: "Inter", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.1rem 0.55rem;
+  margin-right: 0.4rem;
+  vertical-align: 2px;
+}
+.opt p { font-size: 0.875rem; line-height: 1.5; opacity: 0.75; }
+.pair { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 760px) {
+  .pair { grid-template-columns: minmax(0, 4fr) minmax(0, 1fr); }
+}
+.pair figure { display: grid; gap: 0.4rem; }
+.pair figcaption { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.55; }
+
+.thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1280 / 620;
+  padding: 0;
+  border: 1px solid rgba(10,10,10,0.15);
+  border-radius: 0.375rem;
+  overflow: hidden;
+  background: var(--mint);
+  cursor: zoom-in;
+  outline: 3px solid transparent;
+  outline-offset: 3px;
+  transition: outline-color 0.2s ease;
+}
+.thumb[data-w="390"] { aspect-ratio: 390 / 880; }
+.thumb:hover, .thumb:focus-visible { outline-color: rgba(10,10,10,0.25); }
+.thumb.active { outline-color: var(--violet); }
+.thumb iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 620px;
+  border: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.thumb[data-w="390"] iframe { width: 390px; height: 880px; }
+
+/* ============================================================
+   Viewer — the whole page, scrolled to the section; switching
+   reloads it, so the animation starts from its first frame.
+   ============================================================ */
+.viewer { max-width: 90rem; margin: 4rem auto 0; scroll-margin-top: 0.5rem; }
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  background: var(--cream);
+}
+.bar h2 { font-family: "Fraunces", Georgia, serif; font-size: 1.25rem; }
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.125rem;
+  background: var(--white);
+  border-radius: 999px;
+  padding: 0.25rem;
+  border: 1px solid rgba(10,10,10,0.08);
+}
+.seg button {
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border: 0;
+  background: transparent;
+  color: var(--black);
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.seg button span { margin-right: 0.3rem; }
+.seg button[aria-pressed="true"] { background: var(--black); color: var(--mint); }
+.seg button[aria-pressed="true"] span { background: var(--mint); color: var(--black); }
+.stage { display: flex; justify-content: center; }
+.stage iframe {
+  width: 100%;
+  height: min(60rem, calc(100svh - 6rem));
+  border: 1px solid rgba(10,10,10,0.15);
+  border-radius: 0.75rem;
+  background: var(--mint);
+}
+.stage.phone iframe { width: 390px; height: min(844px, calc(100svh - 6rem)); }
+.alone { font-size: 0.8125rem; font-weight: 600; color: var(--black); }
+/* opened from disk or in the preview pane: the section alone, from the copy in this file */
+.local-note { display: none; font-size: 0.8125rem; opacity: 0.7; }
+.local .local-note { display: inline; }
+.local .alone { display: none; }
+
+/* ?solo=N: one option, the section alone, filling the window */
+body.solo { padding: 0; }
+.solo > :not(.viewer), .solo .bar { display: none; }
+.solo .viewer { margin: 0; max-width: none; }
+.solo .stage iframe { height: 100svh; border: 0; border-radius: 0; }
+.foot { max-width: 48rem; margin: 2rem auto 0; text-align: center; font-size: 0.85rem; opacity: 0.65; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<h1>Home — quieter CTA backgrounds</h1>
+<p class="sub">Option 3, Baseline, replaced Flow on the home page on 9 December 2026. Flow, the streams behind “We’re going to beautify your data”, moves across the whole section and competes with the copy and the icosahedron. Here are three quieter takes, each quiet in a different way. The first keeps Flow and turns it down. The second covers the section with something that barely moves. The third leaves the mint empty apart from one line along the bottom edge. All three stay out of the copy and the white disc, pause when the section scrolls away, and show one still frame to visitors who ask for reduced motion. Flow and the flat mint from before are at the end for comparison. Click a frame to open it full size, in its page, below.</p>
+
+<div class="overview">
+  <article class="opt" data-opt="1">
+    <div class="opt-head">
+      <h2><span>1</span>Flow, turned down</h2>
+      <p>The same streams parting round the copy, but half as many lines, fainter, and a fifth of the dashes moving at a third of the speed. No violet dashes. Every 14 seconds three streams light up in a pale violet, slowly, then fade.</p>
+    </div>
+    <div class="pair">
+      <figure><button class="thumb" type="button" data-w="1280" data-opt="1" aria-label="Open option 1 full size"><iframe title="Option 1 at desktop width" tabindex="-1"></iframe></button><figcaption>Desktop</figcaption></figure>
+      <figure><button class="thumb" type="button" data-w="390" data-opt="1" aria-label="Open option 1 full size"><iframe title="Option 1 at phone width" tabindex="-1"></iframe></button><figcaption>Phone</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="opt" data-opt="2">
+    <div class="opt-head">
+      <h2><span>2</span>Dot grid</h2>
+      <p>Graph paper. A grid of small white dots, white on mint, fading out before the copy and the disc. A slow swell crosses it diagonally every 16 seconds and the dots it passes grow a little. Nothing else moves.</p>
+    </div>
+    <div class="pair">
+      <figure><button class="thumb" type="button" data-w="1280" data-opt="2" aria-label="Open option 2 full size"><iframe title="Option 2 at desktop width" tabindex="-1"></iframe></button><figcaption>Desktop</figcaption></figure>
+      <figure><button class="thumb" type="button" data-w="390" data-opt="2" aria-label="Open option 2 full size"><iframe title="Option 2 at phone width" tabindex="-1"></iframe></button><figcaption>Phone</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="opt" data-opt="3">
+    <div class="opt-head">
+      <h2><span>3</span>Baseline (live on Home)</h2>
+      <p>The mint stays empty. Along the bottom edge, under the button and the disc, a thin axis with ticks, and a single line chart that draws itself from left to right with a small violet point at its tip. It holds for a few seconds, fades, and the next one starts.</p>
+    </div>
+    <div class="pair">
+      <figure><button class="thumb" type="button" data-w="1280" data-opt="3" aria-label="Open option 3 full size"><iframe title="Option 3 at desktop width" tabindex="-1"></iframe></button><figcaption>Desktop</figcaption></figure>
+      <figure><button class="thumb" type="button" data-w="390" data-opt="3" aria-label="Open option 3 full size"><iframe title="Option 3 at phone width" tabindex="-1"></iframe></button><figcaption>Phone</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="opt ref" data-opt="flow">
+    <div class="opt-head">
+      <h2>Flow</h2>
+      <p>Live on the home page from 9 December until Baseline replaced it the same day.</p>
+    </div>
+    <div class="pair">
+      <figure><button class="thumb" type="button" data-w="1280" data-opt="flow" aria-label="Open Flow full size"><iframe title="Flow at desktop width" tabindex="-1"></iframe></button><figcaption>Desktop</figcaption></figure>
+      <figure><button class="thumb" type="button" data-w="390" data-opt="flow" aria-label="Open Flow full size"><iframe title="Flow at phone width" tabindex="-1"></iframe></button><figcaption>Phone</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="opt ref" data-opt="0">
+    <div class="opt-head">
+      <h2>Before</h2>
+      <p>Flat mint with the icosahedron, as it was before 9 December.</p>
+    </div>
+    <div class="pair">
+      <figure><button class="thumb" type="button" data-w="1280" data-opt="0" aria-label="Open the flat section full size"><iframe title="Flat mint at desktop width" tabindex="-1"></iframe></button><figcaption>Desktop</figcaption></figure>
+      <figure><button class="thumb" type="button" data-w="390" data-opt="0" aria-label="Open the flat section full size"><iframe title="Flat mint at phone width" tabindex="-1"></iframe></button><figcaption>Phone</figcaption></figure>
+    </div>
+  </article>
+</div>
+
+<section class="viewer" id="viewer" aria-label="Full-size preview">
+  <div class="bar">
+    <h2>Full size</h2>
+    <div class="seg" role="group" aria-label="Option">
+      <button type="button" data-opt="1" aria-pressed="true"><span>1</span>Flow, turned down</button>
+      <button type="button" data-opt="2" aria-pressed="false"><span>2</span>Dot grid</button>
+      <button type="button" data-opt="3" aria-pressed="false"><span>3</span>Baseline</button>
+      <button type="button" data-opt="flow" aria-pressed="false">Flow</button>
+      <button type="button" data-opt="0" aria-pressed="false">Before</button>
+    </div>
+    <div class="seg" role="group" aria-label="Width">
+      <button type="button" data-width="desktop" aria-pressed="true">Desktop</button>
+      <button type="button" data-width="phone" aria-pressed="false">Phone</button>
+    </div>
+    <a class="alone" href="?solo=1" target="_blank">Open alone ↗</a>
+    <span class="local-note">The section on its own, from a copy kept in this file</span>
+  </div>
+  <div class="stage"><iframe id="view" title="Home page, full size"></iframe></div>
+</section>
+
+<p class="foot">Baseline lives in <code>index.html</code> (the CTA background CSS and the “CTA background: baseline” script). Served over http, the frames fetch the home page: Baseline is the page as served, the other takes hide its canvas and slip their own in behind the CTA’s content. Opened from disk or in the app’s preview pane, they use a copy of the section kept in this file instead. The <code>&lt;template&gt;</code> blocks at the end of this file hold the shared runner (the canvas, sizing, pausing and the reduced-motion still) and one scene per option. <code>?solo=N&amp;at=S</code> shows option N alone, stopped S seconds in, for still captures. The four takes for Home and Reports from 9 December are in <code>home-reports-cta-options.html</code>.</p>
+
+<!-- ============================================================
+     Shared by every option: the canvas layer behind the section's
+     content, and the runner that sizes it, picks the palette from
+     the section's own colour, plays the scene only while the
+     section is on screen and the tab is in front, and draws one
+     still frame under prefers-reduced-motion.
+     ============================================================ -->
+<template id="opt-base"><style>
+.cta-bg:not(.opt-bg) { display: none; }
+.cta { position: relative; overflow: hidden; isolation: isolate; }
+.cta > .wrap { position: relative; z-index: 1; }
+.cta-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.cta-bg canvas { display: block; width: 100%; height: 100%; }
+</style><script>
+/* Section background: one canvas behind the CTA's content.
+   make(W, H, at, pal) builds a scene for the section's size and
+   returns { draw(ctx, t), still, fps }. at(sel) gives an element's
+   box inside the section, ignoring the reveal's transform (null if
+   there is none); pal holds the inks for this section's colour. */
+window.ctaBg = function (make) {
+  var host = document.querySelector('.cta');
+  if (!host) return;
+  var box = document.createElement('div');
+  box.className = 'cta-bg opt-bg';
+  box.setAttribute('aria-hidden', 'true');
+  var cv = document.createElement('canvas');
+  box.appendChild(cv);
+  host.insertBefore(box, host.firstChild);
+  var ctx = cv.getContext('2d');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bg = (getComputedStyle(host).backgroundColor.match(/\d+/g) || []).map(Number);
+  var pal = ctaBg.palette(bg[1] > 200 && bg[0] < 200);
+  var scene = null, W = 0, H = 0, t = 0, painted = -1, last = 0, raf = 0, inView = true;
+
+  function at(sel) {
+    var el = host.querySelector(sel);
+    if (!el) return null;
+    var x = 0, y = 0, w = el.offsetWidth, h = el.offsetHeight;
+    for (; el && el !== host; el = el.offsetParent) { x += el.offsetLeft; y += el.offsetTop; }
+    return { x: x, y: y, w: w, h: h, cx: x + w / 2, cy: y + h / 2, right: x + w, bottom: y + h };
+  }
+  function size() {
+    var w = box.clientWidth, h = box.clientHeight;
+    if (scene && w === W && Math.abs(h - H) < 2) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = w; H = h;
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    scene = make(W, H, at, pal);
+    paint();
+  }
+  function paint() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.save();
+    scene.draw(ctx, still ? scene.still || 0 : t);
+    ctx.restore();
+    painted = t;
+  }
+  function running() { return !still && inView && !document.hidden; }
+  function tick(now) {
+    t += Math.min((now - last) / 1000, 0.1);
+    last = now;
+    if (!scene.fps || t - painted >= 1 / scene.fps) paint();
+    raf = running() ? requestAnimationFrame(tick) : 0;
+  }
+  function start() {
+    if (raf || !running()) return;
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
+  }
+  size();
+  /* web fonts move the copy, and the scenes steer around it */
+  if (document.fonts) document.fonts.ready.then(function () { scene = null; size(); });
+  new ResizeObserver(size).observe(box);
+  new IntersectionObserver(function (e) { inView = e[0].isIntersecting; start(); }).observe(host);
+  document.addEventListener('visibilitychange', start);
+  start();
+};
+/* inks: on mint, black (lighter, it is the stronger contrast) and
+   violet; on violet, white and mint. paper is a white fill. */
+window.ctaBg.palette = function (mint) {
+  var ink = mint ? '10,10,10' : '255,255,255', k = mint ? 0.62 : 1;
+  var acc = mint ? '123,123,240' : '159,242,154';
+  return {
+    mint: mint,
+    ink: function (a) { return 'rgba(' + ink + ',' + Math.min(a * k, 1).toFixed(3) + ')'; },
+    acc: function (a) { return 'rgba(' + acc + ',' + Math.max(0, Math.min(a, 1)).toFixed(3) + ')'; },
+    paper: function (a) { return 'rgba(255,255,255,' + Math.max(0, Math.min(a * (mint ? 1 : 0.35), 1)).toFixed(3) + ')'; }
+  };
+};
+/* a small seeded random, so each scene lays out the same way every time */
+window.ctaBg.rng = function (seed) {
+  return function () {
+    seed = seed + 0x6D2B79F5 | 0;
+    var r = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    r = r + Math.imul(r ^ r >>> 7, 61 | r) ^ r;
+    return ((r ^ r >>> 14) >>> 0) / 4294967296;
+  };
+};
+window.ctaBg.shuffle = function (list, rnd) {
+  for (var i = list.length - 1; i > 0; i--) {
+    var j = Math.floor(rnd() * (i + 1)), tmp = list[i];
+    list[i] = list[j]; list[j] = tmp;
+  }
+  return list;
+};
+window.ctaBg.ease = function (u) {
+  u = Math.min(Math.max(u, 0), 1);
+  return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+};
+window.ctaBg.clamp = function (u) { return Math.min(Math.max(u, 0), 1); };
+/* what to keep clear: the box round the headline, the copy and the
+   button, and on the home page the icosahedron's white disc */
+window.ctaBg.keep = function (at) {
+  var h = at('.cta h2'), p = at('.cta p'), b = at('.cta .btn');
+  var x = Math.min(h.x, p.x, b.x), r = Math.max(h.right, p.right, b.right);
+  var copy = { x: x, y: h.y, right: r, bottom: b.bottom, w: r - x, h: b.bottom - h.y, cx: (x + r) / 2, cy: (h.y + b.bottom) / 2 };
+  var v = at('.cta-visual'), vis = v && v.w > 0 ? { cx: v.cx, cy: v.cy, r: v.w * 245 / 520 } : null;
+  return {
+    copy: copy,
+    vis: vis,
+    /* how far a box lies from the nearest of them (0 if it touches) */
+    boxDist: function (x0, y0, x1, y1) {
+      var d = Math.hypot(Math.max(copy.x - x1, 0, x0 - copy.right), Math.max(copy.y - y1, 0, y0 - copy.bottom));
+      if (vis) {
+        var px = Math.min(Math.max(vis.cx, x0), x1), py = Math.min(Math.max(vis.cy, y0), y1);
+        d = Math.min(d, Math.max(0, Math.hypot(px - vis.cx, py - vis.cy) - vis.r));
+      }
+      return d;
+    }
+  };
+};
+/* an offscreen layer at the screen's resolution, drawn once */
+window.ctaBg.layer = function (W, H, fn) {
+  var dpr = Math.min(window.devicePixelRatio || 1, 2), cv = document.createElement('canvas');
+  cv.width = Math.round(W * dpr);
+  cv.height = Math.round(H * dpr);
+  var c = cv.getContext('2d');
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  fn(c, dpr);
+  return cv;
+};
+/* a soft-edged cut-out of what to keep clear: solid out to pad past
+   the copy (and the disc), fading over f px beyond, from plain
+   gradients. A scene draws it with destination-out to open a clearing. */
+window.ctaBg.mask = function (W, H, keep, pad, f) {
+  function stops(g) {
+    g.addColorStop(0, '#000');
+    g.addColorStop(0.5, 'rgba(0,0,0,0.4)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    return g;
+  }
+  return ctaBg.layer(W, H, function (c) {
+    var k = keep.copy, x0 = Math.floor(k.x - pad), y0 = Math.floor(k.y - pad), x1 = Math.ceil(k.right + pad), y1 = Math.ceil(k.bottom + pad);
+    c.fillStyle = '#000';
+    c.fillRect(x0, y0, x1 - x0, y1 - y0);
+    c.fillStyle = stops(c.createLinearGradient(0, y0, 0, y0 - f)); c.fillRect(x0, y0 - f, x1 - x0, f);
+    c.fillStyle = stops(c.createLinearGradient(0, y1, 0, y1 + f)); c.fillRect(x0, y1, x1 - x0, f);
+    c.fillStyle = stops(c.createLinearGradient(x0, 0, x0 - f, 0)); c.fillRect(x0 - f, y0, f, y1 - y0);
+    c.fillStyle = stops(c.createLinearGradient(x1, 0, x1 + f, 0)); c.fillRect(x1, y0, f, y1 - y0);
+    [[x0, y0, -1, -1], [x1, y0, 0, -1], [x0, y1, -1, 0], [x1, y1, 0, 0]].forEach(function (q) {
+      c.fillStyle = stops(c.createRadialGradient(q[0], q[1], 0, q[0], q[1], f));
+      c.fillRect(q[0] + q[2] * f, q[1] + q[3] * f, f, f);
+    });
+    if (keep.vis) {
+      var v = keep.vis, r0 = v.r + pad / 2;
+      c.fillStyle = stops(c.createRadialGradient(v.cx, v.cy, r0, v.cx, v.cy, r0 + f));
+      c.beginPath();
+      c.arc(v.cx, v.cy, r0 + f, 0, 6.2832);
+      c.fill();
+    }
+  });
+};
+window.ctaBg.erase = function (c, mask, W, H) {
+  c.save();
+  c.globalCompositeOperation = 'destination-out';
+  c.drawImage(mask, 0, 0, W, H);
+  c.restore();
+};
+</script></template>
+
+<!-- Flow, live in index.html until Baseline replaced it: streamlines that part round the
+     copy (and the icosahedron), each pushed off the body by its local half-height
+     and less so the farther it starts from it; dashes travel along
+     them, and every 8 s one band of five lights up left to right.
+     Where the copy fills the width (phones, tablets) the streams
+     run straight and fade out behind it instead. -->
+<template id="opt-flow"><script>
+ctaBg(function (W, H, at, pal) {
+  var rnd = ctaBg.rng(11), ease = ctaBg.ease, keep = ctaBg.keep(at), k = keep.copy, i, j;
+  var phone = W < 600, S = phone ? 12 : 14, STEP = 6, NX = Math.ceil(W / STEP) + 1;
+  var obs = [{ cx: k.cx, cy: k.cy, pw: k.w / 2, hh: k.h / 2 + 18, L: Math.min(140, W * 0.12) }];
+  if (keep.vis) obs.push({ cx: keep.vis.cx, cy: keep.vis.cy, pw: keep.vis.r * 0.35, hh: keep.vis.r + 12, L: keep.vis.r * 0.65 });
+  // the body's upper and lower edge at each column, flat over the copy with soft ends
+  var up = [], dn = [], tallest = -1, M = H / 2;
+  for (i = 0; i < NX; i++) {
+    var x = i * STEP, u = Infinity, l = -Infinity;
+    obs.forEach(function (o) {
+      var dx = Math.max(0, Math.abs(x - o.cx) - o.pw), hb = o.hh * Math.exp(-dx * dx / (o.L * o.L));
+      if (hb < 0.5) return;
+      u = Math.min(u, o.cy - hb);
+      l = Math.max(l, o.cy + hb);
+    });
+    up.push(u); dn.push(l);
+    if (l - u > tallest) { tallest = l - u; M = (u + l) / 2; }
+  }
+  // streams only part round copy that leaves room beside it; on phones and
+  // tablets it spans the width, so they run straight and fade behind it
+  var bend = tallest < H * 0.72 && k.w < W * 0.8;
+  var lines = [], NL = Math.ceil(H / S);
+  for (j = 0; j < NL; j++) {
+    var y0 = (j + 0.5) * S, above = y0 < M, a = Math.abs(y0 - M), ys = new Float32Array(NX);
+    for (i = 0; i < NX; i++) {
+      var h = bend && up[i] !== Infinity ? Math.max(0, above ? M - up[i] : dn[i] - M) : 0;
+      ys[i] = M + (above ? -1 : 1) * (a + h * Math.exp(-a / Math.max(h * 2.6, 40)));
+    }
+    lines.push(ys);
+  }
+  function yAt(ys, x) {
+    var f = Math.min(Math.max(x / STEP, 0), NX - 1.001), i0 = Math.floor(f);
+    return ys[i0] + (ys[i0 + 1] - ys[i0]) * (f - i0);
+  }
+  function trace(c, ys, x1) {
+    for (var q = 0; q < NX && q * STEP <= x1; q++) q ? c.lineTo(q * STEP, ys[q]) : c.moveTo(0, ys[q]);
+  }
+  var still = ctaBg.layer(W, H, function (c) {
+    c.strokeStyle = pal.ink(0.15);
+    c.lineWidth = 1;
+    c.beginPath();
+    lines.forEach(function (ys) { trace(c, ys, W + STEP); });
+    c.stroke();
+  });
+  // bands of five streams that stay on screen all the way across
+  var BAND = 5, bands = [];
+  for (j = 0; j + BAND <= NL; j += BAND) {
+    var ok = true;
+    for (var n = j; n < j + BAND && ok; n++) {
+      for (i = 0; i < NX; i++) if (lines[n][i] < 8 || lines[n][i] > H - 8) { ok = false; break; }
+    }
+    if (ok) bands.push(j);
+  }
+  if (!bands.length) for (j = 0; j + BAND <= NL; j += BAND) bands.push(j);
+  ctaBg.shuffle(bands, rnd);
+  var parts = [];
+  lines.forEach(function (ys, n) {
+    for (var q = Math.max(2, Math.round(W / 170)); q > 0; q--) {
+      parts.push({ n: n, x0: rnd() * (W + 60), v: (phone ? 26 : 38) + rnd() * 34, len: 8 + rnd() * 14, acc: rnd() < 0.12 });
+    }
+  });
+  var mask = bend ? null : ctaBg.mask(W, H, keep, 4, 32), CYCLE = 8;
+  return {
+    still: 4.2,
+    draw: function (c, t) {
+      c.drawImage(still, 0, 0, W, H);
+      var p = t % CYCLE, b0 = bands[Math.floor(t / CYCLE) % bands.length];
+      var front = ease((p - 0.4) / 2.4) * (W + 20), fade = 1 - ease((p - 6.2) / 1.4);
+      c.lineCap = 'round';
+      c.lineJoin = 'round';
+      if (front > 0 && fade > 0) {
+        c.strokeStyle = pal.acc(0.6 * fade);
+        c.lineWidth = 1.5;
+        c.beginPath();
+        for (var n = b0; n < b0 + BAND; n++) trace(c, lines[n], front);
+        c.stroke();
+      }
+      // the dashes, in three batches: plain, accent, and the lit band's
+      var plain = new Path2D(), acc = new Path2D(), lit = new Path2D();
+      parts.forEach(function (q) {
+        var x = (q.x0 + q.v * t) % (W + 60) - 30, ys = lines[q.n];
+        var inBand = q.n >= b0 && q.n < b0 + BAND && x < front && fade > 0.05;
+        var path = q.acc ? acc : inBand ? lit : plain;
+        var xa = x - q.len, xm = x - q.len / 2;
+        path.moveTo(xa, yAt(ys, xa));
+        path.lineTo(xm, yAt(ys, xm));
+        path.lineTo(x, yAt(ys, x));
+      });
+      c.lineWidth = 1.4;
+      c.strokeStyle = pal.ink(0.5);
+      c.stroke(plain);
+      c.lineWidth = 2;
+      c.strokeStyle = pal.acc(0.85);
+      c.stroke(acc);
+      c.strokeStyle = pal.acc(0.95 * fade);
+      c.stroke(lit);
+      if (mask) ctaBg.erase(c, mask, W, H);
+    }
+  };
+});
+</script></template>
+
+<!-- 1 · Flow, turned down: Flow's streamlines with the same parting
+     round the copy and the disc, but streams every 26 px (22 on
+     phones) instead of 14, the lines at 60% of Flow's ink, a fifth of
+     the dashes at about a third of the speed and no violet ones.
+     Every 14 s a band of three streams draws itself in pale violet
+     over 4.5 s, holds, and fades. -->
+<template id="opt-1"><script>
+ctaBg(function (W, H, at, pal) {
+  var rnd = ctaBg.rng(11), ease = ctaBg.ease, keep = ctaBg.keep(at), k = keep.copy, i, j;
+  var phone = W < 600, S = phone ? 22 : 26, STEP = 6, NX = Math.ceil(W / STEP) + 1;
+  var obs = [{ cx: k.cx, cy: k.cy, pw: k.w / 2, hh: k.h / 2 + 18, L: Math.min(140, W * 0.12) }];
+  if (keep.vis) obs.push({ cx: keep.vis.cx, cy: keep.vis.cy, pw: keep.vis.r * 0.35, hh: keep.vis.r + 12, L: keep.vis.r * 0.65 });
+  // the body's upper and lower edge at each column, flat over the copy with soft ends
+  var up = [], dn = [], tallest = -1, M = H / 2;
+  for (i = 0; i < NX; i++) {
+    var x = i * STEP, u = Infinity, l = -Infinity;
+    obs.forEach(function (o) {
+      var dx = Math.max(0, Math.abs(x - o.cx) - o.pw), hb = o.hh * Math.exp(-dx * dx / (o.L * o.L));
+      if (hb < 0.5) return;
+      u = Math.min(u, o.cy - hb);
+      l = Math.max(l, o.cy + hb);
+    });
+    up.push(u); dn.push(l);
+    if (l - u > tallest) { tallest = l - u; M = (u + l) / 2; }
+  }
+  // as in Flow: streams part round copy that leaves room beside it, and
+  // run straight and fade behind it where it spans the width
+  var bend = tallest < H * 0.72 && k.w < W * 0.8;
+  var lines = [], NL = Math.ceil(H / S);
+  for (j = 0; j < NL; j++) {
+    var y0 = (j + 0.5) * S, above = y0 < M, a = Math.abs(y0 - M), ys = new Float32Array(NX);
+    for (i = 0; i < NX; i++) {
+      var h = bend && up[i] !== Infinity ? Math.max(0, above ? M - up[i] : dn[i] - M) : 0;
+      ys[i] = M + (above ? -1 : 1) * (a + h * Math.exp(-a / Math.max(h * 2.6, 40)));
+    }
+    lines.push(ys);
+  }
+  function yAt(ys, x) {
+    var f = Math.min(Math.max(x / STEP, 0), NX - 1.001), i0 = Math.floor(f);
+    return ys[i0] + (ys[i0 + 1] - ys[i0]) * (f - i0);
+  }
+  function trace(c, ys, x1) {
+    for (var q = 0; q < NX && q * STEP <= x1; q++) q ? c.lineTo(q * STEP, ys[q]) : c.moveTo(0, ys[q]);
+  }
+  var still = ctaBg.layer(W, H, function (c) {
+    c.strokeStyle = pal.ink(0.09);
+    c.lineWidth = 1;
+    c.beginPath();
+    lines.forEach(function (ys) { trace(c, ys, W + STEP); });
+    c.stroke();
+  });
+  // bands of three streams that stay on screen all the way across
+  var BAND = 3, bands = [];
+  for (j = 0; j + BAND <= NL; j += BAND) {
+    var ok = true;
+    for (var n = j; n < j + BAND && ok; n++) {
+      for (i = 0; i < NX; i++) if (lines[n][i] < 8 || lines[n][i] > H - 8) { ok = false; break; }
+    }
+    if (ok) bands.push(j);
+  }
+  if (!bands.length) for (j = 0; j + BAND <= NL; j += BAND) bands.push(j);
+  ctaBg.shuffle(bands, rnd);
+  var parts = [];
+  lines.forEach(function (ys, n) {
+    for (var q = Math.max(1, Math.round(W / 420)); q > 0; q--) {
+      parts.push({ n: n, x0: rnd() * (W + 60), v: (phone ? 9 : 12) + rnd() * 12, len: 10 + rnd() * 12 });
+    }
+  });
+  var mask = bend ? null : ctaBg.mask(W, H, keep, 4, 32), CYCLE = 14;
+  return {
+    still: 6, fps: 30,
+    draw: function (c, t) {
+      c.drawImage(still, 0, 0, W, H);
+      var p = t % CYCLE, b0 = bands[Math.floor(t / CYCLE) % bands.length];
+      var front = ease((p - 0.5) / 4.5) * (W + 20), fade = 1 - ease((p - 10.5) / 2.5);
+      c.lineCap = 'round';
+      c.lineJoin = 'round';
+      if (front > 0 && fade > 0) {
+        c.strokeStyle = pal.acc(0.3 * fade);
+        c.lineWidth = 1.25;
+        c.beginPath();
+        for (var n = b0; n < b0 + BAND; n++) trace(c, lines[n], front);
+        c.stroke();
+      }
+      // the dashes: plain, and the lit band's in pale violet
+      var plain = new Path2D(), lit = new Path2D();
+      parts.forEach(function (q) {
+        var x = (q.x0 + q.v * t) % (W + 60) - 30, ys = lines[q.n];
+        var inBand = q.n >= b0 && q.n < b0 + BAND && x < front && fade > 0.05;
+        var path = inBand ? lit : plain;
+        var xa = x - q.len, xm = x - q.len / 2;
+        path.moveTo(xa, yAt(ys, xa));
+        path.lineTo(xm, yAt(ys, xm));
+        path.lineTo(x, yAt(ys, x));
+      });
+      c.lineWidth = 1.2;
+      c.strokeStyle = pal.ink(0.28);
+      c.stroke(plain);
+      c.strokeStyle = pal.acc(0.5 * fade);
+      c.stroke(lit);
+      if (mask) ctaBg.erase(c, mask, W, H);
+    }
+  };
+});
+</script></template>
+
+<!-- 2 · Dot grid: graph paper in white on mint, a dot every 24 px
+     (20 on phones), fading out over 70 px before the copy and the
+     disc. A swell 560 px wide crosses it on the diagonal every 16 s;
+     the dots it passes grow from 1.2 to 2 px and whiten. Dots are
+     batched into ten alpha levels, one path each per frame. -->
+<template id="opt-2"><script>
+ctaBg(function (W, H, at, pal) {
+  var keep = ctaBg.keep(at), clamp = ctaBg.clamp, phone = W < 600, G = phone ? 20 : 24;
+  var ox = (W - Math.floor(W / G) * G) / 2, oy = (H - Math.floor(H / G) * G) / 2, dots = [];
+  for (var y = oy; y <= H; y += G) {
+    for (var x = ox; x <= W; x += G) {
+      var f = clamp((keep.boxDist(x - 2, y - 2, x + 2, y + 2) - 12) / 70);
+      if (f > 0) dots.push({ x: x, y: y, f: f, ph: (x * 0.87 + y * 0.5) / 560 });
+    }
+  }
+  var T = 16, LV = 10;
+  return {
+    still: 5, fps: 24,
+    draw: function (c, t) {
+      var paths = [], q;
+      for (q = 0; q < LV; q++) paths.push(new Path2D());
+      dots.forEach(function (d) {
+        var s = 0.5 + 0.5 * Math.cos(6.2832 * (d.ph - t / T));
+        s *= s; s *= s;                                   // a narrow crest
+        var a = d.f * (0.48 + 0.42 * s), r = 1.2 + 0.8 * s;
+        var lv = Math.min(LV - 1, Math.round(a * (LV - 1)));
+        if (!lv) return;
+        paths[lv].moveTo(d.x + r, d.y);
+        paths[lv].arc(d.x, d.y, r, 0, 6.2832);
+      });
+      for (q = 1; q < LV; q++) {
+        c.fillStyle = pal.paper(q / (LV - 1));
+        c.fill(paths[q]);
+      }
+    }
+  };
+});
+</script></template>
+
+<!-- 3 · Baseline: everything happens in the strip under the button
+     and the disc. A faint axis with ticks, and one line chart (a
+     smoothed random walk, new each round) that draws itself left to
+     right with a violet point at its tip, holds 3 s, and fades. The
+     line never rises above 22 px under the lowest of the copy and the
+     disc. -->
+<template id="opt-3"><script>
+ctaBg(function (W, H, at, pal) {
+  var keep = ctaBg.keep(at), clamp = ctaBg.clamp, phone = W < 600;
+  var low = keep.copy.bottom;
+  if (keep.vis) low = Math.max(low, keep.vis.cy + keep.vis.r);
+  var base = Math.round(H - Math.min(26, Math.max(12, (H - low) * 0.28))) + 0.5;   // the axis
+  var top = Math.max(low + 22, base - 66);                                         // the line's ceiling
+  var STEP = phone ? 7 : 9, NX = Math.ceil(W / STEP) + 1, TICK = phone ? 40 : 48;
+  var DRAW = clamp((W - 390) / 1530) * 6 + 7, HOLD = 3, FADE = 1.6, CYCLE = DRAW + HOLD + FADE + 0.8;
+  var cache = {};
+  function series(n) {
+    if (cache[n]) return cache[n];
+    var r = ctaBg.rng(31 + n * 7), v = 0.3 + r() * 0.3, vel = 0, out = new Float32Array(NX);
+    var drift = (r() - 0.35) * 0.004;
+    for (var i = 0; i < NX; i++) {
+      vel = vel * 0.88 + (r() - 0.5) * 0.045 + drift;
+      v += vel;
+      if (v < 0.06) { v = 0.06; vel = Math.abs(vel) * 0.5; }
+      if (v > 0.96) { v = 0.96; vel = -Math.abs(vel) * 0.5; }
+      out[i] = base - 3 - v * (base - 3 - top);
+    }
+    cache = {}; cache[n] = out;
+    return out;
+  }
+  var axis = ctaBg.layer(W, H, function (c) {
+    c.strokeStyle = pal.ink(0.17);
+    c.lineWidth = 1;
+    c.beginPath();
+    c.moveTo(0, base); c.lineTo(W, base);
+    for (var x = TICK / 2; x < W; x += TICK) { c.moveTo(Math.round(x) + 0.5, base); c.lineTo(Math.round(x) + 0.5, base + 4); }
+    c.stroke();
+  });
+  // the first round opens with the line already half drawn
+  var T0 = DRAW * 0.45;
+  return {
+    still: DRAW + 1 - T0, fps: 30,
+    draw: function (c, t) {
+      c.drawImage(axis, 0, 0, W, H);
+      t += T0;
+      var n = Math.floor(t / CYCLE), p = t - n * CYCLE, ys = series(n);
+      var u = clamp(p / DRAW), front = (1 - Math.cos(Math.PI * u)) / 2 * W;
+      var alpha = 1 - clamp((p - DRAW - HOLD) / FADE);
+      if (alpha <= 0 || front <= 0) return;
+      var last = Math.min(NX - 1, Math.floor(front / STEP)), fx = front, fy;
+      var f = front / STEP - last;
+      fy = last < NX - 1 ? ys[last] + (ys[last + 1] - ys[last]) * f : ys[last];
+      var line = new Path2D();
+      line.moveTo(0, ys[0]);
+      for (var i = 1; i <= last; i++) line.lineTo(i * STEP, ys[i]);
+      line.lineTo(fx, fy);
+      // a pale area under the line, white on mint
+      var area = new Path2D(line);
+      area.lineTo(fx, base); area.lineTo(0, base); area.closePath();
+      c.fillStyle = pal.paper(0.08 * alpha);
+      c.fill(area);
+      c.lineCap = 'round';
+      c.lineJoin = 'round';
+      c.lineWidth = 1.25;
+      c.strokeStyle = pal.ink(0.42 * alpha);
+      c.stroke(line);
+      // the tip
+      c.fillStyle = pal.acc(0.18 * alpha);
+      c.beginPath(); c.arc(fx, fy, 6.5, 0, 6.2832); c.fill();
+      c.fillStyle = pal.acc(0.9 * alpha);
+      c.beginPath(); c.arc(fx, fy, 2.6, 0, 6.2832); c.fill();
+    }
+  };
+});
+</script></template>
+
+<!-- The home page's icosahedron, as drawn by its own script; used
+     only when that script can't be taken from the live page (the
+     copy below, or a page that has moved it). Taken from index.html
+     on 9 December 2026. -->
+<script type="text/plain" id="ico-src">
+(function () {
+  var g = document.getElementById('cta-ico');
+  if (!g) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  var CX = 260, CY = 260, R = 172;
+  var PHI = (1 + Math.sqrt(5)) / 2;
+  var raw = [
+    [0, 1, PHI], [0, 1, -PHI], [0, -1, PHI], [0, -1, -PHI],
+    [1, PHI, 0], [1, -PHI, 0], [-1, PHI, 0], [-1, -PHI, 0],
+    [PHI, 0, 1], [-PHI, 0, 1], [PHI, 0, -1], [-PHI, 0, -1]
+  ];
+  var S = R / Math.sqrt(1 + PHI * PHI);
+  var verts = raw.map(function (v) { return [v[0] * S, v[1] * S, v[2] * S]; });
+  var edges = [];
+  for (var i = 0; i < 12; i++) {
+    for (var j = i + 1; j < 12; j++) {
+      var dx = raw[i][0] - raw[j][0], dy = raw[i][1] - raw[j][1], dz = raw[i][2] - raw[j][2];
+      if (dx * dx + dy * dy + dz * dz < 4.2) edges.push([i, j]);
+    }
+  }
+  function el(tag, attrs) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    g.appendChild(n);
+    return n;
+  }
+  var edgeEls = edges.map(function () {
+    return el('line', { stroke: '#0A0A0A', 'stroke-width': 2, 'stroke-linecap': 'round' });
+  });
+  var vertEls = verts.map(function (_, k) {
+    return el('circle', { r: 5, fill: k % 2 ? '#7B7BF0' : '#9FF29A' });
+  });
+  function draw(t) {
+    var a = t * 0.5, b = t * 0.21 + 0.4;
+    var ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
+    var proj = verts.map(function (v) {
+      var x1 = v[0] * ca + v[2] * sa;
+      var z1 = -v[0] * sa + v[2] * ca;
+      var y2 = v[1] * cb - z1 * sb;
+      var z2 = v[1] * sb + z1 * cb;
+      return [CX + x1, CY - y2, z2];
+    });
+    edgeEls.forEach(function (ln, k) {
+      var p = proj[edges[k][0]], q = proj[edges[k][1]];
+      ln.setAttribute('x1', p[0].toFixed(1)); ln.setAttribute('y1', p[1].toFixed(1));
+      ln.setAttribute('x2', q[0].toFixed(1)); ln.setAttribute('y2', q[1].toFixed(1));
+      var depth = ((p[2] + q[2]) / 2 / R + 1) / 2;
+      ln.setAttribute('opacity', (0.15 + 0.45 * depth).toFixed(2));
+    });
+    vertEls.forEach(function (c, k) {
+      var p = proj[k];
+      c.setAttribute('cx', p[0].toFixed(1));
+      c.setAttribute('cy', p[1].toFixed(1));
+      if (p[2] > 0) {
+        c.setAttribute('r', (5.5 + 2 * p[2] / R).toFixed(1));
+        c.setAttribute('fill', k % 2 ? '#7B7BF0' : '#9FF29A');
+        c.setAttribute('stroke', '#0A0A0A');
+        c.setAttribute('stroke-width', 1.5);
+        c.setAttribute('opacity', 1);
+      } else {
+        c.setAttribute('r', 3.5);
+        c.setAttribute('fill', '#0A0A0A');
+        c.setAttribute('stroke', 'none');
+        c.setAttribute('opacity', 0.25);
+      }
+    });
+  }
+  draw(0.9);
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var rafId = null;
+  function frame(now) {
+    draw(now / 1000);
+    rafId = requestAnimationFrame(frame);
+  }
+  new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting && rafId === null) {
+        rafId = requestAnimationFrame(frame);
+      } else if (!e.isIntersecting && rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    });
+  }, { threshold: 0.1 }).observe(document.querySelector('.cta'));
+})();
+</script>
+
+<!-- ============================================================
+     A copy of the home section, with the page CSS it uses, for
+     when this file can't fetch the live pages: opened from disk, or
+     in the app's preview pane, which serves local files as data:
+     URLs. Taken from index.html on
+     9 December 2026.
+     ============================================================ -->
+<script type="text/html" id="snap-home"><!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mint:   #9FF29A;
+  --violet: #7B7BF0;
+  --black:  #0A0A0A;
+  --cream:  #EDE9E1;
+  --white:  #FFFFFF;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --max-w: 72rem;
+  --pad: 1.5rem;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--black);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.wrap {
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+.cta {
+  background: var(--mint);
+  padding-block: 6rem;
+  text-align: center;
+}
+.cta h2 {
+  font-size: clamp(2rem, 5.5vw, 3.5rem);
+  max-width: 22ch;
+  margin-inline: auto;
+}
+.cta p {
+  margin: 1.25rem auto 2.25rem;
+  max-width: 36rem;
+  font-size: 1.125rem;
+}
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+.cta-grid { display: grid; gap: 2.5rem; align-items: center; justify-items: center; }
+.cta-visual { width: min(70vw, 15rem); order: -1; }
+.cta-visual svg { width: 100%; height: auto; }
+@media (min-width: 900px) {
+  .cta { text-align: left; }
+  .cta-grid { grid-template-columns: 1.2fr 1fr; gap: 4rem; justify-items: stretch; }
+  .cta h2, .cta p { margin-inline: 0; }
+  .cta-actions { justify-content: flex-start; }
+  .cta-visual { width: min(100%, 26rem); order: 0; justify-self: end; }
+}
+.btn.decode {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+}
+.btn.decode .lbl { display: inline-block; font-variant-numeric: tabular-nums; }
+.btn.decode .arr {
+  flex: none;
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: -0.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.btn {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  padding: 0.875rem 1.75rem;
+  border: 2px solid var(--black);
+}
+.btn-solid { background: var(--black); color: var(--mint); }
+@media (max-width: 599px) {
+  .cta-actions { flex-direction: column; align-items: center; }
+  .cta-actions .btn { width: 100%; max-width: 22rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="cta" id="contact">
+  <div class="wrap cta-grid">
+    <div class="reveal">
+      <h2>We're going to beautify your&nbsp;data. Let's talk.</h2>
+      <p>If your numbers deserve more attention than they're getting, send them our way — we'll show you what your audience could be seeing.</p>
+      <div class="cta-actions">
+        <a class="btn btn-solid decode" href="mailto:hello@nutgraf.studio"><span class="lbl">Email the studio</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg></a>
+      </div>
+    </div>
+    <div class="cta-visual reveal" aria-hidden="true">
+      <svg viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="260" cy="260" r="245" fill="#FFFFFF" opacity="0.8"/>
+        <g id="cta-ico"></g>
+      </svg>
+    </div>
+  </div>
+</section>
+</main>
+</body>
+</html>
+</script>
+
+<script>
+(function () {
+  /* over http the frames fetch the live home page; opened from disk or
+     in the app's preview pane (a data: URL) they use the copy above */
+  var served = /^https?:$/.test(location.protocol);
+  var local = !served;
+  var PAGE = { path: './', snap: 'snap-home', html: null, url: '', local: false };
+  /* the page's GA4 snippet comes out, so previews don't count as visits */
+  var GA = /<script async src="https:\/\/www\.googletagmanager\.com[\s\S]*?<\/script>\s*<script>[\s\S]*?<\/script>/;
+  /* the icosahedron's own script, kept when everything else goes */
+  var ICO = /\(function \(\) \{\s*var g = document\.getElementById\('cta-ico'\);[\s\S]*?\n\}\)\(\);/;
+  /* the overview, and ?solo: the section alone, without the page's own
+     scripts (so the reveal never runs: the copy is shown outright); the
+     overview draws at 1x, since the frame is shown scaled down */
+  var ALONE = 'html { scroll-behavior: auto; } body { background: #0A0A0A; } .reveal { opacity: 1; transform: none; }';
+  var SOLO = '.cta { min-height: 100svh; display: grid; align-content: center; }';
+  var THUMB_JS = 'Object.defineProperty(window, "devicePixelRatio", { get: function () { return 1; } });';
+  var params = new URLSearchParams(location.search);
+  /* ?solo=N&at=S, for still captures: a clock that steps 1/60 s a frame
+     and stops S seconds in, so a headless browser lands on that moment */
+  var at = parseFloat(params.get('at'));
+  var CLOCK = isFinite(at) ? '(function () { var f = 0, s = ' + at * 1000 + '; performance.now = function () { return f; };' +
+    ' window.requestAnimationFrame = function (cb) { return setTimeout(function () { if (f < s) f += 1000 / 60; cb(f); }, 0); }; })();' : '';
+  var OPTS = /^(0|1|2|3|flow)$/;
+
+  function part(id, tag) {
+    var n = document.getElementById(id).content.querySelector(tag);
+    return n ? n.textContent : '';
+  }
+  /* the section alone: everything else in the body, and every script
+     but the icosahedron's, comes out */
+  function alone(html) {
+    var doc = new DOMParser().parseFromString(html, 'text/html'), ico = '';
+    doc.querySelectorAll('script').forEach(function (s) {
+      var m = ICO.exec(s.textContent);
+      if (m) ico = m[0];
+      s.remove();
+    });
+    if (!ico && doc.getElementById('cta-ico')) ico = document.getElementById('ico-src').textContent;
+    Array.prototype.slice.call(doc.body.children).forEach(function (n) { if (n.tagName !== 'MAIN') n.remove(); });
+    Array.prototype.slice.call(doc.querySelector('main').children).forEach(function (n) { if (!n.classList.contains('cta')) n.remove(); });
+    return { html: '<!DOCTYPE html>' + doc.documentElement.outerHTML, ico: ico };
+  }
+  /* Baseline (option 3) is the page as served; "Before" hides its
+     canvas; the others hide it and add their own. In the overview, ?solo
+     and the local copy the page's scripts are gone, so Baseline brings
+     its scene back from its template too. */
+  var LIVE = '3';
+  function inject(opt, mode) {
+    var html = PAGE.html, own = opt !== '0' && (opt !== LIVE || mode !== 'page'), ico = '';
+    if (mode !== 'page') { var a = alone(html); html = a.html; ico = a.ico; }
+    var style = (opt === '0' ? '.cta-bg { display: none; }' : own ? part('opt-base', 'style') : '') + (mode === 'page' ? 'html { scroll-behavior: auto; }' : ALONE) + (mode === 'solo' ? SOLO : '');
+    var pre = mode === 'thumb' ? THUMB_JS : CLOCK;   /* in the head, so the page's own scripts get it too */
+    html = html.replace('</head>', (pre ? '<script>' + pre + '<\/script>' : '') + '<style id="cta-opt">' + style + '</style></head>');
+    var tail = (ico ? '<script>' + ico + '<\/script>' : '') +
+      (own ? '<script>' + part('opt-base', 'script') + part('opt-' + opt, 'script') + '<\/script>' : '');
+    return tail ? html.replace(/<\/body>(?![\s\S]*<\/body>)/, tail + '</body>') : html;
+  }
+
+  var view = document.getElementById('view');
+  var stage = view.parentNode;
+  var solo = params.get('solo');
+  var current = OPTS.test(solo) ? solo : '1';
+  if (solo) document.body.classList.add('solo');
+  if (local) document.body.classList.add('local');
+
+  function load() {
+    PAGE.url = served ? new URL(PAGE.path, location.href).href : '';
+    return (served ? fetch(PAGE.url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r; return r.text(); }) : Promise.reject())
+      .then(function (html) {
+        PAGE.html = html.replace(GA, '').replace('<head>', '<head><base href="' + PAGE.url + '">');
+      }, function () {
+        PAGE.local = true;
+        PAGE.html = document.getElementById(PAGE.snap).textContent;
+      });
+  }
+
+  load().then(function () {
+    if (!solo) document.querySelectorAll('.thumb').forEach(function (box) {
+      var f = box.querySelector('iframe');
+      f.srcdoc = inject(box.dataset.opt, 'thumb');
+      fit(box, f, +box.dataset.w);
+      box.addEventListener('click', function () {
+        show(box.dataset.opt);
+        setWidth(box.dataset.w === '390' ? 'phone' : 'desktop');
+        document.getElementById('viewer').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+    view.addEventListener('load', function () {
+      if (solo || PAGE.local) return;
+      var d = view.contentDocument, w = view.contentWindow;
+      /* open on the section, just under the fixed menu bar; again once
+         the fonts have settled the layout above it */
+      function toCta() {
+        var cta = d.querySelector('section.cta'), nav = d.querySelector('.nav');
+        if (cta) w.scrollTo(0, cta.getBoundingClientRect().top + w.scrollY - (nav ? nav.offsetHeight : 0));
+      }
+      toCta();
+      d.fonts.ready.then(toCta);
+      setTimeout(toCta, 600);
+      /* in-page anchors would resolve against <base> and leave the
+         preview, so they scroll inside it instead */
+      d.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!a) return;
+        e.preventDefault();
+        var t = d.getElementById(a.getAttribute('href').slice(1));
+        (t || d.documentElement).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+    show(current);
+  });
+
+  /* a 1280- or 390-wide section scaled to the card; the frame takes the
+     section's own height */
+  function fit(box, f, w) {
+    function measure() {
+      var d = f.contentDocument, h = d && d.querySelector('.cta') ? d.querySelector('.cta').offsetHeight : 0;
+      if (h) { f.style.height = h + 'px'; box.style.aspectRatio = w + ' / ' + h; }
+      f.style.transform = 'scale(' + box.clientWidth / w + ')';
+    }
+    measure();
+    f.addEventListener('load', function () { measure(); f.contentDocument.fonts.ready.then(measure); });
+    new ResizeObserver(measure).observe(box);
+  }
+
+  function show(opt) {
+    current = opt;
+    if (PAGE.html) view.srcdoc = inject(opt, solo || PAGE.local ? 'solo' : 'page');
+    document.querySelectorAll('.seg [data-opt]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.opt === opt ? 'true' : 'false');
+    });
+    document.querySelectorAll('.thumb').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.opt === opt);
+    });
+    document.querySelector('.alone').href = '?solo=' + opt;
+  }
+  function setWidth(which) {
+    stage.classList.toggle('phone', which === 'phone');
+    document.querySelectorAll('.seg [data-width]').forEach(function (o) {
+      o.setAttribute('aria-pressed', o.dataset.width === which ? 'true' : 'false');
+    });
+  }
+
+  document.querySelectorAll('.seg [data-opt]').forEach(function (b) {
+    b.addEventListener('click', function () { show(b.dataset.opt); });
+  });
+  document.querySelectorAll('.seg [data-width]').forEach(function (b) {
+    b.addEventListener('click', function () { setWidth(b.dataset.width); });
+  });
+})();
+</script>
+
+</body>
+</html>
