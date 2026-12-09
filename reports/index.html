@@ -2227,6 +2227,14 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
   .cta-actions { flex-direction: column; align-items: stretch; max-width: 20rem; margin-inline: auto; }
   .cta-actions .btn { justify-content: center; }
 }
+/* ---------- Background: every number checked ----------
+   A canvas behind the section's content, drawn by the "CTA background:
+   every number checked" script at the end of the page (option 2 of
+   home-reports-cta-options.html). */
+.cta { position: relative; overflow: hidden; isolation: isolate; }
+.cta > .wrap { position: relative; z-index: 1; }
+.cta-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.cta-bg canvas { display: block; width: 100%; height: 100%; }
 
 /* ============================================================
    9. FOOTER — black, as on every page
@@ -3251,6 +3259,199 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 <script>
 var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var fmt = function (n) { return n.toLocaleString('en-GB'); };
+
+/* CTA background: every number checked. A loose field of figures sits
+   round the copy on the violet. An editor's pen goes through them one
+   at a time: it circles a figure, underlines another, or strikes one out
+   and writes the right figure above it, and ticks each off, in mint. A
+   new figure every 1.15 s; each mark holds, then fades over 6.2 s. It
+   runs only while the section is on screen and the tab is in front;
+   under reduced motion it draws one frame with a few marks made.
+   Option 2 of home-reports-cta-options.html. */
+(function () {
+  var cta = document.getElementById('contact');
+  if (!cta) return;
+  var box = document.createElement('div');
+  box.className = 'cta-bg';
+  box.setAttribute('aria-hidden', 'true');
+  var cv = document.createElement('canvas');
+  box.appendChild(cv);
+  cta.insertBefore(box, cta.firstChild);
+  var ctx = cv.getContext('2d');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* the figures (the Italian page has its own, from scripts/it/reports-raw.txt) */
+  var FIG = ['12.4%', '3,201', '€1.2m', '0.87', '+18%', '1,024', '64.9', '2026', 'n = 412', '×3', '7 in 10',
+             '−4.2', '38%', '£460k', '91.3', '1 : 4', '5,870', '0.05', '+2.1 pt', '17%', '€84', '2.4bn',
+             '46', '99.1%', '−12%', '1990', '8.6', '27,400', '3.75', '62%', '€3.4m', '0.62', '+7%',
+             '41,950', '2.8×', '−0.3', '58%', '1 in 3', '€19.50', '640k', '73.2', '+0.9 pt', '1,870',
+             '4.1%', '2019', '9 / 10', '305', '£2.1bn'];
+  var LIFE = 6.2, KIND = ['loop', 'under', 'loop', 'fix', 'loop', 'loop', 'under', 'fix'];
+  var W = 0, H = 0, figs = [], order = [], P = 1.15;
+
+  /* a small seeded random, so the figures lay out the same way every time */
+  function rng(seed) {
+    return function () {
+      seed = seed + 0x6D2B79F5 | 0;
+      var r = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      r = r + Math.imul(r ^ r >>> 7, 61 | r) ^ r;
+      return ((r ^ r >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function shuffle(list, rnd) {
+    for (var i = list.length - 1; i > 0; i--) {
+      var j = Math.floor(rnd() * (i + 1)), tmp = list[i];
+      list[i] = list[j]; list[j] = tmp;
+    }
+    return list;
+  }
+  function ease(u) {
+    u = Math.min(Math.max(u, 0), 1);
+    return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+  }
+  function clamp(u) { return Math.min(Math.max(u, 0), 1); }
+  /* an element's box inside the section, ignoring the reveal's transform */
+  function at(el) {
+    var x = 0, y = 0, w = el.offsetWidth, h = el.offsetHeight;
+    for (; el && el !== cta; el = el.offsetParent) { x += el.offsetLeft; y += el.offsetTop; }
+    return { x: x, y: y, right: x + w, bottom: y + h };
+  }
+  function font(s, w) { return w + ' ' + s + 'px Inter, -apple-system, sans-serif'; }
+  function white(a) { return 'rgba(255,255,255,' + a.toFixed(3) + ')'; }
+  function mint(a) { return 'rgba(159,242,154,' + Math.max(0, Math.min(a, 1)).toFixed(3) + ')'; }
+  /* the corrected figure: its last digit changes; ratios, multiples and
+     years are never corrected */
+  function fixed(s, n) {
+    if (/ in | su |\/|:|×|^(19|20)\d\d$/.test(s)) return null;
+    var q = s.search(/\d(?=\D*$)/);
+    return q < 0 ? null : s.slice(0, q) + (+s[q] + 1 + n % 7) % 10 + s.slice(q + 1);
+  }
+
+  /* the figures on a jittered grid, each with room round it for a loop,
+     a tick and a corrected figure above, and none near the copy */
+  function layout() {
+    var rnd = rng(21), i, j;
+    var hb = at(cta.querySelector('h2')), pb = at(cta.querySelector('p')), bb = at(cta.querySelector('.btn'));
+    var cx0 = Math.min(hb.x, pb.x, bb.x), cx1 = Math.max(hb.right, pb.right, bb.right), cy0 = hb.y, cy1 = bb.bottom;
+    var phone = W < 600, fs = phone ? 11 : 13, CW = phone ? 86 : 122, CH = phone ? 44 : 54;
+    var cols = Math.max(1, Math.floor(W / CW)), rows = Math.max(1, Math.floor(H / CH));
+    var ox = (W - cols * CW) / 2, oy = (H - rows * CH) / 2;
+    var deck = shuffle(FIG.slice(), rnd), dealt = 0;
+    figs = [];
+    for (j = 0; j < rows; j++) {
+      for (i = 0; i < cols; i++) {
+        var skip = rnd() < 0.2, s = rnd() < 0.14 ? Math.round(fs * 1.4) : fs, txt = deck[dealt % deck.length];
+        var x = ox + (i + 0.5) * CW + (rnd() - 0.5) * CW * 0.45, y = oy + (j + 0.5) * CH + (rnd() - 0.5) * CH * 0.35;
+        if (skip) continue;
+        ctx.font = font(s, 700);
+        var tw = ctx.measureText(txt).width;
+        var x0 = x - tw / 2 - 14, x1 = x + tw / 2 + 26, y0 = y - s * 2.3, y1 = y + s + 8;
+        if (x0 < 2 || x1 > W - 2 || y0 < 2 || y1 > H - 2) continue;
+        if (Math.hypot(Math.max(cx0 - x1, 0, x0 - cx1), Math.max(cy0 - y1, 0, y0 - cy1)) < 8) continue;
+        figs.push({ x: x, y: y, s: s, tw: tw, txt: txt, fix: fixed(txt, i + j) });
+        dealt++;
+      }
+    }
+    order = shuffle(figs.map(function (_, q) { return q; }), rnd);
+    P = Math.max(1.15, LIFE / Math.max(figs.length - 1, 1));
+  }
+
+  /* the pen: draws the first prog (0 to 1) of a stroke along at(u) */
+  function pen(at, prog) {
+    if (prog <= 0) return;
+    var N = 40, last = Math.ceil(N * prog);
+    ctx.beginPath();
+    for (var q = 0; q <= last; q++) {
+      var pt = at(Math.min(q / N, prog));
+      q ? ctx.lineTo(pt[0], pt[1]) : ctx.moveTo(pt[0], pt[1]);
+    }
+    ctx.stroke();
+  }
+  /* mark k on figure f, a seconds after it started */
+  function mark(f, a, k) {
+    var out = 1 - ease((a - (LIFE - 1.3)) / 1.3), kind = KIND[k % KIND.length], seed = (k * 0.618) % 1, tx, ty;
+    if (kind === 'fix' && !f.fix) kind = 'loop';
+    ctx.strokeStyle = mint(0.9 * out);
+    ctx.lineWidth = 1.7;
+    if (kind === 'loop') {
+      var rx = f.tw / 2 + 10, ry = f.s * 0.9 + 5;
+      pen(function (u) {
+        var th = -2.2 + seed + u * 7, g = 1 + 0.05 * Math.sin(3 * th + seed * 9) + 0.04 * u;
+        return [f.x + Math.cos(th - 0.06) * rx * g, f.y - 1 + Math.sin(th) * ry * g];
+      }, clamp((a - 0.05) / 0.55));
+      tx = f.x + rx * 0.82 + 4; ty = f.y - ry - 1;
+    } else if (kind === 'under') {
+      var uy = f.y + f.s * 0.72, ux = f.x - f.tw / 2 - 3, uw = f.tw + 6;
+      pen(function (u) { return [ux + uw * u, uy + Math.sin(u * 9 + seed * 6) * 1.1]; }, clamp((a - 0.05) / 0.35));
+      pen(function (u) { return [ux + 4 + (uw - 6) * u, uy + 4 + Math.sin(u * 7 + seed) * 1.1]; }, clamp((a - 0.35) / 0.3));
+      tx = f.x + f.tw / 2 + 8; ty = f.y - f.s * 0.6;
+    } else {
+      pen(function (u) { return [f.x - f.tw / 2 - 4 + (f.tw + 8) * u, f.y + 1 - 2 * u]; }, clamp((a - 0.05) / 0.3));
+      var w = clamp((a - 0.45) / 0.35);
+      if (w > 0) {
+        ctx.font = font(f.s, 700);
+        ctx.fillStyle = mint(out * w);
+        ctx.fillText(f.fix, f.x + 4, f.y - f.s * 1.45);
+      }
+      tx = f.x + f.tw / 2 + 12; ty = f.y - f.s * 1.45;
+    }
+    pen(function (u) {
+      return u < 0.35 ? [tx + u / 0.35 * 4, ty + u / 0.35 * 4] : [tx + 4 + (u - 0.35) / 0.65 * 8, ty + 4 - (u - 0.35) / 0.65 * 10];
+    }, clamp((a - 0.75) / 0.25));
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    var n = figs.length;
+    if (!n) return;
+    var k1 = Math.floor(t / P), k0 = Math.max(0, Math.floor((t - LIFE) / P) + 1), live = {}, k;
+    for (k = k0; k <= k1; k++) live[order[k % n]] = t - k * P;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    figs.forEach(function (f, q) {
+      var a = live[q], hi = a === undefined ? 0 : Math.min(ease(a / 0.35), 1 - ease((a - (LIFE - 1.3)) / 1.3));
+      ctx.font = font(f.s, hi > 0.5 ? 700 : 500);
+      ctx.fillStyle = white(0.26 + 0.6 * hi);
+      ctx.fillText(f.txt, f.x, f.y);
+    });
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (k = k0; k <= k1; k++) mark(figs[order[k % n]], t - k * P, k);
+  }
+
+  var t = 0, last = 0, raf = 0, inView = false;
+  function size(force) {
+    var w = box.clientWidth, h = box.clientHeight;
+    if (!force && figs.length && w === W && Math.abs(h - H) < 2) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = w; H = h;
+    if (!W || !H) return;
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    layout();
+    draw(still ? 6.4 : t);
+  }
+  function running() { return !still && inView && !document.hidden; }
+  function tick(now) {
+    t += Math.min((now - last) / 1000, 0.1);
+    last = now;
+    draw(t);
+    raf = running() ? requestAnimationFrame(tick) : 0;
+  }
+  function start() {
+    if (raf || !running()) return;
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
+  }
+  size();
+  /* the web fonts reflow the copy and set the figures' widths */
+  if (document.fonts) document.fonts.ready.then(function () { size(true); });
+  if ('ResizeObserver' in window) new ResizeObserver(function () { size(); }).observe(box);
+  else window.addEventListener('resize', function () { size(); });
+  new IntersectionObserver(function (e) { inView = e[0].isIntersecting; start(); }).observe(cta);
+  document.addEventListener('visibilitychange', start);
+  start();
+})();
 
 /* Nav: solidify on scroll */
 (function () {

@@ -1649,6 +1649,14 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
   .cta-actions { justify-content: flex-start; }
   .cta-visual { width: min(100%, 26rem); order: 0; justify-self: end; }
 }
+/* ---------- Background: streams that part round the copy ----------
+   A canvas behind the section's content, drawn by the "CTA background:
+   flow" script at the end of the page (option 1 of
+   home-reports-cta-options.html). */
+.cta { position: relative; overflow: hidden; isolation: isolate; }
+.cta > .wrap { position: relative; z-index: 1; }
+.cta-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.cta-bg canvas { display: block; width: 100%; height: 100%; }
 /* CTA decode (take 4 of cta-button-options.html): the label runs
    through figures and settles letter by letter when the button comes
    into view and on hover; the arrow slides on. Script: "CTA decode". */
@@ -2592,6 +2600,250 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
       }
     });
   }, { threshold: 0.1 }).observe(document.querySelector('.cta'));
+})();
+
+/* CTA background: flow. Streams of data run left to right across the
+   mint and part round the copy and the icosahedron, like water round a
+   rock; short dashes travel along them, and every 8 seconds one band of
+   five streams lights up violet from left to right, like a link in a
+   Sankey, then fades. Where the copy spans the width (phones, tablets)
+   the streams run straight and fade out behind it instead. It runs only
+   while the section is on screen and the tab is in front; under reduced
+   motion it draws one frame with a band lit. Option 1 of
+   home-reports-cta-options.html. */
+(function () {
+  var cta = document.getElementById('contact');
+  if (!cta) return;
+  var box = document.createElement('div');
+  box.className = 'cta-bg';
+  box.setAttribute('aria-hidden', 'true');
+  var cv = document.createElement('canvas');
+  box.appendChild(cv);
+  cta.insertBefore(box, cta.firstChild);
+  var ctx = cv.getContext('2d');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var STEP = 6, BAND = 5, CYCLE = 8;
+  var W = 0, H = 0, dpr = 1, NX = 0, lines = [], bands = [], parts = [], streams = null, mask = null;
+
+  /* a small seeded random, so the streams lay out the same way every time */
+  function rng(seed) {
+    return function () {
+      seed = seed + 0x6D2B79F5 | 0;
+      var r = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      r = r + Math.imul(r ^ r >>> 7, 61 | r) ^ r;
+      return ((r ^ r >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function ease(u) {
+    u = Math.min(Math.max(u, 0), 1);
+    return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+  }
+  /* an element's box inside the section, ignoring the reveal's transform */
+  function at(el) {
+    var x = 0, y = 0, w = el.offsetWidth, h = el.offsetHeight;
+    for (; el && el !== cta; el = el.offsetParent) { x += el.offsetLeft; y += el.offsetTop; }
+    return { x: x, y: y, w: w, h: h, right: x + w, bottom: y + h };
+  }
+  function violet(a) { return 'rgba(123,123,240,' + Math.max(0, Math.min(a, 1)).toFixed(3) + ')'; }
+  /* an offscreen layer at the screen's resolution, drawn once per layout */
+  function layer(fn) {
+    var c = document.createElement('canvas');
+    c.width = Math.round(W * dpr);
+    c.height = Math.round(H * dpr);
+    var g = c.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    fn(g);
+    return c;
+  }
+  /* a solid box that fades out over f px round it, from plain gradients */
+  function feather(c, x0, y0, x1, y1, f) {
+    function stops(g) {
+      g.addColorStop(0, '#000');
+      g.addColorStop(0.5, 'rgba(0,0,0,0.4)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      return g;
+    }
+    c.fillStyle = '#000';
+    c.fillRect(x0, y0, x1 - x0, y1 - y0);
+    c.fillStyle = stops(c.createLinearGradient(0, y0, 0, y0 - f)); c.fillRect(x0, y0 - f, x1 - x0, f);
+    c.fillStyle = stops(c.createLinearGradient(0, y1, 0, y1 + f)); c.fillRect(x0, y1, x1 - x0, f);
+    c.fillStyle = stops(c.createLinearGradient(x0, 0, x0 - f, 0)); c.fillRect(x0 - f, y0, f, y1 - y0);
+    c.fillStyle = stops(c.createLinearGradient(x1, 0, x1 + f, 0)); c.fillRect(x1, y0, f, y1 - y0);
+    [[x0, y0, -1, -1], [x1, y0, 0, -1], [x0, y1, -1, 0], [x1, y1, 0, 0]].forEach(function (k) {
+      c.fillStyle = stops(c.createRadialGradient(k[0], k[1], 0, k[0], k[1], f));
+      c.fillRect(k[0] + k[2] * f, k[1] + k[3] * f, f, f);
+    });
+  }
+
+  function layout() {
+    var rnd = rng(11), i, j, n;
+    /* what to keep clear: the box round the headline, copy and button,
+       and the icosahedron's white disc */
+    var h = at(cta.querySelector('h2')), p = at(cta.querySelector('p')), b = at(cta.querySelector('.btn'));
+    var x0 = Math.min(h.x, p.x, b.x), x1 = Math.max(h.right, p.right, b.right), y0 = h.y, y1 = b.bottom;
+    var v = cta.querySelector('.cta-visual'), disc = null;
+    if (v && v.offsetWidth) {
+      var vb = at(v);
+      disc = { cx: vb.x + vb.w / 2, cy: vb.y + vb.h / 2, r: vb.w * 245 / 520 };
+    }
+    var phone = W < 600, S = phone ? 12 : 14;
+    NX = Math.ceil(W / STEP) + 1;
+    /* the body the streams part round: flat over the copy with soft ends,
+       and round over the disc; its upper and lower edge at each column */
+    var obs = [{ cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, pw: (x1 - x0) / 2, hh: (y1 - y0) / 2 + 18, L: Math.min(140, W * 0.12) }];
+    if (disc) obs.push({ cx: disc.cx, cy: disc.cy, pw: disc.r * 0.35, hh: disc.r + 12, L: disc.r * 0.65 });
+    var up = [], dn = [], tallest = -1, M = H / 2;
+    for (i = 0; i < NX; i++) {
+      var x = i * STEP, u = Infinity, l = -Infinity;
+      obs.forEach(function (o) {
+        var dx = Math.max(0, Math.abs(x - o.cx) - o.pw), hb = o.hh * Math.exp(-dx * dx / (o.L * o.L));
+        if (hb < 0.5) return;
+        u = Math.min(u, o.cy - hb);
+        l = Math.max(l, o.cy + hb);
+      });
+      up.push(u); dn.push(l);
+      if (l - u > tallest) { tallest = l - u; M = (u + l) / 2; }
+    }
+    /* streams only part round copy that leaves room beside it */
+    var bend = tallest < H * 0.72 && x1 - x0 < W * 0.8;
+    /* each stream is pushed off the body by its half-height there, less
+       so the farther from the body it starts */
+    var NL = Math.ceil(H / S);
+    lines = [];
+    for (j = 0; j < NL; j++) {
+      var y = (j + 0.5) * S, above = y < M, a = Math.abs(y - M), ys = new Float32Array(NX);
+      for (i = 0; i < NX; i++) {
+        var hh = bend && up[i] !== Infinity ? Math.max(0, above ? M - up[i] : dn[i] - M) : 0;
+        ys[i] = M + (above ? -1 : 1) * (a + hh * Math.exp(-a / Math.max(hh * 2.6, 40)));
+      }
+      lines.push(ys);
+    }
+    streams = layer(function (c) {
+      c.strokeStyle = 'rgba(10,10,10,0.093)';
+      c.lineWidth = 1;
+      c.beginPath();
+      lines.forEach(function (ys) { trace(c, ys, W + STEP); });
+      c.stroke();
+    });
+    /* bands of five streams that stay on screen all the way across */
+    bands = [];
+    for (j = 0; j + BAND <= NL; j += BAND) {
+      var ok = true;
+      for (n = j; n < j + BAND && ok; n++) {
+        for (i = 0; i < NX; i++) if (lines[n][i] < 8 || lines[n][i] > H - 8) { ok = false; break; }
+      }
+      if (ok) bands.push(j);
+    }
+    if (!bands.length) for (j = 0; j + BAND <= NL; j += BAND) bands.push(j);
+    for (i = bands.length - 1; i > 0; i--) {
+      j = Math.floor(rnd() * (i + 1));
+      n = bands[i]; bands[i] = bands[j]; bands[j] = n;
+    }
+    parts = [];
+    lines.forEach(function (ys, k) {
+      for (var q = Math.max(2, Math.round(W / 170)); q > 0; q--) {
+        parts.push({ n: k, x0: rnd() * (W + 60), v: (phone ? 26 : 38) + rnd() * 34, len: 8 + rnd() * 14, acc: rnd() < 0.12 });
+      }
+    });
+    /* straight streams fade out behind the copy and the disc */
+    mask = bend ? null : layer(function (c) {
+      feather(c, Math.floor(x0 - 4), Math.floor(y0 - 4), Math.ceil(x1 + 4), Math.ceil(y1 + 4), 32);
+      if (disc) {
+        var g = c.createRadialGradient(disc.cx, disc.cy, disc.r + 2, disc.cx, disc.cy, disc.r + 30);
+        g.addColorStop(0, '#000');
+        g.addColorStop(0.5, 'rgba(0,0,0,0.4)');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        c.fillStyle = g;
+        c.beginPath();
+        c.arc(disc.cx, disc.cy, disc.r + 30, 0, 6.2832);
+        c.fill();
+      }
+    });
+  }
+  function yAt(ys, x) {
+    var f = Math.min(Math.max(x / STEP, 0), NX - 1.001), i0 = Math.floor(f);
+    return ys[i0] + (ys[i0 + 1] - ys[i0]) * (f - i0);
+  }
+  function trace(c, ys, x1) {
+    for (var q = 0; q < NX && q * STEP <= x1; q++) q ? c.lineTo(q * STEP, ys[q]) : c.moveTo(0, ys[q]);
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    if (!lines.length) return;
+    ctx.drawImage(streams, 0, 0, W, H);
+    var p = t % CYCLE, b0 = bands[Math.floor(t / CYCLE) % bands.length];
+    var front = ease((p - 0.4) / 2.4) * (W + 20), fade = 1 - ease((p - 6.2) / 1.4);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    /* the lit band draws itself left to right, holds, and fades */
+    if (front > 0 && fade > 0) {
+      ctx.strokeStyle = violet(0.6 * fade);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      for (var n = b0; n < b0 + BAND; n++) trace(ctx, lines[n], front);
+      ctx.stroke();
+    }
+    /* the dashes, in three batches: plain, violet, and the lit band's */
+    var plain = new Path2D(), acc = new Path2D(), lit = new Path2D();
+    parts.forEach(function (q) {
+      var x = (q.x0 + q.v * t) % (W + 60) - 30, ys = lines[q.n];
+      var inBand = q.n >= b0 && q.n < b0 + BAND && x < front && fade > 0.05;
+      var path = q.acc ? acc : inBand ? lit : plain;
+      var xa = x - q.len, xm = x - q.len / 2;
+      path.moveTo(xa, yAt(ys, xa));
+      path.lineTo(xm, yAt(ys, xm));
+      path.lineTo(x, yAt(ys, x));
+    });
+    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = 'rgba(10,10,10,0.31)';
+    ctx.stroke(plain);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = violet(0.85);
+    ctx.stroke(acc);
+    ctx.strokeStyle = violet(0.95 * fade);
+    ctx.stroke(lit);
+    if (mask) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.drawImage(mask, 0, 0, W, H);
+      ctx.restore();
+    }
+  }
+
+  var t = 0, last = 0, raf = 0, inView = false;
+  function size(force) {
+    var w = box.clientWidth, h = box.clientHeight;
+    if (!force && lines.length && w === W && Math.abs(h - H) < 2) return;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = w; H = h;
+    if (!W || !H) return;
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    layout();
+    draw(still ? 4.2 : t);
+  }
+  function running() { return !still && inView && !document.hidden; }
+  function tick(now) {
+    t += Math.min((now - last) / 1000, 0.1);
+    last = now;
+    draw(t);
+    raf = running() ? requestAnimationFrame(tick) : 0;
+  }
+  function start() {
+    if (raf || !running()) return;
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
+  }
+  size();
+  /* the web fonts reflow the copy, and the streams part round it */
+  if (document.fonts) document.fonts.ready.then(function () { size(true); });
+  if ('ResizeObserver' in window) new ResizeObserver(function () { size(); }).observe(box);
+  else window.addEventListener('resize', function () { size(); });
+  new IntersectionObserver(function (e) { inView = e[0].isIntersecting; start(); }).observe(cta);
+  document.addEventListener('visibilitychange', start);
+  start();
 })();
 
 /* Nav: solidify on scroll */
