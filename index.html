@@ -386,7 +386,7 @@ h1, h2, h3 {
 /* Reports / Workshops / Exhibitions are pages of their own: a short
    hairline sets them apart from this page's sections, wherever those
    sections show in the bar */
-@media (min-width: 960px) {
+@media (min-width: 1024px) {
   .nav-links li.pages-start { position: relative; margin-left: 1.25rem; }
   .nav-links li.pages-start::before {
     content: "";
@@ -460,7 +460,7 @@ h1, h2, h3 {
 @media (max-width: 599px) {
   .nav-links { gap: 0.875rem; }
   .nav-links a { font-size: 0.875rem; }
-  /* Section links (Services, Methodology, Partners) are hidden on mobile —
+  /* Section links (Services, Methodology, Why us, Partners) are hidden on mobile —
      only the Contact us chip and the menu button stay in the nav bar
      (the drawer below holds the rest). */
   /* hide the whole item, or its empty slot keeps a gap and squeezes the logo */
@@ -469,8 +469,8 @@ h1, h2, h3 {
 }
 
 /* Tablet and small laptop: in-page anchors step aside so the
-   cross-page links fit */
-@media (min-width: 600px) and (max-width: 959px) {
+   cross-page links fit (four anchors need 1024px, or the logo shrinks) */
+@media (min-width: 600px) and (max-width: 1023px) {
   .nav-links li:has(> a[href^="#"]:not(.chip)) { display: none; }
 }
 /* Narrow tablet: phone-size labels and a tighter gap, so three page
@@ -481,6 +481,8 @@ h1, h2, h3 {
 }
 /* a page link never breaks onto two lines */
 .nav-links a.page-link { white-space: nowrap; }
+/* nor does a section link ("Why us" did at 960px) */
+.nav-links a[href^="#"] { white-space: nowrap; }
 /* the same page in Italian (in English on the Italian pages); on
    phones it lives in the menu drawer, and on narrow tablets, where
    the bar is full, in the footer */
@@ -1898,6 +1900,7 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
       <ul class="nav-links">
         <li><a href="#services">Services</a></li>
         <li><a href="#methodology">Methodology</a></li>
+        <li><a href="#faq">Why us</a></li>
         <li><a href="#partners">Partners</a></li>
         <li class="pages-start"><a class="page-link" href="/reports/">Reports</a></li>
         <li><a class="page-link" href="/workshops/">Workshops</a></li>
