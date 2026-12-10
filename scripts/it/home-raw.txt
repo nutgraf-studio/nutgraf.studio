@@ -19,7 +19,7 @@ v.src = '/media/intre-noi-loop-piero-' + size + '.mp4';
 @@ reports card headline
 <h3>Bring us the data.<br>Leave with the report.</h3>
 ==
-<h3>Portateci i dati.<br>Ripartite con il report.</h3>
+<h3>Affidateci i dati.<br>Ripartite con il report.</h3>
 
 @@ exhibitions card headline
 <h3>Data you can<br>walk through.</h3>

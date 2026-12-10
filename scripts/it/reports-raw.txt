@@ -34,7 +34,7 @@ type="text/markdown" hreflang="en" href="https://nutgraf.studio/reports/index.ht
 @@ hero headline, line 1
 <span class="hero-line"><span>Bring us</span></span>
 ==
-<span class="hero-line"><span>Portateci</span></span>
+<span class="hero-line"><span>Affidateci</span></span>
 
 @@ hero headline, line 2
 <span class="hero-line"><span>the data.</span></span>
@@ -401,7 +401,7 @@ names.slice(0, -1).join(', ') + ' e ' + names[names.length - 1];
 @@ share card: the Italian one (scripts/it/og/make_og.py), for og:image and twitter:image
 content="https://nutgraf.studio/reports/og-image.jpg?v=2"
 ==
-content="https://nutgraf.studio/it/reports/og-image.jpg?v=2"
+content="https://nutgraf.studio/it/reports/og-image.jpg?v=3"
 
 @@ structured data: the Italian page's image is the Italian share card
 "primaryImageOfPage": "https://nutgraf.studio/reports/og-image.jpg"
