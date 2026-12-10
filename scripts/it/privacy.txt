@@ -1,0 +1,67 @@
+# Italian edition: the privacy page (/privacy/ -> /it/privacy/).
+# Paragraphs with links or code are in privacy-raw.txt. See scripts/build_it.py.
+
+Privacy policy — Nutgraf
+= Informativa sulla privacy — Nutgraf
+What data nutgraf.studio collects when you visit it or write to us, and what we do with it.
+= Quali dati raccoglie nutgraf.studio quando lo visitate o ci scrivete, e cosa ne facciamo.
+Privacy policy
+= Informativa sulla privacy
+Last updated 10 December 2026
+= Aggiornata il 10 dicembre 2026
+
+Who we are
+= Chi siamo
+Nutgraf.studio is a data design studio in Rome and Amsterdam. It is the data controller for the personal data this site collects.
+= Nutgraf.studio è uno studio di data design tra Roma e Amsterdam ed è titolare del trattamento dei dati personali raccolti da questo sito.
+
+What we collect
+= Cosa raccogliamo
+Visit statistics
+= Statistiche delle visite
+Your cookie choice
+= La vostra scelta sui cookie
+nutgraf-consent
+= nutgraf-consent
+Hosting
+= Hosting
+The site runs on GitHub Pages. GitHub logs the IP address of every visitor for security.
+= Il sito è ospitato su GitHub Pages. GitHub registra l’indirizzo IP di ogni visitatore per motivi di sicurezza.
+Emails
+= Email
+If you write to us, your message passes through our domain provider's forwarding service before it reaches our inboxes. We keep your name, email address and message so we can reply and, if we work together, keep a record of the project.
+= Se ci scrivete, il messaggio passa dal servizio di inoltro del nostro fornitore di dominio prima di arrivare nelle nostre caselle. Conserviamo il vostro nome, l’indirizzo email e il messaggio per potervi rispondere e, se lavoriamo insieme, per tenere traccia del progetto.
+The site has no forms and no advertising. We don't sell your data or use it for anything this page doesn't describe.
+= Il sito non ha moduli né pubblicità. Non vendiamo i vostri dati e non li usiamo per scopi diversi da quelli descritti in questa pagina.
+
+Why we use it
+= Perché li usiamo
+We use Google Analytics only with your consent (Article 6(1)(a) of the GDPR and Article 122 of the Italian Privacy Code), which you can withdraw at any time. We use hosting because we have a legitimate interest in running the site (Article 6(1)(f) of the GDPR). We use your emails to answer you and to prepare or carry out a project you ask us for (Article 6(1)(b) of the GDPR).
+= Usiamo Google Analytics solo con il vostro consenso (art. 6, par. 1, lett. a del GDPR e art. 122 del Codice privacy), che potete revocare in qualsiasi momento. Usiamo l’hosting perché abbiamo un legittimo interesse a far funzionare il sito (art. 6, par. 1, lett. f del GDPR). Usiamo le vostre email per rispondervi e per preparare o svolgere un progetto che ci chiedete (art. 6, par. 1, lett. b del GDPR).
+
+Where it goes
+= Dove vanno i dati
+Google and GitHub are based in the United States. Both are certified under the EU-US Data Privacy Framework, which the European Commission recognises as protecting personal data to EU standards.
+= Google e GitHub hanno sede negli Stati Uniti. Entrambe aderiscono all’EU-US Data Privacy Framework, che la Commissione europea riconosce come una tutela dei dati personali pari a quella europea.
+
+How long we keep it
+= Per quanto tempo li conserviamo
+Google Analytics deletes data linked to a single visitor after 14 months at most. Its cookies expire after two years unless you delete them first.
+= Google Analytics cancella i dati legati a un singolo visitatore al massimo dopo 14 mesi. I suoi cookie scadono dopo due anni, se non li cancellate prima.
+We keep emails for as long as the conversation or the project needs them, and longer only when tax law requires it.
+= Conserviamo le email finché servono alla conversazione o al progetto, e più a lungo solo quando lo richiede la legge fiscale.
+
+Your choices
+= Le vostre scelte
+Your rights
+= I vostri diritti
+
+# names kept as they are
+_ga
+= _ga
+_ga_Q8YD4TDRXT
+= _ga_Q8YD4TDRXT
+Garante per la protezione dei dati personali
+= Garante per la protezione dei dati personali
+Autoriteit Persoonsgegevens
+= Autoriteit Persoonsgegevens

@@ -1,0 +1,32 @@
+# Italian edition: privacy page paragraphs that hold links or code, so the
+# whole sentence can change order. See scripts/build_it.py.
+
+@@ who we are: contact line
+<p>Write to us at <a href="mailto:hello@nutgraf.studio">hello@nutgraf.studio</a> about anything on this page.</p>
+==
+<p>Per qualsiasi domanda su questa pagina scriveteci a <a href="mailto:hello@nutgraf.studio">hello@nutgraf.studio</a>.</p>
+
+@@ visit statistics: Google Analytics and its cookies
+<p>If you accept it in the cookie banner, we use Google Analytics to count visits and see which pages people read. It stores two cookies in your browser, <code>_ga</code> and <code>_ga_Q8YD4TDRXT</code>, so it can tell a new visitor from a returning one. Google receives your IP address, the pages you open, the site that sent you, your browser and device type and your approximate location. We only look at these figures in aggregate and never use them to find out who you are. If you reject it, Google Analytics doesn't load and sets no cookies.</p>
+==
+<p>Se lo accettate nel banner dei cookie, usiamo Google Analytics per contare le visite e vedere quali pagine vengono lette. Salva nel vostro browser due cookie, <code>_ga</code> e <code>_ga_Q8YD4TDRXT</code>, per distinguere chi arriva per la prima volta da chi torna. Google riceve il vostro indirizzo IP, le pagine che aprite, il sito da cui arrivate, il tipo di browser e di dispositivo e la vostra posizione approssimativa. Guardiamo questi dati solo in forma aggregata e non li usiamo mai per sapere chi siete. Se rifiutate, Google Analytics non si carica e non salva cookie.</p>
+
+@@ your cookie choice: what we store
+<p>We remember whether you accepted or rejected in your browser's local storage, under the name <code>nutgraf-consent</code>. It isn't a cookie and is never sent to us. After six months we ask again.</p>
+==
+<p>Ricordiamo se avete accettato o rifiutato nella memoria locale del vostro browser, con il nome <code>nutgraf-consent</code>. Non è un cookie e non ci viene mai inviato. Dopo sei mesi ve lo chiediamo di nuovo.</p>
+
+@@ your choices: the banner, cookie settings, the browser
+<p>Google Analytics only runs if you accept it in the banner. You can <a href="#cookie-settings" data-consent-open>change your choice</a> at any time, here or with the Cookie settings link at the bottom of every page. If you withdraw consent, Google Analytics stops and its cookies are deleted. You can also block or delete cookies in your browser settings. The site works the same without them.</p>
+==
+<p>Google Analytics funziona solo se lo accettate nel banner. Potete <a href="#cookie-settings" data-consent-open>cambiare la vostra scelta</a> in qualsiasi momento, qui o con il link Impostazioni cookie in fondo a ogni pagina. Se revocate il consenso, Google Analytics si ferma e i suoi cookie vengono cancellati. Potete anche bloccare o cancellare i cookie dalle impostazioni del browser. Il sito funziona allo stesso modo anche senza.</p>
+
+@@ your rights: what you can ask
+<p>You can ask us to see, correct or delete the data we hold about you, to restrict how we use it, to object to its use or to receive a copy of it. Write to <a href="mailto:hello@nutgraf.studio">hello@nutgraf.studio</a> and we will reply within a month.</p>
+==
+<p>Potete chiederci di vedere, correggere o cancellare i dati che abbiamo su di voi, di limitarne l’uso, di opporvi al loro utilizzo o di riceverne una copia. Scriveteci a <a href="mailto:hello@nutgraf.studio">hello@nutgraf.studio</a> e vi risponderemo entro un mese.</p>
+
+@@ your rights: complaints
+<p>You can also complain to a data protection authority, such as the <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a> in Italy or the <a href="https://www.autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener">Autoriteit Persoonsgegevens</a> in the Netherlands.</p>
+==
+<p>Potete anche presentare reclamo a un’autorità per la protezione dei dati, come il <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a> in Italia o l’<a href="https://www.autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener">Autoriteit Persoonsgegevens</a> nei Paesi Bassi.</p>

@@ -8,7 +8,7 @@
                                            unpublished edits in the working tree)
 
 The English pages stay the source. Each run copies index.html, workshops/,
-exhibitions/ and reports/ into it/, then:
+exhibitions/, reports/ and privacy/ into it/, then:
 
   1. applies the RAW pairs in scripts/it/<page>-raw.txt and common-raw.txt
      (markup that spans tags, JavaScript strings, structured-data URLs);
@@ -48,6 +48,7 @@ PAGES = [
     ('workshops',   'workshops/index.html',   '/workshops/'),
     ('exhibitions', 'exhibitions/index.html', '/exhibitions/'),
     ('reports',     'reports/index.html',     '/reports/'),
+    ('privacy',     'privacy/index.html',     '/privacy/'),
 ]
 PAGE_PATHS = {p[2] for p in PAGES}
 

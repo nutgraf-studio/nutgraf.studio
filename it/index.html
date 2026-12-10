@@ -5,14 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- Google tag (gtag.js) — GA4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q8YD4TDRXT"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-Q8YD4TDRXT');
-</script>
+<!-- Google Analytics (GA4) loads from consent.js, only after the visitor accepts -->
+<script src="/consent.js?v=1" defer></script>
 
 <title>Nutgraf — Studio di data design | Design, ricerca e visualizzazione dati</title>
 <meta name="description" content="Nutgraf è uno studio di data design. Trasformiamo i vostri dati in grafici, report e mappe che il vostro pubblico capisce, ricorda e trasforma in azione. Per aziende, ONG, istituzioni e gruppi di ricerca.">
@@ -1818,6 +1812,9 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
 }
 .footer-meta a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .footer-meta a:hover { color: var(--mint); }
+/* Privacy: fine print, smaller and dimmer than the other links */
+.footer-meta .footer-legal { font-size: 0.75rem; opacity: 0.55; }
+.footer-meta .footer-legal:hover { opacity: 1; }
 
 /* ---------- Scroll-reveal (progressive enhancement) ---------- */
 .reveal {
@@ -2619,6 +2616,7 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
       <a href="https://www.instagram.com/nutgraf.studio" target="_blank" rel="noopener">Instagram</a>
       <a class="lang-switch" href="/" hreflang="en" lang="en">English</a>
       <a href="#top">Torna su ↑</a>
+      <a class="footer-legal" href="/it/privacy/">Privacy</a>
     </div>
   </div>
 </footer>
