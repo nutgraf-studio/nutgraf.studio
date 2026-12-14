@@ -169,14 +169,14 @@ Why work with Nutgraf instead of just asking AI?
 = Perché lavorare con Nutgraf invece di chiedere semplicemente all’AI?
 AI gives everyone the same generic answer. Our work is bespoke. We start from your question and your data, cross-check every figure against its source, and design the result for the people who will read it: board members, investors, the press or the general public. We use AI too, when it saves us time, but we check every number carefully before anything is published.
 = L’AI dà a tutti la stessa risposta generica. Il nostro lavoro è su misura. Partiamo dalla vostra domanda e dai vostri dati, verifichiamo ogni cifra alla fonte e progettiamo il risultato per chi lo leggerà: i componenti di un consiglio di amministrazione, gli investitori, la stampa o il grande pubblico. Anche noi usiamo l’AI, quando ci fa risparmiare tempo, ma prima della pubblicazione controlliamo con cura ogni numero.
-Will working with Nutgraf help us improve our data?
-= Lavorare con Nutgraf ci aiuterà a migliorare i nostri dati?
-Yes. Putting data into a chart or an illustration is a quick way to find what's wrong with it: missing values, duplicates, totals that don't add up. While visualising our clients' data we have spotted where it could be improved and suggested better ways to collect and present it.
-= Sì. Mettere i dati in un grafico o in un’illustrazione è un modo rapido per scoprire che cosa non va: dati mancanti, doppioni, totali che non tornano. Visualizzando i dati dei nostri clienti abbiamo individuato aree di miglioramento e suggerito modi più efficaci per raccoglierli e presentarli.
 Our data is messy and incomplete. Is that a problem?
 = I nostri dati sono disordinati e incompleti. È un problema?
-No. Cleaning data is part of our job. We structure and check it, and where we can, we fill the gaps from a range of sources. Before we design anything, we tell you what the data can and can't show.
-= No. Pulire i dati fa parte del nostro lavoro. Li strutturiamo e li controlliamo e, dove possibile, colmiamo le lacune consultando varie fonti. Prima di disegnare qualsiasi cosa, vi diciamo che cosa i dati possono mostrare e che cosa no.
+No. Cleaning data is part of our job. We structure and check it, and where we can, we fill the gaps from a range of sources. Putting data into a chart is also a quick way to find what's wrong with it: missing values, duplicates, totals that don't add up. While visualising our clients' data we have spotted where it could be improved and suggested better ways to collect and present it. Before we design anything, we tell you what the data can and can't show.
+= No. Pulire i dati fa parte del nostro lavoro. Li strutturiamo e li controlliamo e, dove possibile, colmiamo le lacune consultando varie fonti. Mettere i dati in un grafico è anche un modo rapido per scoprire che cosa non va: dati mancanti, doppioni, totali che non tornano. Visualizzando i dati dei nostri clienti abbiamo individuato aree di miglioramento e suggerito modi più efficaci per raccoglierli e presentarli. Prima di disegnare qualsiasi cosa, vi diciamo che cosa i dati possono mostrare e che cosa no.
+Will our data stay confidential?
+= I nostri dati resteranno riservati?
+Yes. We don't share the data you entrust to us with third parties. On request we sign a non-disclosure agreement (NDA) that commits us by contract not to disclose it.
+= Sì. Non condividiamo con terzi i dati che ci affidate. Su richiesta firmiamo un accordo di riservatezza (NDA), con cui ci impegniamo contrattualmente a non divulgarli.
 Will people actually read what you make?
 = Le persone leggeranno davvero quello che fate?
 Yes, that's what we design for. Every project starts from its main message, and every chart is chosen for what it has to show. Then we test the work with the people it's for and change whatever they find unclear, whether it's a printed report, a live report, a map or an exhibition panel.
