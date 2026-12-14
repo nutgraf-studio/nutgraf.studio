@@ -42,7 +42,7 @@ v.src = '/media/intre-noi-loop-piero-' + size + '.mp4';
 @@ contact headline
 <h2>We're going to beautify your&nbsp;data. Let's talk.</h2>
 ==
-<h2>Faremo belli i vostri&nbsp;dati. Parliamone.</h2>
+<h2>I vostri dati meritano di essere&nbsp;capiti. Parliamone.</h2>
 
 @@ structured data: the services point at the Italian pages
 "url": "https://nutgraf.studio/reports/",
