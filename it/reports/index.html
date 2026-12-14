@@ -4781,8 +4781,8 @@ document.querySelectorAll('.overlay').forEach(function (d) {
     ['Zimbabwe', [79, 73, 75, 78, 75], [31, 34, 38, 41, 46]]
   ];
   var MEASURES = {
-    dem: { col: 1, verb: 'oggi preferisce la democrazia', noun: 'preferenza per la democrazia' },
-    sat: { col: 2, verb: 'oggi è soddisfatto di come funziona la democrazia', noun: 'soddisfazione per la democrazia' }
+    dem: { col: 1, verb: 'preferisce la democrazia', noun: 'preferenza per la democrazia' },
+    sat: { col: 2, verb: 'è soddisfatto della democrazia', noun: 'soddisfazione per la democrazia' }
   };
   var N = DATA.length, M = ROUNDS.length;
   var MINT = '#9FF29A', VIOLET = '#7B7BF0', CREAM = '#EDE9E1';
@@ -5006,23 +5006,21 @@ document.querySelectorAll('.overlay').forEach(function (d) {
     if (focus == null) {
       var a0 = Math.round(mean(st.vals.map(function (v) { return v[0]; })));
       var a1 = Math.round(mean(st.vals.map(function (v) { return v[M - 1]; })));
-      var fell = st.chg.filter(function (d) { return d < 0; }).length;
-      var rose = st.chg.filter(function (d) { return d > 0; }).length;
       s.textContent = a1 + '%';
-      story.append('Nei 30 paesi ' + artIl(a1), s, ' ' + m.verb + ', in calo ' + artDal(a0) + a0 + '% del 2011/2013. Il dato è sceso in ' + fell + ' paesi ed è salito in ' + rose + '.');
+      story.append('Nei 30 paesi ' + artIl(a1), s, ' ' + m.verb + ', in calo ' + artDal(a0) + a0 + '% del 2011/2013.');
       return;
     }
     var v = st.vals[focus], d = st.chg[focus], name = DATA[focus][0];
     var byChange = st.chg.slice().sort(function (a, b) { return a - b; });
     var byLevel = st.vals.map(function (x) { return x[M - 1]; }).sort(function (a, b) { return a - b; });
     var note = '';
-    if (d === byChange[0]) note = ': il calo più forte dei 30';
-    else if (d === byChange[N - 1]) note = ': l’aumento più forte dei 30';
-    else if (v[M - 1] === byLevel[N - 1]) note = ', il livello più alto dei 30';
-    else if (v[M - 1] === byLevel[0]) note = ', il livello più basso dei 30';
+    if (d === byChange[0]) note = ' (il calo più forte)';
+    else if (d === byChange[N - 1]) note = ' (l’aumento più forte)';
+    else if (v[M - 1] === byLevel[N - 1]) note = ' (il livello più alto)';
+    else if (v[M - 1] === byLevel[0]) note = ' (il livello più basso)';
     s.textContent = v[M - 1] + '%';
     story.append(InPlace(name) + ' ' + artIl(v[M - 1]), s, ' ' + m.verb + ', ' +
-      (d ? (d > 0 ? 'più ' : 'meno ') + Math.abs(d) + (Math.abs(d) === 1 ? ' punto' : ' punti') + ' rispetto al 2011/2013' : 'come nel 2011/2013') + note + '.');
+      (d ? Math.abs(d) + (Math.abs(d) === 1 ? ' punto' : ' punti') + (d > 0 ? ' in più' : ' in meno') + ' del 2011/2013' : 'come nel 2011/2013') + note + '.');
   }
 
   function indexFrom(e) {

@@ -4763,8 +4763,8 @@ document.querySelectorAll('.overlay').forEach(function (d) {
     ['Zimbabwe', [79, 73, 75, 78, 75], [31, 34, 38, 41, 46]]
   ];
   var MEASURES = {
-    dem: { col: 1, verb: 'now prefer democracy', noun: 'preference for democracy' },
-    sat: { col: 2, verb: 'are now satisfied with their democracy', noun: 'satisfaction with democracy' }
+    dem: { col: 1, verb: 'prefer democracy', noun: 'preference for democracy' },
+    sat: { col: 2, verb: 'are satisfied with their democracy', noun: 'satisfaction with democracy' }
   };
   var N = DATA.length, M = ROUNDS.length;
   var MINT = '#9FF29A', VIOLET = '#7B7BF0', CREAM = '#EDE9E1';
@@ -4986,23 +4986,21 @@ document.querySelectorAll('.overlay').forEach(function (d) {
     if (focus == null) {
       var a0 = Math.round(mean(st.vals.map(function (v) { return v[0]; })));
       var a1 = Math.round(mean(st.vals.map(function (v) { return v[M - 1]; })));
-      var fell = st.chg.filter(function (d) { return d < 0; }).length;
-      var rose = st.chg.filter(function (d) { return d > 0; }).length;
       s.textContent = a1 + '%';
-      story.append('Across the 30 countries, ', s, ' ' + m.verb + ', down from ' + a0 + '% in 2011/2013. It fell in ' + fell + ' countries and rose in ' + rose + '.');
+      story.append('Across the 30 countries, ', s, ' ' + m.verb + ', down from ' + a0 + '% in 2011/2013.');
       return;
     }
     var v = st.vals[focus], d = st.chg[focus], name = DATA[focus][0];
     var byChange = st.chg.slice().sort(function (a, b) { return a - b; });
     var byLevel = st.vals.map(function (x) { return x[M - 1]; }).sort(function (a, b) { return a - b; });
     var note = '';
-    if (d === byChange[0]) note = ': the steepest fall of the 30';
-    else if (d === byChange[N - 1]) note = ': the biggest rise of the 30';
-    else if (v[M - 1] === byLevel[N - 1]) note = ', the highest level of the 30';
-    else if (v[M - 1] === byLevel[0]) note = ', the lowest level of the 30';
+    if (d === byChange[0]) note = ' (the steepest fall)';
+    else if (d === byChange[N - 1]) note = ' (the biggest rise)';
+    else if (v[M - 1] === byLevel[N - 1]) note = ' (the highest level)';
+    else if (v[M - 1] === byLevel[0]) note = ' (the lowest level)';
     s.textContent = v[M - 1] + '%';
     story.append('In ' + name + ', ', s, ' ' + m.verb + ', ' +
-      (d ? (d > 0 ? 'up ' : 'down ') + Math.abs(d) + ' points since 2011/2013' : 'as in 2011/2013') + note + '.');
+      (d ? (d > 0 ? 'up ' : 'down ') + Math.abs(d) + (Math.abs(d) === 1 ? ' point' : ' points') + ' since 2011/2013' : 'as in 2011/2013') + note + '.');
   }
 
   function indexFrom(e) {

@@ -316,34 +316,34 @@ names.slice(0, -1).join(', ') + ' e ' + names[names.length - 1];
     });
 
 @@ democracy: the two measures
-    dem: { col: 1, verb: 'now prefer democracy', noun: 'preference for democracy' },
-    sat: { col: 2, verb: 'are now satisfied with their democracy', noun: 'satisfaction with democracy' }
+    dem: { col: 1, verb: 'prefer democracy', noun: 'preference for democracy' },
+    sat: { col: 2, verb: 'are satisfied with their democracy', noun: 'satisfaction with democracy' }
 ==
-    dem: { col: 1, verb: 'oggi preferisce la democrazia', noun: 'preferenza per la democrazia' },
-    sat: { col: 2, verb: 'oggi è soddisfatto di come funziona la democrazia', noun: 'soddisfazione per la democrazia' }
+    dem: { col: 1, verb: 'preferisce la democrazia', noun: 'preferenza per la democrazia' },
+    sat: { col: 2, verb: 'è soddisfatto della democrazia', noun: 'soddisfazione per la democrazia' }
 
-@@ democracy: the sentence for all countries
-      story.append('Across the 30 countries, ', s, ' ' + m.verb + ', down from ' + a0 + '% in 2011/2013. It fell in ' + fell + ' countries and rose in ' + rose + '.');
+@@ democracy: the sentence for all countries, one sentence only
+      story.append('Across the 30 countries, ', s, ' ' + m.verb + ', down from ' + a0 + '% in 2011/2013.');
 ==
-      story.append('Nei 30 paesi ' + artIl(a1), s, ' ' + m.verb + ', in calo ' + artDal(a0) + a0 + '% del 2011/2013. Il dato è sceso in ' + fell + ' paesi ed è salito in ' + rose + '.');
+      story.append('Nei 30 paesi ' + artIl(a1), s, ' ' + m.verb + ', in calo ' + artDal(a0) + a0 + '% del 2011/2013.');
 
 @@ democracy: what stands out about one country
-    if (d === byChange[0]) note = ': the steepest fall of the 30';
-    else if (d === byChange[N - 1]) note = ': the biggest rise of the 30';
-    else if (v[M - 1] === byLevel[N - 1]) note = ', the highest level of the 30';
-    else if (v[M - 1] === byLevel[0]) note = ', the lowest level of the 30';
+    if (d === byChange[0]) note = ' (the steepest fall)';
+    else if (d === byChange[N - 1]) note = ' (the biggest rise)';
+    else if (v[M - 1] === byLevel[N - 1]) note = ' (the highest level)';
+    else if (v[M - 1] === byLevel[0]) note = ' (the lowest level)';
 ==
-    if (d === byChange[0]) note = ': il calo più forte dei 30';
-    else if (d === byChange[N - 1]) note = ': l’aumento più forte dei 30';
-    else if (v[M - 1] === byLevel[N - 1]) note = ', il livello più alto dei 30';
-    else if (v[M - 1] === byLevel[0]) note = ', il livello più basso dei 30';
+    if (d === byChange[0]) note = ' (il calo più forte)';
+    else if (d === byChange[N - 1]) note = ' (l’aumento più forte)';
+    else if (v[M - 1] === byLevel[N - 1]) note = ' (il livello più alto)';
+    else if (v[M - 1] === byLevel[0]) note = ' (il livello più basso)';
 
 @@ democracy: the sentence for one country
     story.append('In ' + name + ', ', s, ' ' + m.verb + ', ' +
-      (d ? (d > 0 ? 'up ' : 'down ') + Math.abs(d) + ' points since 2011/2013' : 'as in 2011/2013') + note + '.');
+      (d ? (d > 0 ? 'up ' : 'down ') + Math.abs(d) + (Math.abs(d) === 1 ? ' point' : ' points') + ' since 2011/2013' : 'as in 2011/2013') + note + '.');
 ==
     story.append(InPlace(name) + ' ' + artIl(v[M - 1]), s, ' ' + m.verb + ', ' +
-      (d ? (d > 0 ? 'più ' : 'meno ') + Math.abs(d) + (Math.abs(d) === 1 ? ' punto' : ' punti') + ' rispetto al 2011/2013' : 'come nel 2011/2013') + note + '.');
+      (d ? Math.abs(d) + (Math.abs(d) === 1 ? ' punto' : ' punti') + (d > 0 ? ' in più' : ' in meno') + ' del 2011/2013' : 'come nel 2011/2013') + note + '.');
 
 @@ democracy: the chart's label for screen readers
 ' in 30 countries over five survey rounds');
