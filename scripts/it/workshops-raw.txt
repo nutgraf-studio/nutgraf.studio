@@ -26,9 +26,9 @@
 <path d="M6 26 C 70 10, 160 34, 294 16"/></svg></em> nella lingua dei dati.</h1>
 
 @@ FAQ: the last answer has a link inside
-<dd>Pricing depends on scope, group size and format. Email <a href="mailto:hello@nutgraf.studio">hello@nutgraf.studio</a> or use the "Book a workshop" button to tell us where your team struggles, and we'll send a tailored proposal within a week.</dd>
+<dd>Pricing depends on scope, group size and format. Email <a href="mailto:hello@nutgraf.studio">hello@nutgraf.studio</a> or use the "Book a workshop" button to tell us where your team struggles most, and we'll send a tailored proposal within a week.</dd>
 ==
-<dd>Il prezzo dipende da obiettivi, numero di partecipanti e formato. Scriveteci a <a href="mailto:hello@nutgraf.studio">hello@nutgraf.studio</a> o usate il pulsante «Prenotate un workshop» per raccontarci dove il vostro team fa più fatica: entro una settimana vi mandiamo una proposta su misura.</dd>
+<dd>Il prezzo dipende da obiettivi, numero di partecipanti e formato. Scriveteci a <a href="mailto:hello@nutgraf.studio">hello@nutgraf.studio</a> o usate il pulsante «Prenotate un workshop» per raccontarci dove il vostro team incontra più difficoltà: entro una settimana vi mandiamo una proposta su misura.</dd>
 
 @@ booking headline
 <h2>Your next superpower is already <em>in your&nbsp;data.</em></h2>

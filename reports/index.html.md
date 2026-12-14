@@ -74,22 +74,22 @@ Made for: flagship reports, sustainability and ESG reports, annual reports, surv
 ## Frequently asked questions
 
 **What does a data report design studio do?**
-We turn data into reports people read and use. We start from what the numbers can honestly say, plan the pages around the findings, build one chart system for the whole report, design every page, chart and infographic, and check every number against its source before it is published.
+We turn data into reports people read and use. We start from what the numbers can say. We build the pages around the key messages, create one chart system for the whole report, custom-design every page, chart and infographic, and check every number against its source before publication.
 
 **How do you work?**
-In four steps. A data audit: what is there, what is missing and what the numbers can carry. A chart system: palette, type and chart grammar for the whole report. Design and verification: every page laid out, every figure checked against its source on screen and again on the proof. Then publication, in print, online and, when the data should keep working, as a live report. We sign an NDA if you need one, and your data stays confidential.
+In four stages. Data audit: what is there, what is missing and what the numbers can back up. Chart system: palette, typefaces and visual rules shared across the whole report. Design and verification: every page made to measure, every figure checked against its source, on screen and again on the proof. Finally, publication: in print, online and, when the data needs to stay accessible and up to date, as a live report. On request we sign a non-disclosure agreement (NDA) that commits us by contract not to disclose the data you entrust to us, so your data stays confidential.
 
 **Who do you work with, and where?**
-Companies, research networks, NGOs, foundations and international organisations. For companies we design annual and results reports, impact reports, and sustainability and ESG reports, including disclosures under the EU's CSRD and ESRS. For research organisations, NGOs and foundations, flagship and research reports, survey findings, policy briefs and impact reports for funders. Clients and partners include Afrobarometer, PPC Group, the BBC, the Financial Times, Médecins Sans Frontières, the UiPath Foundation, the Istituto Italiano di Cultura and the Italian Trade Agency. We work worldwide, on site or remote, in the language your report is published in.
+Companies, research networks, NGOs, foundations and international organisations. For companies we design corporate reports, annual and results reports, impact reports, and sustainability and ESG reports, including disclosures under the EU's CSRD and ESRS. For research organisations, NGOs and foundations, flagship and research reports, survey findings, policy briefs and impact reports for investors. Clients and partners include Afrobarometer, PPC Group, the BBC, the Financial Times, Médecins Sans Frontières, the UiPath Foundation, the Istituto Italiano di Cultura and the Italian Trade Agency. We work worldwide, on site or remote, in the language your report is published in.
 
 **Do you design infographics and data visualisations (dataviz) for reports?**
-Yes: charts, tables, KPI tiles, Sankey diagrams, heatmaps, dot plots, maps and one-page scorecards. Each chart is chosen for the finding it has to show, and all of them follow one visual system, so a report with dozens of figures still reads as one piece.
+Yes: charts, tables, KPI tiles, Sankey diagrams, heatmaps, dot plots, maps and one-page summaries. Each chart is chosen for the message it has to get across, and all of them follow one visual system, so even a report with dozens of charts reads as a single story.
 
 **Can you turn a PDF report into an interactive dashboard?**
-Yes, though we'd rather call it a live report: one people actually open. We connect the report's charts to the datasets behind them, so the figures can be filtered, ranked and refreshed, and we design it for the people who will use it: the public and the press, or the teams who run the organisation.
+Yes, though we'd rather call it a live report. A PDF is a snapshot; a live report is designed to draw the reader in. You give us the PDF and we give you back a live report. We connect the charts to the datasets behind them, so the figures can be explored, filtered and updated. We design it for the people who will use it: the public and the press, or the teams who run the organisation.
 
-**What do you need from us to start a report?**
-A brief, a dataset or last year's PDF is enough. We'll come back within a week with a page plan, a chart system and a timeline. Write to hello@nutgraf.studio.
+**How do we start a report, and how do quotes and approvals work?**
+A brief, a dataset or last year's PDF is enough. Within a week we'll come back with a page plan, a chart system, a timeline and a quote. Timing and cost depend on the size and complexity of the report. The work moves in stages (data audit, chart system, drafts, final version), and each one ends with your approval before we move on to the next. Write to hello@nutgraf.studio.
 
 ## Contact
 
