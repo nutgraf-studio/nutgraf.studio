@@ -1,10 +1,17 @@
 # Italian edition: home page markup that spans tags, scripts and URLs.
 # See scripts/build_it.py.
 
-@@ hero headline: three lines in Italian, the underline moves to "valore"
+@@ hero headline: two lines in Italian, "Diamo valore / ai vostri dati.", the underline moves to "valore"
 <h1>We make<br>your&nbsp;data<br><em class="fx">impossible<svg
 ==
-<h1>Diamo<br><em class="fx">valore<svg
+<h1>Diamo <em class="fx">valore<svg
+
+@@ hero headline size: two lines instead of four, so the type is larger (84px on desktop instead of 72); "Diamo valore" is 5.5em wide at 84px, 459px in the 486px column at 1024, and 6.3em at phone sizes, where Fraunces draws wider letters, so 12.5vw keeps it on one line at 320
+.hero h1 {
+  font-size: clamp(2.5rem, 7.5vw, 4.5rem);
+==
+.hero h1 {
+  font-size: clamp(2.5rem, 12.5vw, 5.25rem);
 
 @@ hero headline, last line
 </em><br>to ignore.</h1>
@@ -21,10 +28,16 @@ v.src = '/media/intre-noi-loop-piero-' + size + '.mp4';
 ==
 <h3>Affidateci i dati.<br>Ci pensiamo noi.</h3>
 
-@@ exhibitions card headline
+@@ exhibitions card headline, on one line in Italian
 <h3>Data you can<br>walk through.</h3>
 ==
-<h3>Dati da<br>attraversare.</h3>
+<h3 class="one-line">Dati da attraversare.</h3>
+
+@@ its CSS: the card headings stop at 16ch, and "Dati da attraversare." is 21 characters (264px at 26px); below 390px the card is narrower than that, so the size follows the screen there (6.6vw)
+.svc-body > p { max-width: 34rem; }
+==
+.svc-body > p { max-width: 34rem; }
+.svc-body h3.one-line { max-width: none; font-size: min(clamp(1.625rem, 3.2vw, 2.25rem), 6.6vw); }
 
 @@ contact headline
 <h2>We're going to beautify your&nbsp;data. Let's talk.</h2>
