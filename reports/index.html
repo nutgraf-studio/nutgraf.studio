@@ -883,8 +883,7 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
   aspect-ratio: 1 / 1.02;
   perspective: 1600px;
 }
-/* stacked layout: room for the two-line note above the ruler */
-@media (max-width: 1023px) { .stack { max-width: 26rem; margin-bottom: 2.5rem; } }
+@media (max-width: 1023px) { .stack { max-width: 26rem; } }
 .stack-inner {
   position: absolute;
   inset: 0;
@@ -970,21 +969,9 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
 .sheet-a { transform-style: preserve-3d; }
 .callout-l::before { left: 100%; width: 0.75rem; }
 .callout-l::after  { left: calc(100% + 0.75rem - 3px); }
-.js .stack:not(.dealt) .callout, .js .stack:not(.dealt) .stack-note { opacity: 0; }
-.callout, .stack-note { transition: opacity 0.6s ease 1.4s; }
+.js .stack:not(.dealt) .callout { opacity: 0; }
+.callout { transition: opacity 0.6s ease 1.4s; }
 @media (max-width: 479px) { .callout { display: none; } }
-
-/* who we made reports for, under the stack */
-.stack-note {
-  position: absolute;
-  left: 1%;
-  right: 1%;
-  top: calc(100% + 0.875rem);
-  font-size: 0.875rem;
-  font-weight: 600;
-  line-height: 1.4;
-  color: rgba(10, 10, 10, 0.7);
-}
 
 /* the ruler: 1 mm ticks along the hero's foot, as on a proof */
 .ruler {
@@ -2310,8 +2297,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
   .js .stack:not(.dealt) .sheet, .js .stack:not(.dealt) .callout { opacity: 1; transform: translateZ(var(--z, 0)) rotate(var(--r, 0deg)); transition: none; }
   .js .hero-line > span, .js .hero .kicker, .js .hero-sub, .js .hero-actions { transform: none; }
   .js .ruler { clip-path: none; }
-  .js .stack:not(.dealt) .stack-note { opacity: 1; }
-  .stack-inner, .sheet, .callout, .stack-note { transition: none; }
+  .stack-inner, .sheet, .callout { transition: none; }
   .fx-underline-svg path { animation: none; stroke-dashoffset: 0; }
   .screen-bar .live-dot::before { animation: none; }
   .js .statement .w { color: inherit; transition: none; }
@@ -2413,7 +2399,6 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
           <span class="callout callout-r"><b>793,348</b>tCO₂e · 11 flows</span>
         </div>
       </div>
-      <p class="stack-note">We made reports for Afrobarometer, PPC and other companies.</p>
     </div>
   </div>
 
