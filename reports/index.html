@@ -1733,6 +1733,7 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
 
 /* the demos: four black screens on the mint, one tab each */
 .deck { margin-top: clamp(3.5rem, 7vw, 5rem); scroll-margin-top: 5.5rem; }
+.deck-title { font-size: clamp(1.75rem, 3vw, 2.5rem); margin-bottom: 0.75rem; }
 .deck-intro { max-width: 40rem; margin-bottom: 1.5rem; font-size: 1.0625rem; }
 .deck-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
 .deck-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
@@ -2802,6 +2803,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
     </div>
 
     <div class="deck reveal" id="deck">
+      <h3 class="deck-title">Examples of live reports</h3>
       <p class="deck-intro">We took four charts from printed reports and rebuilt them as live charts, to show what the same figures can do on screen. The first comes from the Rețele Electrice sustainability report, the other three from Afrobarometer.</p>
       <div class="deck-bar">
         <div class="deck-tabs" role="tablist" aria-label="Live demos">

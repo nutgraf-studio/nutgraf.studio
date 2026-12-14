@@ -518,6 +518,8 @@ Waste
 = Rifiuti
 
 # ---- dashboards
+Examples of live reports
+= Qualche esempio di dashboard interattive
 We took four charts from printed reports and rebuilt them as live charts, to show what the same figures can do on screen. The first comes from the Rețele Electrice sustainability report, the other three from Afrobarometer.
 = Abbiamo preso quattro grafici da report stampati e li abbiamo trasformati in grafici interattivi, per mostrare che cosa possono fare gli stessi numeri sullo schermo. Il primo viene dal report di sostenibilità di Rețele Electrice, gli altri tre da Afrobarometer.
 Live reports · data-driven storytelling
