@@ -82,7 +82,7 @@ A chart system, a print-ready PDF, a digital edition and social cards for launch
 Plus
 = In più
 A dashboard, when you want the data to keep working
-= Un live report, se volete che i dati restino consultabili e aggiornabili
+= Una dashboard, se volete che i dati restino consultabili e aggiornabili
 See the reports
 = Scoprite i report
 RESEARCH
@@ -178,7 +178,7 @@ Yes. We use the data you entrust to us only for your project, and share it only 
 Will people actually read what you make?
 = Le persone leggeranno davvero quello che fate?
 Yes, that's what we design for. Every project starts from its main message, and every chart is chosen for what it has to show. Then we test the work with the people it's for and change whatever they find unclear, whether it's a printed report, a live report, a map or an exhibition panel.
-= Sì, progettiamo proprio per questo. Ogni progetto parte dal messaggio principale, e ogni grafico è scelto per ciò che deve mostrare. Poi testiamo il lavoro con le persone a cui è destinato e modifichiamo ciò che trovano poco chiaro, che si tratti di un report stampato, un live report, una mappa o un pannello per una mostra.
+= Sì, progettiamo proprio per questo. Ogni progetto parte dal messaggio principale, e ogni grafico è scelto per ciò che deve mostrare. Poi testiamo il lavoro con le persone a cui è destinato e modifichiamo ciò che trovano poco chiaro, che si tratti di un report stampato, una dashboard, una mappa o un pannello per una mostra.
 We already have a design team. Why bring you in?
 = Abbiamo già un team di design. Perché coinvolgere voi?
 Designing with data takes research and statistical skills, not just graphic design. We handle the data and leave your designers a chart system they can reuse, next year's report included. If you'd rather do it yourselves, our workshops train your team on your own data.

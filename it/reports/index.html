@@ -95,7 +95,7 @@ setTimeout(function () {
         },
         {
           "@type": "Thing",
-          "name": "Live report"
+          "name": "Dashboard"
         },
         {
           "@type": "Thing",
@@ -225,7 +225,7 @@ setTimeout(function () {
       "name": "Come lavorate?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "In quattro fasi. Analisi dei dati: che cosa c’è, che cosa manca e che cosa i numeri possono dimostrare. Sistema di grafici: palette, caratteri e regole visive comuni a tutto il report. Progettazione e verifica: ogni pagina costruita su misura, ogni cifra controllata alla fonte, a schermo e di nuovo in bozza. Infine la pubblicazione: su carta, online e, quando i dati devono restare consultabili e aggiornabili, come live report. Su richiesta firmiamo un accordo di riservatezza (NDA), con cui ci impegniamo contrattualmente a non divulgare i dati che ci affidate: i vostri dati restano riservati."
+        "text": "In quattro fasi. Analisi dei dati: che cosa c’è, che cosa manca e che cosa i numeri possono dimostrare. Sistema di grafici: palette, caratteri e regole visive comuni a tutto il report. Progettazione e verifica: ogni pagina costruita su misura, ogni cifra controllata alla fonte, a schermo e di nuovo in bozza. Infine la pubblicazione: su carta, online e, quando i dati devono restare consultabili e aggiornabili, come dashboard. Su richiesta firmiamo un accordo di riservatezza (NDA), con cui ci impegniamo contrattualmente a non divulgare i dati che ci affidate: i vostri dati restano riservati."
       }
     },
     {
@@ -249,7 +249,7 @@ setTimeout(function () {
       "name": "Potete trasformare un report PDF in una dashboard interattiva?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sì, anche se preferiamo chiamarlo live report. Un PDF è un’istantanea; un live report è progettato per coinvolgere il lettore. Voi ci date il PDF e noi vi restituiamo un live report: colleghiamo i grafici ai dataset da cui nascono, così le cifre si possono esplorare, filtrare e aggiornare. Lo progettiamo per chi lo userà: il pubblico e la stampa, oppure i team che guidano l’organizzazione."
+        "text": "Sì. Un PDF è un’istantanea; una dashboard è progettata per coinvolgere il lettore. Voi ci date il PDF e noi vi restituiamo una dashboard: colleghiamo i grafici ai dataset da cui nascono, così le cifre si possono esplorare, filtrare e aggiornare. La progettiamo per chi la userà: il pubblico e la stampa, oppure i team che guidano l’organizzazione."
       }
     },
     {
@@ -1640,7 +1640,7 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
 }
 .dash h2 { font-size: clamp(2.75rem, 7vw, 5.75rem); max-width: 12ch; }
 /* keep "Live report out." in one piece, so the headline breaks after "PDF in." */
-@media (min-width: 600px) { .dash h2 { max-width: none; } .dash h2 em { white-space: nowrap; } }
+@media (min-width: 600px) { .dash h2 { max-width: none; } .dash h2 em { display: inline-block; } }
 .dash-lead { margin-top: 1.5rem; max-width: 40rem; font-size: 1.125rem; font-weight: 500; }
 
 .ways { margin-top: clamp(3rem, 6vw, 4rem); display: grid; gap: 1.5rem; }
@@ -2308,7 +2308,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
     <nav aria-label="Navigazione principale">
       <ul class="nav-links">
         <li><a href="#flagship">Report</a></li>
-        <li><a href="#dashboards">Live report</a></li>
+        <li><a href="#dashboards">Dashboard</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li class="pages-start"><a href="/it/">Studio</a></li>
         <li><a class="page-link" href="/it/workshops/">Workshop</a></li>
@@ -2342,7 +2342,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 <section class="hero" aria-labelledby="hero-heading">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="kicker">Report design · Visualizzazione dati · Live report</span>
+      <span class="kicker">Report design · Visualizzazione dati · Dashboard</span>
       <h1 id="hero-heading">
         <span class="hero-line"><span>Affidateci i dati.</span></span>
         <span class="hero-line"><span><em>Ci pensiamo <span class="fx">noi.<svg class="fx-underline-svg" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 26 C 70 10, 160 34, 294 16"/></svg></span></em></span></span>
@@ -2437,7 +2437,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
       </li>
       <li class="reveal">
         <div>
-          <div class="toc-line"><h3>Live report</h3><span class="leader" aria-hidden="true"></span><a href="#dashboards">Demo dal vivo</a></div>
+          <div class="toc-line"><h3>Dashboard</h3><span class="leader" aria-hidden="true"></span><a href="#dashboards">Demo dal vivo</a></div>
           <p>Report PDF ricostruiti sui loro dataset, con filtri, classifiche e grafici dal vivo, per il vostro pubblico e per le vostre decisioni.</p>
         </div>
       </li>
@@ -2782,9 +2782,9 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 <section class="dash" id="dashboards" aria-labelledby="dash-heading">
   <div class="wrap">
     <div class="reveal">
-      <span class="kicker">Live report · data storytelling</span>
-      <h2 id="dash-heading">Riceviamo un PDF. <em>Vi restituiamo un live report.</em></h2>
-      <p class="dash-lead">Un PDF è un’istantanea. Colleghiamo i grafici di un report ai dataset da cui nascono e li trasformiamo in live report. In questo modo chi guida la vostra organizzazione e chi legge i vostri report potrà analizzare, esplorare e aggiornare i dati.</p>
+      <span class="kicker">Dashboard · data storytelling</span>
+      <h2 id="dash-heading">Riceviamo un PDF. <em>Vi restituiamo una dashboard.</em></h2>
+      <p class="dash-lead">Un PDF è un’istantanea. Colleghiamo i grafici di un report ai dataset da cui nascono e li trasformiamo in una dashboard. In questo modo chi guida la vostra organizzazione e chi legge i vostri report potrà analizzare, esplorare e aggiornare i dati.</p>
     </div>
 
     <div class="ways">
@@ -3029,7 +3029,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
       </li>
       <li class="reveal">
         <h3>Pubblicare, poi estendere</h3>
-        <p>PDF pronto per la stampa ed edizione digitale, card social per il giorno del lancio e, se volete una versione digitale che resti aggiornabile, un live report.</p>
+        <p>PDF pronto per la stampa ed edizione digitale, card social per il giorno del lancio e, se volete una versione digitale che resti aggiornabile, una dashboard.</p>
       </li>
     </ol>
 
@@ -3043,7 +3043,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
         <li>Policy brief</li>
         <li>Report d’impatto</li>
         <li>Infografiche</li>
-        <li>Live report</li>
+        <li>Dashboard</li>
       </ul>
     </div>
   </div>
@@ -3066,7 +3066,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
       </div>
       <div class="faq-item">
         <dt>Come lavorate?</dt>
-        <dd>In quattro fasi. Analisi dei dati: che cosa c’è, che cosa manca e che cosa i numeri possono dimostrare. Sistema di grafici: palette, caratteri e regole visive comuni a tutto il report. Progettazione e verifica: ogni pagina costruita su misura, ogni cifra controllata alla fonte, a schermo e di nuovo in bozza. Infine la pubblicazione: su carta, online e, quando i dati devono restare consultabili e aggiornabili, come live report. Su richiesta firmiamo un accordo di riservatezza (NDA), con cui ci impegniamo contrattualmente a non divulgare i dati che ci affidate: i vostri dati restano riservati.</dd>
+        <dd>In quattro fasi. Analisi dei dati: che cosa c’è, che cosa manca e che cosa i numeri possono dimostrare. Sistema di grafici: palette, caratteri e regole visive comuni a tutto il report. Progettazione e verifica: ogni pagina costruita su misura, ogni cifra controllata alla fonte, a schermo e di nuovo in bozza. Infine la pubblicazione: su carta, online e, quando i dati devono restare consultabili e aggiornabili, come dashboard. Su richiesta firmiamo un accordo di riservatezza (NDA), con cui ci impegniamo contrattualmente a non divulgare i dati che ci affidate: i vostri dati restano riservati.</dd>
       </div>
       <div class="faq-item">
         <dt>Con chi lavorate, e dove?</dt>
@@ -3078,7 +3078,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
       </div>
       <div class="faq-item">
         <dt>Potete trasformare un report PDF in una dashboard interattiva?</dt>
-        <dd>Sì, anche se preferiamo chiamarlo live report. Un PDF è un’istantanea; un live report è progettato per coinvolgere il lettore. Voi ci date il PDF e noi vi restituiamo un live report: colleghiamo i grafici ai dataset da cui nascono, così le cifre si possono esplorare, filtrare e aggiornare. Lo progettiamo per chi lo userà: il pubblico e la stampa, oppure i team che guidano l’organizzazione.</dd>
+        <dd>Sì. Un PDF è un’istantanea; una dashboard è progettata per coinvolgere il lettore. Voi ci date il PDF e noi vi restituiamo una dashboard: colleghiamo i grafici ai dataset da cui nascono, così le cifre si possono esplorare, filtrare e aggiornare. La progettiamo per chi la userà: il pubblico e la stampa, oppure i team che guidano l’organizzazione.</dd>
       </div>
       <div class="faq-item">
         <dt>Come si inizia un report, e come funzionano preventivo e approvazioni?</dt>

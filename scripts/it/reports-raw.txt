@@ -71,7 +71,12 @@ type="text/markdown" hreflang="en" href="https://nutgraf.studio/reports/index.ht
 @@ dashboards heading
 <h2 id="dash-heading">PDF in. <em>Live report out.</em></h2>
 ==
-<h2 id="dash-heading">Riceviamo un PDF. <em>Vi restituiamo un live report.</em></h2>
+<h2 id="dash-heading">Riceviamo un PDF. <em>Vi restituiamo una dashboard.</em></h2>
+
+@@ dashboards heading: "Vi restituiamo una dashboard." is too wide to stay on one line from 600 to about 770px, so it moves to its own line and may wrap there instead
+@media (min-width: 600px) { .dash h2 { max-width: none; } .dash h2 em { white-space: nowrap; } }
+==
+@media (min-width: 600px) { .dash h2 { max-width: none; } .dash h2 em { display: inline-block; } }
 
 @@ process heading
 <h2 id="process-heading">From raw data to <em>final proof.</em></h2>

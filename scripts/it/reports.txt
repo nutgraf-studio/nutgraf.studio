@@ -69,7 +69,7 @@ We turn data into reports people read and use. We start from what the numbers ca
 How do you work?
 = Come lavorate?
 In four stages. Data audit: what is there, what is missing and what the numbers can back up. Chart system: palette, typefaces and visual rules shared across the whole report. Design and verification: every page made to measure, every figure checked against its source, on screen and again on the proof. Finally, publication: in print, online and, when the data needs to stay accessible and up to date, as a live report. On request we sign a non-disclosure agreement (NDA) that commits us by contract not to disclose the data you entrust to us, so your data stays confidential.
-= In quattro fasi. Analisi dei dati: che cosa c’è, che cosa manca e che cosa i numeri possono dimostrare. Sistema di grafici: palette, caratteri e regole visive comuni a tutto il report. Progettazione e verifica: ogni pagina costruita su misura, ogni cifra controllata alla fonte, a schermo e di nuovo in bozza. Infine la pubblicazione: su carta, online e, quando i dati devono restare consultabili e aggiornabili, come live report. Su richiesta firmiamo un accordo di riservatezza (NDA), con cui ci impegniamo contrattualmente a non divulgare i dati che ci affidate: i vostri dati restano riservati.
+= In quattro fasi. Analisi dei dati: che cosa c’è, che cosa manca e che cosa i numeri possono dimostrare. Sistema di grafici: palette, caratteri e regole visive comuni a tutto il report. Progettazione e verifica: ogni pagina costruita su misura, ogni cifra controllata alla fonte, a schermo e di nuovo in bozza. Infine la pubblicazione: su carta, online e, quando i dati devono restare consultabili e aggiornabili, come dashboard. Su richiesta firmiamo un accordo di riservatezza (NDA), con cui ci impegniamo contrattualmente a non divulgare i dati che ci affidate: i vostri dati restano riservati.
 Who do you work with, and where?
 = Con chi lavorate, e dove?
 Companies, research networks, NGOs, foundations and international organisations. For companies we design corporate reports, annual and results reports, impact reports, and sustainability and ESG reports, including disclosures under the EU’s CSRD and ESRS. For research organisations, NGOs and foundations, flagship and research reports, survey findings, policy briefs and impact reports for investors. Clients and partners include Afrobarometer, PPC Group, the BBC, the Financial Times, Médecins Sans Frontières, the UiPath Foundation, the Istituto Italiano di Cultura and the Italian Trade Agency. We work worldwide, on site or remote, in the language your report is published in.
@@ -81,7 +81,7 @@ Yes: charts, tables, KPI tiles, Sankey diagrams, heatmaps, dot plots, maps and o
 Can you turn a PDF report into an interactive dashboard?
 = Potete trasformare un report PDF in una dashboard interattiva?
 Yes, though we’d rather call it a live report. A PDF is a snapshot; a live report is designed to draw the reader in. You give us the PDF and we give you back a live report. We connect the charts to the datasets behind them, so the figures can be explored, filtered and updated. We design it for the people who will use it: the public and the press, or the teams who run the organisation.
-= Sì, anche se preferiamo chiamarlo live report. Un PDF è un’istantanea; un live report è progettato per coinvolgere il lettore. Voi ci date il PDF e noi vi restituiamo un live report: colleghiamo i grafici ai dataset da cui nascono, così le cifre si possono esplorare, filtrare e aggiornare. Lo progettiamo per chi lo userà: il pubblico e la stampa, oppure i team che guidano l’organizzazione.
+= Sì. Un PDF è un’istantanea; una dashboard è progettata per coinvolgere il lettore. Voi ci date il PDF e noi vi restituiamo una dashboard: colleghiamo i grafici ai dataset da cui nascono, così le cifre si possono esplorare, filtrare e aggiornare. La progettiamo per chi la userà: il pubblico e la stampa, oppure i team che guidano l’organizzazione.
 How do we start a report, and how do quotes and approvals work?
 = Come si inizia un report, e come funzionano preventivo e approvazioni?
 A brief, a dataset or last year’s PDF is enough. Within a week we’ll come back with a page plan, a chart system, a timeline and a quote. Timing and cost depend on the size and complexity of the report. The work moves in stages (data audit, chart system, drafts, final version), and each one ends with your approval before we move on to the next. Write to hello@nutgraf.studio.
@@ -91,11 +91,11 @@ A brief, a dataset or last year’s PDF is enough. Within a week we’ll come ba
 
 # ---- menu bar
 Live reports
-= Live report
+= Dashboard
 
 # ---- hero
 Report design · Data visualisation · Live reports
-= Report design · Visualizzazione dati · Live report
+= Report design · Visualizzazione dati · Dashboard
 Survey rounds, spreadsheets, ESG disclosures: we turn them into a flagship report your board, funders and press will read. Send us the brief and we’ll come back within a week with a page plan, a chart system and a timeline.
 = Sondaggi, fogli di calcolo, dati ESG: ne facciamo un corporate report che consiglio di amministrazione, investitori e stampa leggeranno con interesse. Mandateci il brief: entro una settimana vi presentiamo un piano delle pagine, un sistema di grafici e un calendario.
 Commission a report
@@ -521,9 +521,9 @@ Waste
 We took four charts from printed reports and rebuilt them as live charts, to show what the same figures can do on screen. The first comes from the Rețele Electrice sustainability report, the other three from Afrobarometer.
 = Abbiamo preso quattro grafici da report stampati e li abbiamo trasformati in grafici interattivi, per mostrare che cosa possono fare gli stessi numeri sullo schermo. Il primo viene dal report di sostenibilità di Rețele Electrice, gli altri tre da Afrobarometer.
 Live reports · data-driven storytelling
-= Live report · data storytelling
+= Dashboard · data storytelling
 A PDF is a snapshot. We connect a report’s charts to the datasets behind them and turn them into live reports, so its figures can be filtered, refreshed and explored, by the people you report to and by the people who run the organisation.
-= Un PDF è un’istantanea. Colleghiamo i grafici di un report ai dataset da cui nascono e li trasformiamo in live report. In questo modo chi guida la vostra organizzazione e chi legge i vostri report potrà analizzare, esplorare e aggiornare i dati.
+= Un PDF è un’istantanea. Colleghiamo i grafici di un report ai dataset da cui nascono e li trasformiamo in una dashboard. In questo modo chi guida la vostra organizzazione e chi legge i vostri report potrà analizzare, esplorare e aggiornare i dati.
 Show your impact
 = Mostrate il vostro impatto
 Data-driven storytelling for funders, partners, the press and the public: shareable charts, country and programme pages, and a number behind every claim.
@@ -665,7 +665,7 @@ Every page laid out, every number checked against its source, on screen and agai
 Publish, then extend
 = Pubblicare, poi estendere
 Print-ready PDF and digital edition, social cards for launch day, and a live report when you want the data to keep working.
-= PDF pronto per la stampa ed edizione digitale, card social per il giorno del lancio e, se volete una versione digitale che resti aggiornabile, un live report.
+= PDF pronto per la stampa ed edizione digitale, card social per il giorno del lancio e, se volete una versione digitale che resti aggiornabile, una dashboard.
 Flagship reports
 = Corporate report
 Sustainability &amp; ESG reports
