@@ -250,12 +250,20 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: 600; }
   align-items: center;
   gap: 1.25rem;
   list-style: none;
+  min-height: 2.78rem; /* keeps the bar as tall as it was */
 }
+/* every item centres in a box of its own, with no line box under it,
+   so the chip's label sits level with the links' text */
+.nav-links > li { display: flex; align-items: center; }
 .nav-links a {
   text-decoration: none;
   font-weight: 500;
   font-size: 0.9375rem;
-  padding: 0.25rem 0;
+  /* the line box leaves 0.2em of air above and below the letters, so
+     the padding gives it back and the hover underline stays 0.25rem
+     under them; the top keeps 2px more to balance the underline, so
+     the text sits at the centre, level with the chip's label */
+  padding: calc(0.25rem + 2px - 0.2em) 0 calc(0.25rem - 0.2em);
   border-bottom: 2px solid transparent;
 }
 .nav-links a:hover,
@@ -319,7 +327,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: 600; }
 .nav-links a.icon-link svg { width: 1.5rem; height: 1.5rem; max-width: none; flex-shrink: 0; fill: currentColor; }
 
 @media (max-width: 599px) {
-  .nav-links { gap: 0.875rem; }
+  .nav-links { gap: 0.875rem; min-height: 2.68rem; }
   .nav-links a { font-size: 0.875rem; }
   /* hide the whole item, or its empty slot keeps a gap and squeezes the logo */
   .nav-links li:has(> a:not(.chip):not(.icon-link)) { display: none; }
@@ -337,7 +345,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: 600; }
 }
 /* Narrow tablet: tighter, as on phones, so the page links fit */
 @media (min-width: 600px) and (max-width: 699px) {
-  .nav-links { gap: 0.875rem; }
+  .nav-links { gap: 0.875rem; min-height: 2.68rem; }
   .nav-links a { font-size: 0.875rem; }
 }
 /* a page link never breaks onto two lines */
