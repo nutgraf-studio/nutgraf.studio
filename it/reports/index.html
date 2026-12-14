@@ -45,7 +45,7 @@ setTimeout(function () {
 <meta property="og:title" content="Report di dati, infografiche e dashboard — Nutgraf">
 <meta property="og:description" content="Visualizzazione dati, infografiche e report design per corporate report, report annuali ed ESG, più report PDF trasformati in dashboard interattive e storie raccontate con i dati.">
 <meta property="og:url" content="https://nutgraf.studio/it/reports/">
-<meta property="og:image" content="https://nutgraf.studio/it/reports/og-image.jpg?v=3">
+<meta property="og:image" content="https://nutgraf.studio/it/reports/og-image.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Affidateci i dati, ci pensiamo noi: il Sankey delle emissioni che Nutgraf ha progettato per il report di sostenibilità di Rețele Electrice.">
@@ -56,7 +56,7 @@ setTimeout(function () {
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Report di dati, infografiche e dashboard — Nutgraf">
 <meta name="twitter:description" content="Visualizzazione dati, infografiche e report design per corporate report, report annuali ed ESG, più report PDF trasformati in dashboard interattive e storie raccontate con i dati.">
-<meta name="twitter:image" content="https://nutgraf.studio/it/reports/og-image.jpg?v=3">
+<meta name="twitter:image" content="https://nutgraf.studio/it/reports/og-image.jpg?v=4">
 <meta name="twitter:image:alt" content="Affidateci i dati, ci pensiamo noi: il Sankey delle emissioni che Nutgraf ha progettato per il report di sostenibilità di Rețele Electrice.">
 
 <!-- Structured data, one graph: the page, the service it sells and the
@@ -819,10 +819,13 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
   background: var(--violet);
 }
 .hero h1 {
-  /* four set lines: "Bring us / the data. / Leave with / the report." */
-  font-size: clamp(2.75rem, 7vw, 6rem);
+  /* two set lines: "Affidateci i dati. / Ci pensiamo noi." */
+  font-size: min(10.8vw, 5.25rem);
   line-height: 0.98;
   letter-spacing: -0.03em;
+}
+@media (min-width: 1024px) {
+  .hero h1 { font-size: min(6vw, 5.25rem); }
 }
 .hero-line { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
 /* room for the marker underline under "report." */
@@ -2384,10 +2387,8 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
     <div class="hero-copy">
       <span class="kicker">Report design · Visualizzazione dati · Live report</span>
       <h1 id="hero-heading">
-        <span class="hero-line"><span>Affidateci</span></span>
-        <span class="hero-line"><span>i dati.</span></span>
-        <span class="hero-line"><span><em>Ci pensiamo</em></span></span>
-        <span class="hero-line"><span><em><span class="fx">noi.<svg class="fx-underline-svg" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 26 C 70 10, 160 34, 294 16"/></svg></span></em></span></span>
+        <span class="hero-line"><span>Affidateci i dati.</span></span>
+        <span class="hero-line"><span><em>Ci pensiamo <span class="fx">noi.<svg class="fx-underline-svg" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 26 C 70 10, 160 34, 294 16"/></svg></span></em></span></span>
       </h1>
       <p class="hero-sub">Sondaggi, fogli di calcolo, dati ESG: ne facciamo un corporate report che consiglio di amministrazione, investitori e stampa leggeranno con interesse. Mandateci il brief: entro una settimana vi presentiamo un piano delle pagine, un sistema di grafici e un calendario.</p>
       <div class="hero-actions">

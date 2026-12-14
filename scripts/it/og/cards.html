@@ -87,6 +87,9 @@ h1 em { font-style: italic; font-weight: 600; }
 .proof h1 > span { display: block; }
 .proof h1 em { padding-right: .06em; }
 .proof .url { position: absolute; left: 72px; top: 560px; font: 700 22px/1 var(--font-body); }
+/* two set lines (Italian): the kicker and headline sit at the middle of the card, not at the top */
+.proof.two .kicker { top: 180px; }
+.proof.two h1 { top: 231px; }
 .ruler { position: absolute; left: 0; right: 0; top: 608px; height: 28px; border-top: 1px solid rgba(10,10,10,.5); }
 .ruler svg { width: 100%; height: 100%; display: block; }
 .ruler path { stroke: rgba(10,10,10,.85); stroke-width: 1; fill: none; }
@@ -160,7 +163,7 @@ var COPY = {
           lines: ['Bring us', 'the data.', '<em>Leave with</em>', '<em>the ' + fx('report.') + '</em>'],
           url: 'nutgraf.studio/reports', num: '793,348', unit: 'tCO<sub>2</sub>e · 11 flows' },
     it: { kicker: 'Nutgraf · Report di dati',
-          lines: ['Affidateci', 'i dati.', '<em>Ci pensiamo</em>', '<em>' + fx('noi.') + '</em>'],
+          lines: ['Affidateci i dati.', '<em>Ci pensiamo ' + fx('noi.') + '</em>'],
           url: 'nutgraf.studio/it/reports', num: '793.348', unit: 'tCO<sub>2</sub>e · 11 flussi' }
   }
 };
@@ -172,7 +175,7 @@ var R = '../../../';   // site root, from scripts/it/og/
 document.documentElement.lang = lang;
 
 if (key === 'reports') {
-  card.className = 'card proof';
+  card.className = 'card proof' + (c.lines.length === 2 ? ' two' : '');
   card.style.setProperty('--u', 'var(--violet)');
   card.innerHTML =
     '<span class="kicker">' + c.kicker + '</span>' +

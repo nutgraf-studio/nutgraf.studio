@@ -31,25 +31,32 @@ type="text/markdown" hreflang="en" href="https://nutgraf.studio/reports/index.ht
 ==
 <a class="chip" href="#contact">Scriveteci<span class="chip-more"> per un report</span></a>
 
-@@ hero headline, line 1
+@@ hero headline: two lines in Italian, "Affidateci i dati. / Ci pensiamo noi.", the underline stays on "noi."
 <span class="hero-line"><span>Bring us</span></span>
+        <span class="hero-line"><span>the data.</span></span>
+        <span class="hero-line"><span><em>Leave with</em></span></span>
+        <span class="hero-line"><span><em>the <span class="fx">report.
 ==
-<span class="hero-line"><span>Affidateci</span></span>
+<span class="hero-line"><span>Affidateci i dati.</span></span>
+        <span class="hero-line"><span><em>Ci pensiamo <span class="fx">noi.
 
-@@ hero headline, line 2
-<span class="hero-line"><span>the data.</span></span>
+@@ hero headline size: two lines instead of four, "Affidateci i dati." is 7.2em wide at 62px and 7.6em at 35px, where Fraunces draws wider letters, so the size follows the space: 10.8vw on phones keeps it on one line down to 320 (263px of 272); from 1024 the copy sits beside the page stack in a 455px column, so 6vw there (445px at 1024); 84px at most, as on the Italian Home
+.hero h1 {
+  /* four set lines: "Bring us / the data. / Leave with / the report." */
+  font-size: clamp(2.75rem, 7vw, 6rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
 ==
-<span class="hero-line"><span>i dati.</span></span>
-
-@@ hero headline, line 3
-<span class="hero-line"><span><em>Leave with</em></span></span>
-==
-<span class="hero-line"><span><em>Ci pensiamo</em></span></span>
-
-@@ hero headline, line 4: the underline stays on "report."
-<span class="hero-line"><span><em>the <span class="fx">report.
-==
-<span class="hero-line"><span><em><span class="fx">noi.
+.hero h1 {
+  /* two set lines: "Affidateci i dati. / Ci pensiamo noi." */
+  font-size: min(10.8vw, 5.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+@media (min-width: 1024px) {
+  .hero h1 { font-size: min(6vw, 5.25rem); }
+}
 
 @@ contents heading
 <h2 id="toc-heading">What we <em>make.</em></h2>
@@ -401,7 +408,7 @@ names.slice(0, -1).join(', ') + ' e ' + names[names.length - 1];
 @@ share card: the Italian one (scripts/it/og/make_og.py), for og:image and twitter:image
 content="https://nutgraf.studio/reports/og-image.jpg?v=2"
 ==
-content="https://nutgraf.studio/it/reports/og-image.jpg?v=3"
+content="https://nutgraf.studio/it/reports/og-image.jpg?v=4"
 
 @@ structured data: the Italian page's image is the Italian share card
 "primaryImageOfPage": "https://nutgraf.studio/reports/og-image.jpg"
