@@ -1,22 +1,15 @@
 # Italian edition: home page markup that spans tags, scripts and URLs.
 # See scripts/build_it.py.
 
-@@ hero headline: two lines in Italian, "Diamo valore / ai vostri dati.", the underline moves to "valore"
-<h1>We make<br>your&nbsp;data<br><em class="fx">impossible<svg
+@@ hero headline: two lines in Italian, "Diamo valore / ai vostri dati." (three in English), the underline moves to "valore"; same size as the English
+<h1>We make<br>your&nbsp;data<br><em class="fx">matter<svg
 ==
 <h1>Diamo <em class="fx">valore<svg
 
-@@ hero headline size: two lines instead of four, so the type is larger (84px on desktop instead of 72); "Diamo valore" is 5.5em wide at 84px, 459px in the 486px column at 1024, and 6.3em at phone sizes, where Fraunces draws wider letters, so 12.5vw keeps it on one line at 320
-.hero h1 {
-  font-size: clamp(2.5rem, 7.5vw, 4.5rem);
-==
-.hero h1 {
-  font-size: clamp(2.5rem, 12.5vw, 5.25rem);
-
 @@ hero headline, last line
-</em><br>to ignore.</h1>
+</svg></em>.</h1>
 ==
-</em><br>ai vostri&nbsp;dati.</h1>
+</svg></em><br>ai vostri&nbsp;dati.</h1>
 
 @@ hero film: the loops live next to the English home
 v.src = 'media/intre-noi-loop-piero-' + size + '.mp4';
@@ -60,7 +53,7 @@ v.src = '/media/intre-noi-loop-piero-' + size + '.mp4';
 "url": "https://nutgraf.studio/it/exhibitions/",
 
 @@ share card: the Italian one (scripts/it/og/make_og.py), for og:image and twitter:image
-content="https://nutgraf.studio/og-image.jpg?v=2"
+content="https://nutgraf.studio/og-image.jpg?v=3"
 ==
 content="https://nutgraf.studio/it/og-image.jpg?v=2"
 

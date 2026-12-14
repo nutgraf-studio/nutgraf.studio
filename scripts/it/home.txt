@@ -7,17 +7,17 @@ Nutgraf is a data design studio. We turn your data into charts, reports and maps
 = Nutgraf è uno studio di data design. Trasformiamo i vostri dati in grafici, report e mappe che il vostro pubblico capisce, ricorda e trasforma in azione. Per aziende, ONG, istituzioni e gruppi di ricerca.
 Nutgraf — Data Design Studio
 = Nutgraf — Studio di data design
-We make your data impossible to ignore — charts, reports and maps your audience understands, remembers and acts on.
+We make your data matter — charts, reports and maps your audience understands, remembers and acts on.
 = Diamo valore ai vostri dati: grafici, report e mappe che il vostro pubblico capisce, ricorda e trasforma in azione.
-We make your data impossible to ignore: Nutgraf, over visitors reading data panels at the Între noi exhibition.
+We make your data matter: Nutgraf, over visitors reading data panels at the Între noi exhibition.
 = Diamo valore ai vostri dati: Nutgraf, sopra i visitatori che leggono i pannelli di dati della mostra Între noi.
-We make your data impossible to ignore — charts, reports and maps your audience acts on.
+We make your data matter — charts, reports and maps your audience acts on.
 = Diamo valore ai vostri dati: grafici, report e mappe che il vostro pubblico trasforma in azione.
 
 # ---- structured data
 Nutgraf is a data design studio. We turn client data into charts, graphics, reports, maps and interactive visualisations that audiences understand, remember and act on.
 = Nutgraf è uno studio di data design. Trasformiamo i dati dei clienti in grafici, infografiche, report, mappe e visualizzazioni interattive che il pubblico capisce, ricorda e trasforma in azione.
-We make your data impossible to ignore.
+We make your data matter.
 = Diamo valore ai vostri dati.
 Data design
 = Data design
