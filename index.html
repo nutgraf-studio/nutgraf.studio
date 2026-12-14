@@ -30,7 +30,7 @@
 <meta property="og:title" content="Nutgraf — Data Design Studio">
 <meta property="og:description" content="We make your data matter — charts, reports and maps your audience understands, remembers and acts on.">
 <meta property="og:url" content="https://nutgraf.studio/">
-<meta property="og:image" content="https://nutgraf.studio/og-image.jpg?v=3">
+<meta property="og:image" content="https://nutgraf.studio/og-image.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="We make your data matter: Nutgraf, over visitors reading data panels at the Între noi exhibition.">
@@ -40,7 +40,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Nutgraf — Data Design Studio">
 <meta name="twitter:description" content="We make your data matter — charts, reports and maps your audience acts on.">
-<meta name="twitter:image" content="https://nutgraf.studio/og-image.jpg?v=3">
+<meta name="twitter:image" content="https://nutgraf.studio/og-image.jpg?v=4">
 <meta name="twitter:image:alt" content="We make your data matter: Nutgraf, over visitors reading data panels at the Între noi exhibition.">
 
 <!-- Structured data: who we are, what we offer, what we've made.
@@ -754,8 +754,13 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
   gap: 2.5rem;
   align-items: center;
 }
+/* English headline on two lines, "We make / your data matter.": the
+   second line is wider than the hero's left column, so the headline
+   runs into the empty right side, and never past the screen */
 .hero h1 {
-  font-size: clamp(2.5rem, 12.5vw, 5.25rem);
+  font-size: clamp(1.875rem, 10vw, 5.25rem);
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--pad));
   color: var(--white);
   text-shadow: 0 2px 24px rgba(4, 11, 6, 0.45);
 }
@@ -2010,7 +2015,7 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
 
   <div class="wrap hero-grid">
     <div>
-      <h1>We make<br>your&nbsp;data<br><em class="fx">matter<svg class="fx-underline-svg" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 26 C 70 10, 160 34, 294 16"/></svg></em>.</h1>
+      <h1>We make<br>your&nbsp;data <em class="fx">matter<svg class="fx-underline-svg" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 26 C 70 10, 160 34, 294 16"/></svg></em>.</h1>
       <p class="hero-sub">We are a data design studio. We turn your numbers into charts, reports and maps your audience understands in seconds, remembers, and acts on.</p>
     </div>
   </div>
