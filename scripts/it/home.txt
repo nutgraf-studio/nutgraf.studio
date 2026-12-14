@@ -159,8 +159,6 @@ back to Research
 # ---- why us (FAQ; the same pairs translate the FAQPage JSON-LD)
 Why Nutgraf
 = Perché Nutgraf
-Why us
-= Perché Nutgraf
 Why bring us your data
 = Perché affidarci i vostri dati
 Questions to ask before you hire us.
