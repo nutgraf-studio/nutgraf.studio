@@ -100,10 +100,10 @@ Survey rounds, spreadsheets, ESG disclosures: we turn them into a flagship repor
 = Sondaggi, fogli di calcolo, dati ESG: ne facciamo un corporate report che consiglio di amministrazione, investitori e stampa leggeranno con interesse. Mandateci il brief: entro una settimana vi presentiamo un piano delle pagine, un sistema di grafici e un calendario.
 Commission a report
 = Commissionateci un report
-countries × powers
-= paesi × potenze
-tCO₂e · 11 flows
-= tCO₂e · 11 flussi
+Custom data visualisation
+= Visualizzazione dati su misura
+included in the report
+= inclusa nel report
 
 # ---- statement
 Data report design, our flagship service
