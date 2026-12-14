@@ -6,18 +6,6 @@
 ==
 <h1>Diamo <em class="fx">valore<svg
 
-@@ hero headline size: the English second line ("your data matter.") is 7em wide, so English runs smaller on phones (10vw) and past its column; "Diamo valore" is 5.5em, so Italian keeps 12.5vw on phones and its column (84px on desktop in both)
-/* English headline on two lines, "We make / your data matter.": the
-   second line is wider than the hero's left column, so the headline
-   runs into the empty right side, and never past the screen */
-.hero h1 {
-  font-size: clamp(1.875rem, 10vw, 5.25rem);
-  width: max-content;
-  max-width: calc(100vw - 2 * var(--pad));
-==
-.hero h1 {
-  font-size: clamp(2.5rem, 12.5vw, 5.25rem);
-
 @@ hero headline, last line
 </svg></em>.</h1>
 ==

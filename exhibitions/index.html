@@ -734,8 +734,11 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
 .hero .kicker { color: var(--mint); }
 .hero h1 {
   color: var(--white);
-  font-size: clamp(2.75rem, 7.4vw, 6.5rem);
-  line-height: 1;
+  /* hero type scale shared by Home, Reports, Exhibitions and Workshops:
+     10vw on phones, 84px from 840px, line-height 1.05
+     so the marker underline clears the line below */
+  font-size: clamp(1.875rem, 10vw, 5.25rem);
+  line-height: 1.05;
   letter-spacing: -0.025em;
 }
 .hero-line { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
@@ -772,11 +775,11 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
 .hero-sub {
   margin-top: 1.5rem;
   max-width: 34rem;
-  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  font-size: clamp(1.0625rem, 2vw, 1.25rem);
   font-weight: 500;
   color: var(--cream);
 }
-.hero-actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.875rem; }
+.hero-actions { margin-top: 2.25rem; display: flex; flex-wrap: wrap; gap: 0.875rem; }
 
 /* gallery wall label, bottom right */
 .wall-label {

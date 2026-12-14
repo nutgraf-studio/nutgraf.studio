@@ -40,22 +40,29 @@ type="text/markdown" hreflang="en" href="https://nutgraf.studio/reports/index.ht
 <span class="hero-line"><span>Affidateci i dati.</span></span>
         <span class="hero-line"><span><em>Ci pensiamo <span class="fx">noi.
 
-@@ hero headline size: two lines instead of four, "Affidateci i dati." is 7.2em wide at 62px and 7.6em at 35px, where Fraunces draws wider letters, so the size follows the space: 10.8vw on phones keeps it on one line down to 320 (263px of 272); from 1024 the copy sits beside the page stack in a 455px column, so 6vw there (445px at 1024); 84px at most, as on the Italian Home
+@@ hero headline size: the hero scale shared by every page (10vw on phones, 84px from 840px, line-height 1.05), with one Italian exception: between 1024 and 1239px the two Italian lines sit beside the page stack in a 455-540px column and "Affidateci i dati." is about 7.2em wide, so the size follows the column there (6vw: 61px at 1024, 74px at 1239); 84px fits from 1220 (546px), 1240 leaves a margin
 .hero h1 {
-  /* four set lines: "Bring us / the data. / Leave with / the report." */
-  font-size: clamp(2.75rem, 7vw, 6rem);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  /* four set lines: "Bring us / the data. / Leave with / the report."
+     Hero type scale shared by Home, Reports, Exhibitions and Workshops:
+     10vw on phones, 84px from 840px, line-height 1.05
+     so the marker underline clears the line below */
+  font-size: clamp(1.875rem, 10vw, 5.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
 }
 ==
 .hero h1 {
-  /* two set lines: "Affidateci i dati. / Ci pensiamo noi." */
-  font-size: min(10.8vw, 5.25rem);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  /* two set lines: "Affidateci i dati. / Ci pensiamo noi."
+     Hero type scale shared by Home, Reports, Exhibitions and Workshops:
+     10vw on phones, 84px from 840px, line-height 1.05
+     so the marker underline clears the line below; beside the page stack, up to
+     1239px, the size follows the column */
+  font-size: clamp(1.875rem, 10vw, 5.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
 }
-@media (min-width: 1024px) {
-  .hero h1 { font-size: min(6vw, 5.25rem); }
+@media (min-width: 1024px) and (max-width: 1239px) {
+  .hero h1 { font-size: 6vw; }
 }
 
 @@ contents heading

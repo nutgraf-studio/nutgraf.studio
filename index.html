@@ -758,7 +758,12 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
    second line is wider than the hero's left column, so the headline
    runs into the empty right side, and never past the screen */
 .hero h1 {
+  /* hero type scale shared by Home, Reports, Exhibitions and Workshops
+     (and their Italian pages): 10vw on phones, 84px from 840px, line-height 1.05
+     so the marker underline clears the line below */
   font-size: clamp(1.875rem, 10vw, 5.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
   width: max-content;
   max-width: calc(100vw - 2 * var(--pad));
   color: var(--white);
@@ -769,8 +774,9 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
   font-weight: 600;
 }
 .hero-sub {
-  margin-top: 1.25rem;
+  margin-top: 1.5rem;
   font-size: clamp(1.0625rem, 2vw, 1.25rem);
+  font-weight: 500;
   max-width: 34rem;
   color: var(--cream);
   text-shadow: 0 1px 12px rgba(4, 11, 6, 0.6);

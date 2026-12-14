@@ -823,13 +823,17 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
   background: var(--violet);
 }
 .hero h1 {
-  /* two set lines: "Affidateci i dati. / Ci pensiamo noi." */
-  font-size: min(10.8vw, 5.25rem);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  /* two set lines: "Affidateci i dati. / Ci pensiamo noi."
+     Hero type scale shared by Home, Reports, Exhibitions and Workshops:
+     10vw on phones, 84px from 840px, line-height 1.05
+     so the marker underline clears the line below; beside the page stack, up to
+     1239px, the size follows the column */
+  font-size: clamp(1.875rem, 10vw, 5.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
 }
-@media (min-width: 1024px) {
-  .hero h1 { font-size: min(6vw, 5.25rem); }
+@media (min-width: 1024px) and (max-width: 1239px) {
+  .hero h1 { font-size: 6vw; }
 }
 .hero-line { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
 /* room for the marker underline under "report." */
@@ -863,9 +867,9 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
   90%, 100% { stroke-dashoffset: 0;   opacity: 0; }
 }
 .hero-sub {
-  margin-top: 1.75rem;
-  max-width: 33rem;
-  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  margin-top: 1.5rem;
+  max-width: 34rem;
+  font-size: clamp(1.0625rem, 2vw, 1.25rem);
   font-weight: 500;
 }
 .hero-actions { margin-top: 2.25rem; display: flex; flex-wrap: wrap; gap: 0.875rem; }
