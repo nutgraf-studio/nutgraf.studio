@@ -1705,8 +1705,10 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
    Nutgraf mark, on a mint disc that hides the line behind it. The arrows
    are drawn by script to the chips' real edges. The drawing follows the
    cards in the source, so the reading order stays label, title, text,
-   then the two lists. */
-.ways-viz { order: -1; position: relative; height: 15rem; margin-bottom: 1rem; }
+   then the two lists. The inside of the perimeters is a pale mint
+   (--wv-fill) so the drawing stands out from the page; the chips, the
+   hub and the lower half of each name take the same pale mint. */
+.ways-viz { order: -1; position: relative; height: 15rem; margin-bottom: 1rem; --wv-fill: #D6F9D3; }
 @media (min-width: 800px) { .ways-viz { grid-column: 1 / -1; } }
 .ways-viz ul { list-style: none; }
 .ways-viz li {
@@ -1717,7 +1719,7 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
   padding: 0.375rem 0.75rem;
   border: 1.5px solid var(--black);
   border-radius: 999px;
-  background: var(--mint);
+  background: var(--wv-fill);
   white-space: nowrap;
 }
 .wv-out li:nth-child(1) { --x: -21%; --y: -4.75rem; }
@@ -1728,16 +1730,16 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
 .wv-in li:nth-child(2) { --x: 32%; --y: -1.6rem; }
 .wv-in li:nth-child(3) { --x: 32%; --y: 1.6rem; }
 .wv-in li:nth-child(4) { --x: 21%; --y: 4.75rem; }
-.wv-arrows { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.wv-arrows { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .wv-arrows path { fill: none; stroke: var(--black); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .wv-arrows .flow { stroke-width: 1.75; stroke-linecap: butt; stroke-dasharray: 7 5; }
 /* the two perimeters share the middle line: the public's has no right side */
-.wv-wall { position: absolute; top: 0; bottom: 0; border: 1.5px dashed var(--black); }
+.wv-wall { position: absolute; top: 0; bottom: 0; border: 1.5px dashed var(--black); background: var(--wv-fill); }
 .wv-wall.pub { left: 0; right: 50%; border-right: 0; border-radius: 1.25rem 0 0 1.25rem; }
 .wv-wall.org { left: 50%; right: 0; border-radius: 0 1.25rem 1.25rem 0; }
 .wv-tag {
   position: absolute; z-index: 2; top: 0; translate: 0 -50%;
-  padding: 0 0.5rem; background: var(--mint);
+  padding: 0 0.5rem; background: linear-gradient(var(--mint) 50%, var(--wv-fill) 50%);
   font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
   line-height: 1; white-space: nowrap;
 }
@@ -1747,7 +1749,7 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
   position: absolute; left: 50%; top: 50%; z-index: 2;
   width: 5.25rem; height: 5.25rem; margin: -2.625rem 0 0 -2.625rem;
   padding: 0.25rem;
-  background: var(--mint); border-radius: 50%;
+  background: var(--wv-fill); border-radius: 50%;
 }
 .wv-hub svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .wv-hub circle { fill: none; stroke-width: 6.5; transform-box: fill-box; transform-origin: center; }
@@ -1760,7 +1762,7 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
   .wv-wall.pub { right: 0; bottom: 50%; border-right: 1.5px dashed var(--black); border-bottom: 0; border-radius: 1.25rem 1.25rem 0 0; }
   .wv-wall.org { left: 0; top: 50%; border-radius: 0 0 1.25rem 1.25rem; }
   .wv-tag.pub { left: 1.25rem; }
-  .wv-tag.org { top: auto; bottom: 0; right: 1.25rem; translate: 0 50%; }
+  .wv-tag.org { top: auto; bottom: 0; right: 1.25rem; translate: 0 50%; background: linear-gradient(var(--wv-fill) 50%, var(--mint) 50%); }
   .wv-out li:nth-child(1) { --x: -24%; --y: -9.75rem; }
   .wv-out li:nth-child(2) { --x: 24%;  --y: -9.75rem; }
   .wv-out li:nth-child(3) { left: 0.625rem; --y: -5.25rem; translate: 0 -50%; }
