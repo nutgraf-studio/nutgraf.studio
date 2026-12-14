@@ -68,11 +68,6 @@ type="text/markdown" hreflang="en" href="https://nutgraf.studio/reports/index.ht
 ==
 <h2 id="flagship-heading">I nostri <em>report.</em></h2>
 
-@@ live Sankey heading
-<h2 id="live-heading">The Sankey, <em>off the page.</em></h2>
-==
-<h2 id="live-heading">Il Sankey, <em>fuori dalla pagina.</em></h2>
-
 @@ dashboards heading
 <h2 id="dash-heading">PDF in. <em>Live report out.</em></h2>
 ==

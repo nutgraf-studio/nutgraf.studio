@@ -288,8 +288,9 @@ setTimeout(function () {
    Sections:
    NAV / HERO (proof stack + ruler) / STATEMENT / CONTENTS (what we
    make) / FLAGSHIP REPORTS
-   (two cases + booklet) / PAGE 49 (printed vs live Sankey) /
-   DASHBOARDS (outwards vs inwards, three demos) / PROCESS / FAQ / CTA /
+   (two cases + booklet) /
+   DASHBOARDS (outwards vs inwards, four demos, the live Sankey first) /
+   PROCESS / FAQ / CTA /
    FOOTER /
    LIGHTBOX
    Contrast: black on cream and cream on black pass AA at any size;
@@ -305,10 +306,13 @@ setTimeout(function () {
   --ink-2:  #1A1A1A;
   --paper-shadow: 0 1px 0 rgba(10, 10, 10, 0.06), 0 22px 40px -18px rgba(10, 10, 10, 0.45);
 
-  /* page 49's own palette, sampled from the printed page */
-  --scope1: #00C18C;
-  --scope2: #FF4900;
-  --scope3: #00A1DF;
+  /* the live Sankey's three scopes, in Nutgraf greens on the black
+     screen: mint for Scope 2 in the middle, a mid green above it and a
+     deep green below, so neighbouring flows always differ in lightness
+     (checked for colour-blind readers; Scope 1's hairlines stay mid) */
+  --scope1: #4FC46A;
+  --scope2: #9FF29A;
+  --scope3: #1E7A45;
 
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -1530,71 +1534,26 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
 .bk-turn svg { width: 0.875rem; height: 0.875rem; stroke: currentColor; stroke-width: 2; fill: none; }
 
 /* ============================================================
-   5. PAGE 49 — the printed page beside its live rebuild
+   THE LIVE SANKEY — demo 01 of the deck in section 6: page 49 of the
+   Rețele Electrice report, drawn on the black screen from the rows of
+   #sk-data. On black the flows add up where they cross (screen), as
+   they multiplied on the white page.
    ============================================================ */
-.live {
-  background: var(--black);
-  color: var(--cream);
-  padding-block: clamp(5rem, 11vw, 8rem);
-}
-.live .kicker { color: var(--mint); }
-.live h2 { color: var(--white); font-size: clamp(2.5rem, 6vw, 5rem); max-width: 13ch; }
-.live-lead { margin-top: 1.5rem; max-width: 40rem; font-size: 1.125rem; font-weight: 500; }
-.live-grid { margin-top: clamp(3rem, 6vw, 4.5rem); display: grid; gap: 2.5rem; align-items: start; }
-@media (min-width: 1100px) { .live-grid { grid-template-columns: minmax(15rem, 0.62fr) 2fr; gap: 3rem; } }
-
-.printed { max-width: 20rem; }
-@media (min-width: 1100px) { .printed { max-width: none; position: sticky; top: 6rem; } }
-.printed-frame { position: relative; margin: 16px; }
-.printed-frame .crop { --m: rgba(237, 233, 225, 0.7); }
-.printed a { display: block; background: var(--white); cursor: zoom-in; }
-.printed img { width: 100%; height: auto; }
-.printed figcaption, .screen-bar {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-.printed figcaption { margin-top: 1.25rem; color: rgba(237, 233, 225, 0.75); }
-.printed figcaption::before { content: ""; width: 1.25rem; height: 1px; background: currentColor; }
-
-/* the screen: white card, offset mint shadow */
-.screen {
-  background: var(--white);
-  color: var(--black);
-  padding: clamp(1.25rem, 3vw, 2.25rem);
-  box-shadow: 10px 10px 0 var(--mint);
-  min-width: 0;
-}
-.screen-bar { justify-content: space-between; color: rgba(10, 10, 10, 0.7); margin-bottom: 1.5rem; }
-.screen-bar .live-dot { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--black); }
-.screen-bar .live-dot::before {
-  content: "";
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--scope1);
-  animation: blink 1.6s ease-in-out infinite;
-}
-@keyframes blink { 50% { opacity: 0.25; } }
-.sk-title { font-family: var(--font-body); font-weight: 700; font-size: 1rem; letter-spacing: 0; line-height: 1.35; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(10, 10, 10, 0.25); }
-.sk-hint { margin-top: 0.625rem; font-size: 0.8125rem; color: rgba(10, 10, 10, 0.7); }
+.sk-title { margin-top: 2rem; font-weight: 700; font-size: 0.9375rem; line-height: 1.35; color: var(--white); padding-bottom: 0.75rem; border-bottom: 1px solid rgba(237, 233, 225, 0.2); }
+.sk-hint { margin-top: 0.625rem; font-size: 0.75rem; font-weight: 500; color: rgba(237, 233, 225, 0.6); }
 
 .sk-wrap { position: relative; margin-top: 1.25rem; }
 .sk { width: 100%; height: auto; max-width: none; overflow: visible; touch-action: manipulation; }
-.sk-link { mix-blend-mode: multiply; transition: opacity 0.25s ease; cursor: pointer; }
+.sk-link { mix-blend-mode: screen; transition: opacity 0.25s ease; cursor: pointer; }
 .sk-hit { fill: transparent; cursor: pointer; }
-.sk-node rect.bar { fill: var(--black); }
+.sk-node rect.bar { fill: var(--cream); }
 .sk-node:focus { outline: none; }
 .sk-node:focus-visible .sk-hit { stroke: var(--violet); stroke-width: 2; }
-.sk text { font-family: var(--font-body); font-size: 12.5px; fill: var(--black); }
+.sk text { font-family: var(--font-body); font-size: 12.5px; fill: var(--cream); }
 .sk text .v { font-weight: 700; font-variant-numeric: tabular-nums; }
 .sk text.sm { font-size: 11px; }
 .sk-label { transition: opacity 0.25s ease; }
-.sk[data-focus] .sk-link { opacity: 0.1; }
+.sk[data-focus] .sk-link { opacity: 0.12; }
 .sk[data-focus] .sk-link.on { opacity: 1; }
 .sk[data-focus] .sk-label { opacity: 0.3; }
 .sk[data-focus] .sk-label.on { opacity: 1; }
@@ -1618,7 +1577,7 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
     width: 46%;
     margin: 0;
     pointer-events: none;
-    text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 6px #fff;
+    text-shadow: 0 0 3px var(--black), 0 0 3px var(--black), 0 0 6px var(--black);
   }
 }
 .ro-kicker { display: block; font-weight: 700; font-size: 0.9375rem; line-height: 1.3; }
@@ -1630,19 +1589,20 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
   line-height: 0.95;
   letter-spacing: -0.03em;
   font-variant-numeric: lining-nums tabular-nums;
+  color: var(--white);
 }
 .ro-unit { font-weight: 700; font-size: 0.9375rem; }
-.ro-note { display: block; margin-top: 0.25rem; font-size: 0.8125rem; color: rgba(10, 10, 10, 0.75); max-width: 28rem; }
+.ro-note { display: block; margin-top: 0.25rem; font-size: 0.8125rem; color: rgba(237, 233, 225, 0.75); max-width: 28rem; }
 
-.sk-table { margin-top: 1.5rem; border-top: 1px solid rgba(10, 10, 10, 0.25); padding-top: 1rem; }
+.sk-table { margin-top: 1.5rem; border-top: 1px solid rgba(237, 233, 225, 0.2); padding-top: 1rem; }
 .sk-table summary { cursor: pointer; font-size: 0.875rem; font-weight: 700; }
 .sk-table summary:hover { text-decoration: underline; }
 .table-scroll { overflow-x: auto; margin-top: 1rem; }
 .sk-table table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
-.sk-table caption { text-align: left; font-weight: 500; margin-bottom: 0.5rem; color: rgba(10, 10, 10, 0.75); }
-.sk-table th, .sk-table td { padding: 0.375rem 0.5rem; border-bottom: 1px solid rgba(10, 10, 10, 0.12); text-align: right; }
+.sk-table caption { text-align: left; font-weight: 500; margin-bottom: 0.5rem; color: rgba(237, 233, 225, 0.75); }
+.sk-table th, .sk-table td { padding: 0.375rem 0.5rem; border-bottom: 1px solid rgba(237, 233, 225, 0.12); text-align: right; }
 .sk-table th:first-child { text-align: left; font-weight: 400; padding-left: 1.25rem; }
-.sk-table thead th { font-weight: 700; border-bottom-color: rgba(10, 10, 10, 0.5); }
+.sk-table thead th { font-weight: 700; border-bottom-color: rgba(237, 233, 225, 0.4); }
 .sk-table tr.sk-scope th, .sk-table tr.sk-scope td, .sk-table tfoot th, .sk-table tfoot td { font-weight: 700; }
 .sk-table tr.sk-scope th:first-child, .sk-table tfoot th:first-child { padding-left: 0.5rem; }
 .sk-table tr.sk-scope th::before {
@@ -1660,10 +1620,9 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
   .sk-table th:first-child { padding-left: 0.75rem; }
   .sk-table tr.sk-scope th:first-child, .sk-table tfoot th:first-child { padding-left: 0; }
 }
-.sk-note { margin-top: 1rem; font-size: 0.75rem; color: rgba(10, 10, 10, 0.7); }
 
 /* ============================================================
-   6. DASHBOARDS — outwards and inwards, with three live demos
+   6. DASHBOARDS — outwards and inwards, with four live demos
    ============================================================ */
 .dash {
   background: var(--mint);
@@ -1774,7 +1733,7 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
 .way h3 { margin-top: 0.75rem; font-size: clamp(1.75rem, 3vw, 2.5rem); }
 .way p { margin-top: 0.625rem; max-width: 32rem; }
 
-/* the demos: three black screens on the mint, one tab each */
+/* the demos: four black screens on the mint, one tab each */
 .deck { margin-top: clamp(3.5rem, 7vw, 5rem); scroll-margin-top: 5.5rem; }
 .deck-intro { max-width: 40rem; margin-bottom: 1.5rem; font-size: 1.0625rem; }
 .deck-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
@@ -2301,7 +2260,6 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
   .js .ruler { clip-path: none; }
   .stack-inner, .sheet, .callout { transition: none; }
   .fx-underline-svg path { animation: none; stroke-dashoffset: 0; }
-  .screen-bar .live-dot::before { animation: none; }
   .js .statement .w { color: inherit; transition: none; }
   .js .strip .pg { opacity: 1; transform: none; transition: none; }
   .bk-book, .bk-leaf { transition: none; }
@@ -2454,7 +2412,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
       </li>
       <li class="reveal">
         <div>
-          <div class="toc-line"><h3>Data visualisation</h3><span class="leader" aria-hidden="true"></span><a href="#page-49">Live Sankey</a></div>
+          <div class="toc-line"><h3>Data visualisation</h3><span class="leader" aria-hidden="true"></span><a href="#demo-sankey">Live Sankey</a></div>
           <p>Every chart drawn for its finding, whether a bar chart, a dot plot, a heatmap, a Sankey diagram or a map, for print and for screen.</p>
         </div>
       </li>
@@ -2784,7 +2742,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
           <a href="img/retele-electrice-sustainability-report-2024-p49-emissions-sankey-diagram.jpg" data-group="ppc" data-caption="Gross Scope 1, 2 and 3 emissions and total GHG emissions, 2024">
             <img src="img/retele-electrice-sustainability-report-2024-p49-emissions-sankey-diagram-800.jpg" alt="A Sankey diagram in green, orange and blue tracing 793,348 tonnes of CO₂ equivalent from three emission scopes to eleven sources." width="800" height="1132" loading="lazy" decoding="async">
           </a>
-          <a class="pg-live" href="#page-49">Live below ↓</a>
+          <a class="pg-live" href="#demo-sankey">Live below ↓</a>
           <figcaption>Emissions, scope by scope</figcaption>
         </figure></li>
         <li class="pg"><figure>
@@ -2805,87 +2763,10 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 </section>
 
 <!-- ============================================================
-     5. PAGE 49 — the printed page and its live rebuild.
-     The table below is the chart's only data source: the script
-     reads its rows (data-* attributes) and draws the Sankey from
-     them. Values are from page 49; labels translated from Romanian.
-     ============================================================ -->
-<section class="live" id="page-49" aria-labelledby="live-heading">
-  <div class="wrap">
-    <div class="reveal">
-      <span class="kicker">From print to screen</span>
-      <h2 id="live-heading">The Sankey, <em>off the page.</em></h2>
-      <p class="live-lead">On paper, the Rețele Electrice report traces 793,348 tonnes of CO₂ equivalent from three scopes to eleven sources in one Sankey diagram. On screen, rebuilt from the same numbers, it answers questions. Point at any flow to follow it.</p>
-    </div>
-
-    <div class="live-grid">
-      <figure class="printed reveal">
-        <div class="printed-frame">
-          <a href="img/retele-electrice-sustainability-report-2024-p49-emissions-sankey-diagram.jpg" data-group="p49" data-caption="Printed · Sustainability Report 2024, Rețele Electrice România">
-            <img src="img/retele-electrice-sustainability-report-2024-p49-emissions-sankey-diagram-800.jpg" alt="The page as printed: Romanian text above a Sankey diagram of gross Scope 1, 2 and 3 emissions, totalling 793.348 tCO2e." width="800" height="1132" loading="lazy" decoding="async">
-          </a>
-          <span class="crop"></span>
-        </div>
-        <figcaption>Printed</figcaption>
-      </figure>
-
-      <div class="screen reveal">
-        <div class="screen-bar">
-          <span class="live-dot">Live</span>
-          <span>Rebuilt from the printed data</span>
-        </div>
-        <h3 class="sk-title" id="sk-title">Gross Scope 1, 2 and 3 emissions and total GHG emissions, 2024 (tCO₂e)</h3>
-        <p class="sk-hint" id="sk-hint">Point at, tap or tab to a scope or a source to follow its flow.</p>
-
-        <div class="sk-wrap">
-          <svg class="sk" role="group" aria-labelledby="sk-title" aria-describedby="sk-hint"></svg>
-          <div class="sk-readout" aria-live="polite">
-            <span class="ro-kicker">Total, 2024</span>
-            <span class="ro-value">793,348</span>
-            <span class="ro-unit">tCO₂e</span>
-            <span class="ro-note">Scope 2 is 61.7% of it: almost all network losses.</span>
-          </div>
-        </div>
-
-        <details class="sk-table">
-          <summary>See the data as a table</summary>
-          <div class="table-scroll">
-            <table id="sk-data">
-              <caption>Gross emissions by scope and source, tCO₂e. Rețele Electrice România, Sustainability Report 2024.</caption>
-              <thead>
-                <tr><th scope="col">Scope and source</th><th scope="col">2024</th><th scope="col">2023</th><th scope="col">Share of 2024</th></tr>
-              </thead>
-              <tbody>
-                <tr class="sk-scope" data-scope="1" data-v="7688" data-v23="6911" data-name="Scope 1" data-full="Scope 1 · direct emissions" style="--c:var(--scope1)" data-color="#00C18C"><th scope="row">Scope 1 · direct emissions</th><td>7,688</td><td>6,911</td><td>0.97%</td></tr>
-                <tr data-of="1" data-v="6255" data-short="Mobile combustion" data-tiny="Mobile combustion" data-full="Direct emissions from mobile combustion"><th scope="row">Mobile combustion</th><td>6,255</td><td>–</td><td>0.79%</td></tr>
-                <tr data-of="1" data-v="931" data-short="Fugitive gases (SF₆, HFCs)" data-tiny="Fugitive gases" data-full="Direct fugitive emissions from released greenhouse gases (SF₆, HFCs)"><th scope="row">Fugitive gases (SF₆, HFCs)</th><td>931</td><td>–</td><td>0.12%</td></tr>
-                <tr data-of="1" data-v="502" data-short="Stationary combustion" data-tiny="Stationary combustion" data-full="Direct emissions from stationary combustion"><th scope="row">Stationary combustion</th><td>502</td><td>–</td><td>0.06%</td></tr>
-                <tr class="sk-scope" data-scope="2" data-v="489554" data-v23="483403" data-name="Scope 2" data-full="Scope 2 · indirect emissions from energy" style="--c:var(--scope2)" data-color="#FF4900"><th scope="row">Scope 2 · indirect, from energy</th><td>489,554</td><td>483,403</td><td>61.7%</td></tr>
-                <tr data-of="2" data-v="478282" data-v23="473226" data-short="Network losses (CPT)" data-tiny="Network losses (CPT)" data-full="Technological own consumption (CPT): network losses, including commercial losses"><th scope="row">Network losses (CPT), incl. commercial losses</th><td>478,282</td><td>473,226</td><td>60.3%</td></tr>
-                <tr data-of="2" data-v="10670" data-short="Offices &amp; facilities" data-tiny="Offices &amp; facilities" data-full="Purchased electricity used in offices and facilities"><th scope="row">Electricity for offices and facilities</th><td>10,670</td><td>–</td><td>1.3%</td></tr>
-                <tr data-of="2" data-v="590" data-short="Other purchased energy" data-tiny="Other energy" data-full="Purchased energy other than electricity"><th scope="row">Other purchased energy</th><td>590</td><td>–</td><td>0.07%</td></tr>
-                <tr data-of="2" data-v="12" data-short="Electricity for vehicles" data-tiny="Vehicles" data-full="Purchased electricity for vehicles"><th scope="row">Electricity for vehicles</th><td>12</td><td>–</td><td>&lt;0.01%</td></tr>
-                <tr class="sk-scope" data-scope="3" data-v="296106" data-name="Scope 3" data-full="Scope 3 · other indirect emissions" style="--c:var(--scope3)" data-color="#00A1DF"><th scope="row">Scope 3 · other indirect</th><td>296,106</td><td>–</td><td>37.3%</td></tr>
-                <tr data-of="3" data-v="145654" data-short="Purchased goods &amp; services" data-tiny="Purchased goods" data-full="Purchased goods and services (Category 1)"><th scope="row">Purchased goods and services (cat. 1)</th><td>145,654</td><td>–</td><td>18.4%</td></tr>
-                <tr data-of="3" data-v="145432" data-short="Capital goods" data-tiny="Capital goods" data-full="Capital goods (Category 2)"><th scope="row">Capital goods (cat. 2)</th><td>145,432</td><td>–</td><td>18.3%</td></tr>
-                <tr data-of="3" data-v="2616" data-short="Fuel &amp; energy activities" data-tiny="Fuel &amp; energy" data-full="Fuel- and energy-related activities (Category 3)"><th scope="row">Fuel- and energy-related activities (cat. 3)</th><td>2,616</td><td>–</td><td>0.33%</td></tr>
-                <tr data-of="3" data-v="2404" data-short="Waste from operations" data-tiny="Waste" data-full="Waste generated in operations (Category 5)"><th scope="row">Waste generated in operations (cat. 5)</th><td>2,404</td><td>–</td><td>0.30%</td></tr>
-              </tbody>
-              <tfoot>
-                <tr><th scope="row">Total</th><td>793,348</td><td>–</td><td>100%</td></tr>
-              </tfoot>
-            </table>
-          </div>
-        </details>
-        <p class="sk-note">Labels translated from the Romanian original. 2023 figures where the page gives them, restated by the client with 2024 emission factors.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     6. DASHBOARDS — outwards and inwards, then three live demos in
-     a carousel, each transcribed in its script: Figure A.1 of African
+     6. DASHBOARDS — outwards and inwards, then four live demos in
+     a carousel. First the Sankey on page 49 of the Rețele Electrice
+     report, drawn from its own table; then three Afrobarometer charts,
+     each transcribed in its script: Figure A.1 of African
      insights 2024 (page 41) as a streamgraph, Figure 10 of Beyond
      borders (page 15) as a dot plot, and its Table 2 (page 28) as a
      strip plot.
@@ -2923,12 +2804,13 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
     </div>
 
     <div class="deck reveal" id="deck">
-      <p class="deck-intro">Three examples built on Afrobarometer data. We took charts from its printed reports and rebuilt them as live charts, to show what the same figures can do on screen.</p>
+      <p class="deck-intro">We took four charts from printed reports and rebuilt them as live charts, to show what the same figures can do on screen. The first comes from the Rețele Electrice sustainability report, the other three from Afrobarometer.</p>
       <div class="deck-bar">
         <div class="deck-tabs" role="tablist" aria-label="Live demos">
-          <button type="button" role="tab" id="tab-stream" aria-controls="demo-stream" aria-selected="true"><span class="no">01</span>Democracy</button>
-          <button type="button" role="tab" id="tab-dots" aria-controls="demo-dots" aria-selected="false" tabindex="-1"><span class="no">02</span>Leaving home</button>
-          <button type="button" role="tab" id="tab-powers" aria-controls="demo" aria-selected="false" tabindex="-1"><span class="no">03</span>Major powers</button>
+          <button type="button" role="tab" id="tab-sankey" aria-controls="demo-sankey" aria-selected="true"><span class="no">01</span>Emissions</button>
+          <button type="button" role="tab" id="tab-stream" aria-controls="demo-stream" aria-selected="false" tabindex="-1"><span class="no">02</span>Democracy</button>
+          <button type="button" role="tab" id="tab-dots" aria-controls="demo-dots" aria-selected="false" tabindex="-1"><span class="no">03</span>Leaving home</button>
+          <button type="button" role="tab" id="tab-powers" aria-controls="demo" aria-selected="false" tabindex="-1"><span class="no">04</span>Major powers</button>
         </div>
         <div class="strip-nav deck-nav">
           <button type="button" data-step="-1" aria-label="Previous demo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2L4 8l6 6"/></svg></button>
@@ -2936,7 +2818,65 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
         </div>
       </div>
 
-    <div class="demo sg" id="demo-stream" role="tabpanel" aria-labelledby="tab-stream">
+    <!-- demo 01: the Sankey on page 49 of the Rețele Electrice report.
+         The table is the chart's only data source: the script reads its
+         rows (data-* attributes) and draws the Sankey from them. Values
+         are from page 49; labels translated from Romanian. -->
+    <div class="demo sk-demo" id="demo-sankey" role="tabpanel" aria-labelledby="tab-sankey">
+      <div class="demo-top">
+        <div>
+          <h3>Where a power grid’s emissions come from</h3>
+          <p class="demo-def">Rețele Electrice România’s gross emissions in 2024, from three scopes to eleven sources, in tonnes of CO₂ equivalent. Page 49 of its <em>Sustainability Report 2024</em>, rebuilt as a live chart.</p>
+        </div>
+      </div>
+
+      <p class="sk-title" id="sk-title">Gross Scope 1, 2 and 3 emissions and total GHG emissions, 2024 (tCO₂e)</p>
+      <p class="sk-hint" id="sk-hint">Point at, tap or tab to a scope or a source to follow its flow.</p>
+
+      <div class="sk-wrap">
+        <svg class="sk" role="group" aria-labelledby="sk-title" aria-describedby="sk-hint"></svg>
+        <div class="sk-readout" aria-live="polite">
+          <span class="ro-kicker">Total, 2024</span>
+          <span class="ro-value">793,348</span>
+          <span class="ro-unit">tCO₂e</span>
+          <span class="ro-note">Scope 2 is 61.7% of it: almost all network losses.</span>
+        </div>
+      </div>
+
+      <details class="sk-table">
+        <summary>See the data as a table</summary>
+        <div class="table-scroll">
+          <table id="sk-data">
+            <caption>Gross emissions by scope and source, tCO₂e. Rețele Electrice România, Sustainability Report 2024.</caption>
+            <thead>
+              <tr><th scope="col">Scope and source</th><th scope="col">2024</th><th scope="col">2023</th><th scope="col">Share of 2024</th></tr>
+            </thead>
+            <tbody>
+              <tr class="sk-scope" data-scope="1" data-v="7688" data-v23="6911" data-name="Scope 1" data-full="Scope 1 · direct emissions" style="--c:var(--scope1)" data-color="#4FC46A"><th scope="row">Scope 1 · direct emissions</th><td>7,688</td><td>6,911</td><td>0.97%</td></tr>
+              <tr data-of="1" data-v="6255" data-short="Mobile combustion" data-tiny="Mobile combustion" data-full="Direct emissions from mobile combustion"><th scope="row">Mobile combustion</th><td>6,255</td><td>–</td><td>0.79%</td></tr>
+              <tr data-of="1" data-v="931" data-short="Fugitive gases (SF₆, HFCs)" data-tiny="Fugitive gases" data-full="Direct fugitive emissions from released greenhouse gases (SF₆, HFCs)"><th scope="row">Fugitive gases (SF₆, HFCs)</th><td>931</td><td>–</td><td>0.12%</td></tr>
+              <tr data-of="1" data-v="502" data-short="Stationary combustion" data-tiny="Stationary combustion" data-full="Direct emissions from stationary combustion"><th scope="row">Stationary combustion</th><td>502</td><td>–</td><td>0.06%</td></tr>
+              <tr class="sk-scope" data-scope="2" data-v="489554" data-v23="483403" data-name="Scope 2" data-full="Scope 2 · indirect emissions from energy" style="--c:var(--scope2)" data-color="#9FF29A"><th scope="row">Scope 2 · indirect, from energy</th><td>489,554</td><td>483,403</td><td>61.7%</td></tr>
+              <tr data-of="2" data-v="478282" data-v23="473226" data-short="Network losses (CPT)" data-tiny="Network losses (CPT)" data-full="Technological own consumption (CPT): network losses, including commercial losses"><th scope="row">Network losses (CPT), incl. commercial losses</th><td>478,282</td><td>473,226</td><td>60.3%</td></tr>
+              <tr data-of="2" data-v="10670" data-short="Offices &amp; facilities" data-tiny="Offices &amp; facilities" data-full="Purchased electricity used in offices and facilities"><th scope="row">Electricity for offices and facilities</th><td>10,670</td><td>–</td><td>1.3%</td></tr>
+              <tr data-of="2" data-v="590" data-short="Other purchased energy" data-tiny="Other energy" data-full="Purchased energy other than electricity"><th scope="row">Other purchased energy</th><td>590</td><td>–</td><td>0.07%</td></tr>
+              <tr data-of="2" data-v="12" data-short="Electricity for vehicles" data-tiny="Vehicles" data-full="Purchased electricity for vehicles"><th scope="row">Electricity for vehicles</th><td>12</td><td>–</td><td>&lt;0.01%</td></tr>
+              <tr class="sk-scope" data-scope="3" data-v="296106" data-name="Scope 3" data-full="Scope 3 · other indirect emissions" style="--c:var(--scope3)" data-color="#1E7A45"><th scope="row">Scope 3 · other indirect</th><td>296,106</td><td>–</td><td>37.3%</td></tr>
+              <tr data-of="3" data-v="145654" data-short="Purchased goods &amp; services" data-tiny="Purchased goods" data-full="Purchased goods and services (Category 1)"><th scope="row">Purchased goods and services (cat. 1)</th><td>145,654</td><td>–</td><td>18.4%</td></tr>
+              <tr data-of="3" data-v="145432" data-short="Capital goods" data-tiny="Capital goods" data-full="Capital goods (Category 2)"><th scope="row">Capital goods (cat. 2)</th><td>145,432</td><td>–</td><td>18.3%</td></tr>
+              <tr data-of="3" data-v="2616" data-short="Fuel &amp; energy activities" data-tiny="Fuel &amp; energy" data-full="Fuel- and energy-related activities (Category 3)"><th scope="row">Fuel- and energy-related activities (cat. 3)</th><td>2,616</td><td>–</td><td>0.33%</td></tr>
+              <tr data-of="3" data-v="2404" data-short="Waste from operations" data-tiny="Waste" data-full="Waste generated in operations (Category 5)"><th scope="row">Waste generated in operations (cat. 5)</th><td>2,404</td><td>–</td><td>0.30%</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><th scope="row">Total</th><td>793,348</td><td>–</td><td>100%</td></tr>
+            </tfoot>
+          </table>
+        </div>
+      </details>
+      <p class="demo-src">Source: Rețele Electrice România, <em>Sustainability Report 2024</em>, page 49. Labels translated from the Romanian original. 2023 figures where the page gives them, restated by the client with 2024 emission factors.</p>
+    </div>
+
+    <div class="demo sg" id="demo-stream" role="tabpanel" aria-labelledby="tab-stream" hidden>
       <div class="demo-top">
         <div>
           <h3>Thirty countries, five rounds of democracy</h3>
@@ -4061,7 +4001,8 @@ document.querySelectorAll('.overlay').forEach(function (d) {
   });
 })();
 
-/* The Sankey, live: drawn from the rows of #sk-data. Scopes on the
+/* The Sankey, live (demo 01 of the deck): drawn from the rows of
+   #sk-data, in the greens of --scope1/2/3. Scopes on the
    left (1, 2, 3, top to bottom). Wide: sources on the right in the
    printed order (Scope 3's, then 2's, then 1's), so the flows cross
    as they do on paper. Phone: the flows get under 100px of width, so
@@ -4134,6 +4075,7 @@ document.querySelectorAll('.overlay').forEach(function (d) {
 
   function draw() {
     var W = Math.round(wrap.clientWidth);
+    if (!W) return;     // the slide is hidden; drawn again when it shows
     var narrow = W < 640;
     var wide = W >= 760;
     var H = narrow ? 470 : 540;
@@ -5131,9 +5073,9 @@ document.querySelectorAll('.overlay').forEach(function (d) {
   else window.addEventListener('resize', resize);
 })();
 
-/* Demos carousel: three dashboards behind tabs. Arrows step through,
+/* Demos carousel: four dashboards behind tabs. Arrows step through,
    arrow keys move along the tabs, and a link to a slide's id
-   (#demo-stream, #demo-dots, #demo) opens it. */
+   (#demo-sankey, #demo-stream, #demo-dots, #demo) opens it. */
 (function () {
   var deck = document.getElementById('deck');
   var tabs = Array.prototype.slice.call(deck.querySelectorAll('[role="tab"]'));

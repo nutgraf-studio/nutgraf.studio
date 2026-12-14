@@ -399,21 +399,17 @@ Chapter 6: our people
 Our employees, in six KPI tiles
 = I nostri dipendenti, in sei riquadri KPI
 
-# ---- the live Sankey
-From print to screen
-= Dalla carta allo schermo
-On paper, the Rețele Electrice report traces 793,348 tonnes of CO₂ equivalent from three scopes to eleven sources in one Sankey diagram. On screen, rebuilt from the same numbers, it answers questions. Point at any flow to follow it.
-= Sulla carta, il report di Rețele Electrice segue 793.348 tonnellate di CO₂ equivalente da tre categorie di emissione (Scope 1, 2 e 3) a undici fonti in un solo diagramma di Sankey. Sullo schermo, ricostruito con gli stessi numeri, risponde alle domande. Puntate un flusso qualsiasi per seguirlo.
-Printed · Sustainability Report 2024, Rețele Electrice România
-= Stampato · Report di sostenibilità 2024, Rețele Electrice România
-The page as printed: Romanian text above a Sankey diagram of gross Scope 1, 2 and 3 emissions, totalling 793.348 tCO2e.
-= La pagina stampata: testo in rumeno sopra un diagramma di Sankey delle emissioni lorde Scope 1, 2 e 3, per un totale di 793.348 tCO2e.
-Printed
-= Stampato
-Live
-= Dal vivo
-Rebuilt from the printed data
-= Ricostruito dai dati stampati
+# ---- the live Sankey (demo 01 of the deck)
+Emissions
+= Emissioni
+Where a power grid’s emissions come from
+= Da dove vengono le emissioni di una rete elettrica
+Rețele Electrice România’s gross emissions in 2024, from three scopes to eleven sources, in tonnes of CO₂ equivalent. Page 49 of its
+= Le emissioni lorde di Rețele Electrice România nel 2024, da tre categorie (Scope 1, 2 e 3) a undici fonti, in tonnellate di CO₂ equivalente. Pagina 49 del suo
+Source: Rețele Electrice România,
+= Fonte: Rețele Electrice România,
+, page 49. Labels translated from the Romanian original. 2023 figures where the page gives them, restated by the client with 2024 emission factors.
+= , pagina 49. Etichette tradotte dall’originale rumeno. Dati 2023 dove la pagina li riporta, ricalcolati dal cliente con i fattori di emissione 2024.
 Gross Scope 1, 2 and 3 emissions and total GHG emissions, 2024 (tCO₂e)
 = Emissioni lorde Scope 1, 2 e 3 ed emissioni totali di gas serra, 2024 (tCO₂e)
 Point at, tap or tab to a scope or a source to follow its flow.
@@ -468,8 +464,6 @@ Waste generated in operations (cat. 5)
 = Rifiuti prodotti dalle attività (cat. 5)
 Total
 = Totale
-Labels translated from the Romanian original. 2023 figures where the page gives them, restated by the client with 2024 emission factors.
-= Etichette tradotte dall’originale rumeno. Dati 2023 dove la pagina li riporta, ricalcolati dal cliente con i fattori di emissione 2024.
 
 # Sankey labels drawn by the script, from the table's data attributes
 Capital goods (Category 2)
@@ -524,8 +518,8 @@ Waste
 = Rifiuti
 
 # ---- dashboards
-Three examples built on Afrobarometer data. We took charts from its printed reports and rebuilt them as live charts, to show what the same figures can do on screen.
-= Tre esempi costruiti sui dati di Afrobarometer. Abbiamo preso alcuni grafici dai suoi report stampati e li abbiamo trasformati in grafici interattivi, per mostrare che cosa possono fare gli stessi numeri sullo schermo.
+We took four charts from printed reports and rebuilt them as live charts, to show what the same figures can do on screen. The first comes from the Rețele Electrice sustainability report, the other three from Afrobarometer.
+= Abbiamo preso quattro grafici da report stampati e li abbiamo trasformati in grafici interattivi, per mostrare che cosa possono fare gli stessi numeri sullo schermo. Il primo viene dal report di sostenibilità di Rețele Electrice, gli altri tre da Afrobarometer.
 Live reports · data-driven storytelling
 = Live report · data storytelling
 A PDF is a snapshot. We connect a report’s charts to the datasets behind them and turn them into live reports, so its figures can be filtered, refreshed and explored, by the people you report to and by the people who run the organisation.
