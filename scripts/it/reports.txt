@@ -313,7 +313,7 @@ in Romanian
 In one chart
 = In un grafico
 tCO₂e, traced from 3 scopes to 11 sources
-= tCO₂e, seguite dai 3 scope alle 11 fonti
+= tCO₂e, seguite dalle 3 categorie di emissione alle 11 fonti
 Framework
 = Framework
 ESRS, the reporting standards of the EU’s CSRD
@@ -363,11 +363,11 @@ Rețele Electrice · Carbon footprint and emissions reduction
 Measuring the footprint
 = Misurare l’impronta
 A Sankey diagram in green, orange and blue tracing 793,348 tonnes of CO₂ equivalent from three emission scopes to eleven sources.
-= Un diagramma di Sankey in verde, arancione e blu che segue 793.348 tonnellate di CO₂ equivalente da tre scope di emissione a undici fonti.
+= Un diagramma di Sankey in verde, arancione e blu che segue 793.348 tonnellate di CO₂ equivalente da tre categorie di emissione (Scope 1, 2 e 3) a undici fonti.
 Rețele Electrice · Gross Scope 1, 2 and 3 emissions and total GHG emissions, 2024
 = Rețele Electrice · Emissioni lorde Scope 1, 2 e 3 ed emissioni totali di gas serra, 2024
 Emissions, scope by scope
-= Le emissioni, scope per scope
+= Le emissioni, categoria per categoria
 A chapter opener: “Oamenii noștri” (Our people) over a photo of three Rețele Electrice workers in white hard hats and work jackets in front of a substation, with a large faded 6.
 = Un’apertura di capitolo: “Oamenii noștri” (Le nostre persone) sopra la foto di tre lavoratori di Rețele Electrice con caschi bianchi e giacche da lavoro davanti a una sottostazione, con un grande 6 sbiadito.
 Rețele Electrice · Chapter 6: our people
@@ -405,7 +405,7 @@ Our employees, in six KPI tiles
 From print to screen
 = Dalla carta allo schermo
 On paper, the Rețele Electrice report traces 793,348 tonnes of CO₂ equivalent from three scopes to eleven sources in one Sankey diagram. On screen, rebuilt from the same numbers, it answers questions. Point at any flow to follow it.
-= Sulla carta, il report di Rețele Electrice segue 793.348 tonnellate di CO₂ equivalente da tre scope a undici fonti in un solo diagramma di Sankey. Sullo schermo, ricostruito con gli stessi numeri, risponde alle domande. Puntate un flusso qualsiasi per seguirlo.
+= Sulla carta, il report di Rețele Electrice segue 793.348 tonnellate di CO₂ equivalente da tre categorie di emissione (Scope 1, 2 e 3) a undici fonti in un solo diagramma di Sankey. Sullo schermo, ricostruito con gli stessi numeri, risponde alle domande. Puntate un flusso qualsiasi per seguirlo.
 Printed · Sustainability Report 2024, Rețele Electrice România
 = Stampato · Report di sostenibilità 2024, Rețele Electrice România
 The page as printed: Romanian text above a Sankey diagram of gross Scope 1, 2 and 3 emissions, totalling 793.348 tCO2e.
@@ -419,7 +419,7 @@ Rebuilt from the printed data
 Gross Scope 1, 2 and 3 emissions and total GHG emissions, 2024 (tCO₂e)
 = Emissioni lorde Scope 1, 2 e 3 ed emissioni totali di gas serra, 2024 (tCO₂e)
 Point at, tap or tab to a scope or a source to follow its flow.
-= Puntate, toccate o raggiungete con il tasto Tab uno scope o una fonte per seguirne il flusso.
+= Puntate, toccate o raggiungete con il tasto Tab una categoria o una fonte per seguirne il flusso.
 Total, 2024
 = Totale, 2024
 tCO₂e
@@ -429,9 +429,9 @@ Scope 2 is 61.7% of it: almost all network losses.
 See the data as a table
 = I dati in tabella
 Gross emissions by scope and source, tCO₂e. Rețele Electrice România, Sustainability Report 2024.
-= Emissioni lorde per scope e fonte, tCO₂e. Rețele Electrice România, Report di sostenibilità 2024.
+= Emissioni lorde per categoria e fonte, tCO₂e. Rețele Electrice România, Report di sostenibilità 2024.
 Scope and source
-= Scope e fonte
+= Categoria e fonte
 Share of 2024
 = Quota del 2024
 Scope 1
