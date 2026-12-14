@@ -175,8 +175,8 @@ No. Cleaning data is part of our job. We structure and check it, and where we ca
 = No. Pulire i dati fa parte del nostro lavoro. Li strutturiamo e li controlliamo e, dove possibile, colmiamo le lacune consultando varie fonti. Mettere i dati in un grafico è anche un modo rapido per scoprire che cosa non va: dati mancanti, doppioni, totali che non tornano. Visualizzando i dati dei nostri clienti abbiamo individuato aree di miglioramento e suggerito modi più efficaci per raccoglierli e presentarli. Prima di disegnare qualsiasi cosa, vi diciamo che cosa i dati possono mostrare e che cosa no.
 Will our data stay confidential?
 = I nostri dati resteranno riservati?
-Yes. We don't share the data you entrust to us with third parties. On request we sign a non-disclosure agreement (NDA) that commits us by contract not to disclose it.
-= Sì. Non condividiamo con terzi i dati che ci affidate. Su richiesta firmiamo un accordo di riservatezza (NDA), con cui ci impegniamo contrattualmente a non divulgarli.
+Yes. We use the data you entrust to us only for your project, and share it only with the people working on it. On request we sign a non-disclosure agreement (NDA) that commits us by contract not to disclose it.
+= Sì. Usiamo i dati che ci affidate solo per il vostro progetto e li condividiamo soltanto con chi ci lavora. Su richiesta firmiamo un accordo di riservatezza (NDA), con cui ci impegniamo contrattualmente a non divulgarli.
 Will people actually read what you make?
 = Le persone leggeranno davvero quello che fate?
 Yes, that's what we design for. Every project starts from its main message, and every chart is chosen for what it has to show. Then we test the work with the people it's for and change whatever they find unclear, whether it's a printed report, a live report, a map or an exhibition panel.
