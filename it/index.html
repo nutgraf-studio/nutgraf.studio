@@ -1605,7 +1605,7 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
 .logo-track {
   display: flex;
   width: max-content;
-  animation: marquee 36s linear infinite;
+  animation: marquee 42s linear infinite; /* 36s before Terna widened the strip: same pace */
 }
 .logo-marquee:hover .logo-track { animation-play-state: paused; }
 
@@ -1635,6 +1635,7 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
 
 /* per-logo heights, balanced by eye against each file's own aspect ratio */
 .logo-ppc    { height: 2.25rem; }
+.logo-terna  { height: 2.5rem; }
 .logo-uipath { height: 2rem; }
 .logo-iic    { height: 3rem; }
 .logo-ita    { height: 2.5rem; }
@@ -2485,10 +2486,11 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
     </div>
   </div>
 
-  <div class="logo-marquee reveal" role="img" aria-label="Loghi dei partner: PPC Group, UiPath Foundation, Istituto Italiano di Cultura, Agenzia ICE, BBC, Financial Times, Medici Senza Frontiere, Afrobarometer">
+  <div class="logo-marquee reveal" role="img" aria-label="Loghi dei partner: PPC Group, Terna, UiPath Foundation, Istituto Italiano di Cultura, Agenzia ICE, BBC, Financial Times, Medici Senza Frontiere, Afrobarometer">
     <div class="logo-track">
       <ul class="logo-strip">
         <li><img class="logo-ppc" src="/logos/ppc-group.svg" alt="PPC Group"></li>
+        <li><img class="logo-terna" src="/logos/terna.svg" alt="Terna"></li>
         <li><img class="logo-uipath" src="/logos/uipath-foundation.svg" alt="UiPath Foundation"></li>
         <li><img class="logo-iic" src="/logos/istituto-italiano-di-cultura.svg" alt="Istituto Italiano di Cultura"></li>
         <li><img class="logo-ita mono-force" src="/logos/ita.png" alt="Agenzia ICE"></li>
@@ -2499,6 +2501,7 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
       </ul>
       <ul class="logo-strip" aria-hidden="true">
         <li><img class="logo-ppc" src="/logos/ppc-group.svg" alt="" aria-hidden="true"></li>
+        <li><img class="logo-terna" src="/logos/terna.svg" alt="" aria-hidden="true"></li>
         <li><img class="logo-uipath" src="/logos/uipath-foundation.svg" alt="" aria-hidden="true"></li>
         <li><img class="logo-iic" src="/logos/istituto-italiano-di-cultura.svg" alt="" aria-hidden="true"></li>
         <li><img class="logo-ita mono-force" src="/logos/ita.png" alt="" aria-hidden="true"></li>

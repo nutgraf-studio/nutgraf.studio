@@ -221,10 +221,12 @@ Who we work with
 = Con chi lavoriamo
 Corporates, foundations, institutions and research networks that trust us with their data.
 = Aziende, fondazioni, istituzioni e reti di ricerca che ci affidano i loro dati.
-Partner logos: PPC Group, UiPath Foundation, Istituto Italiano di Cultura, Italian Trade Agency, BBC, Financial Times, Médecins Sans Frontières, Afrobarometer
-= Loghi dei partner: PPC Group, UiPath Foundation, Istituto Italiano di Cultura, Agenzia ICE, BBC, Financial Times, Medici Senza Frontiere, Afrobarometer
+Partner logos: PPC Group, Terna, UiPath Foundation, Istituto Italiano di Cultura, Italian Trade Agency, BBC, Financial Times, Médecins Sans Frontières, Afrobarometer
+= Loghi dei partner: PPC Group, Terna, UiPath Foundation, Istituto Italiano di Cultura, Agenzia ICE, BBC, Financial Times, Medici Senza Frontiere, Afrobarometer
 PPC Group
 = PPC Group
+Terna
+= Terna
 UiPath Foundation
 = UiPath Foundation
 Istituto Italiano di Cultura
