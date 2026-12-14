@@ -5,13 +5,13 @@
 Data Design Workshops — Nutgraf | Research, Design &amp; Storytelling Training
 = Workshop di data design — Nutgraf | Formazione in ricerca, design e storytelling
 Nutgraf's flagship workshops teach teams data research, data design and data storytelling, built around state-of-the-art AI used well and safely. On-site or remote.
-= I workshop di punta di Nutgraf insegnano ai team ricerca dati, data design e data storytelling, costruiti attorno all’AI più avanzata, usata bene e in sicurezza. In presenza o da remoto.
+= I workshop di Nutgraf insegnano ai team ricerca dati, data design e data storytelling, costruiti attorno all’AI più avanzata, usata bene e in sicurezza. In presenza o da remoto.
 Data Design Workshops — Nutgraf
 = Workshop di data design — Nutgraf
 Flagship workshops in data research, data design and data storytelling, built around state-of-the-art AI used well and safely.
-= Workshop di punta di ricerca dati, data design e data storytelling, costruiti attorno all’AI più avanzata, usata bene e in sicurezza.
+= Workshop di ricerca dati, data design e data storytelling, costruiti attorno all’AI più avanzata, usata bene e in sicurezza.
 Teach your team to speak data fluently: Nutgraf flagship workshops, over a visitor studying a data panel.
-= Il vostro team, fluente nella lingua dei dati: i workshop di punta di Nutgraf, sopra un visitatore che studia un pannello di dati.
+= Il vostro team, fluente nella lingua dei dati: i workshop di Nutgraf, sopra un visitatore che studia un pannello di dati.
 
 # ---- structured data (the FAQ answers match the visible ones below)
 Nutgraf data design workshops
@@ -35,9 +35,9 @@ Pricing depends on scope, group size and format. Email hello@nutgraf.studio or u
 
 # ---- hero
 Flagship workshops
-= Workshop di punta
+= Workshop di data design
 Flagship workshops in data research, data design and data storytelling, built around state-of-the-art AI, used well and used safely.
-= Workshop di punta di ricerca dati, data design e data storytelling, costruiti attorno all’AI più avanzata, usata bene e in sicurezza.
+= Workshop di ricerca dati, data design e data storytelling, costruiti attorno all’AI più avanzata, usata bene e in sicurezza.
 Book a workshop
 = Prenotate un workshop
 
@@ -107,7 +107,7 @@ Group
 Four to twenty people
 = Da quattro a venti persone
 Every workshop runs on your own data. Your team leaves with working methods, reusable templates, and at least one real piece of work already improved.
-= Ogni workshop lavora sui vostri dati. Il vostro team esce con metodi di lavoro, template riutilizzabili e almeno un lavoro vero già migliorato.
+= Ogni workshop è personalizzato con i vostri dati. Il vostro team esce con metodi di lavoro, template riutilizzabili e progetti reali con risultati immediati.
 
 # ---- FAQ (the same Italian feeds the FAQPage structured data)
 Workshops, answered.

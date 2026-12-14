@@ -56,7 +56,7 @@ A PDF is a snapshot. Nutgraf connects a report's charts to the datasets behind t
 - **Outwards: show your impact.** Data-driven storytelling for funders, partners, the press and the public: shareable charts, country and programme pages, and a number behind every claim.
 - **Inwards: decide with data.** The same datasets for boards and teams: indicators that refresh as new data arrives, filters by region, year or programme, and the view each decision needs.
 
-Three live demos on the page, each rebuilt from a printed figure:
+Three live demos on the page, built on Afrobarometer data. Each takes a chart from one of its printed reports and rebuilds it as a live chart, to show what the same figures can do on screen:
 
 1. **Democracy (a streamgraph).** Thirty countries over five Afrobarometer survey rounds, 2011/2013 to 2021/2023: the share who prefer democracy and the share satisfied with how it works. Source: *African insights 2024*, Figure A.1.
 2. **Leaving home (a dot plot).** The share who have considered emigrating "a lot", 2016/2018 against 2024/2025, in 31 countries, with a region filter and sorting. Source: *Beyond borders*, Figure 10.

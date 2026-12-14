@@ -1787,6 +1787,7 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
 
 /* the demos: three black screens on the mint, one tab each */
 .deck { margin-top: clamp(3.5rem, 7vw, 5rem); scroll-margin-top: 5.5rem; }
+.deck-intro { max-width: 40rem; margin-bottom: 1.5rem; font-size: 1.0625rem; }
 .deck-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
 .deck-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .deck-tabs button {
@@ -2935,6 +2936,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
     </div>
 
     <div class="deck reveal" id="deck">
+      <p class="deck-intro">Three examples built on Afrobarometer data. We took charts from its printed reports and rebuilt them as live charts, to show what the same figures can do on screen.</p>
       <div class="deck-bar">
         <div class="deck-tabs" role="tablist" aria-label="Live demos">
           <button type="button" role="tab" id="tab-stream" aria-controls="demo-stream" aria-selected="true"><span class="no">01</span>Democracy</button>

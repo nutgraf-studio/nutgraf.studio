@@ -1,15 +1,15 @@
 # Italian edition: home page markup that spans tags, scripts and URLs.
 # See scripts/build_it.py.
 
-@@ hero headline: same four lines, the underline stays on "impossibili"
+@@ hero headline: three lines in Italian, the underline moves to "valore"
 <h1>We make<br>your&nbsp;data<br><em class="fx">impossible<svg
 ==
-<h1>Rendiamo<br>i vostri&nbsp;dati<br><em class="fx">impossibili<svg
+<h1>Diamo<br><em class="fx">valore<svg
 
 @@ hero headline, last line
 </em><br>to ignore.</h1>
 ==
-</em><br>da ignorare.</h1>
+</em><br>ai vostri&nbsp;dati.</h1>
 
 @@ hero film: the loops live next to the English home
 v.src = 'media/intre-noi-loop-piero-' + size + '.mp4';
@@ -19,7 +19,7 @@ v.src = '/media/intre-noi-loop-piero-' + size + '.mp4';
 @@ reports card headline
 <h3>Bring us the data.<br>Leave with the report.</h3>
 ==
-<h3>Affidateci i dati.<br>Ripartite con il report.</h3>
+<h3>Affidateci i dati.<br>Ci pensiamo noi.</h3>
 
 @@ exhibitions card headline
 <h3>Data you can<br>walk through.</h3>
@@ -49,9 +49,29 @@ v.src = '/media/intre-noi-loop-piero-' + size + '.mp4';
 @@ share card: the Italian one (scripts/it/og/make_og.py), for og:image and twitter:image
 content="https://nutgraf.studio/og-image.jpg?v=2"
 ==
-content="https://nutgraf.studio/it/og-image.jpg?v=1"
+content="https://nutgraf.studio/it/og-image.jpg?v=2"
 
 @@ structured data: the FAQ lives under /it/
 "@id": "https://nutgraf.studio/#faq",
 ==
 "@id": "https://nutgraf.studio/it/#faq",
+
+@@ process: stages 1-2 renamed in Italian (Definizione, Ricerca) by markup, since the plain "Research" pair stays "Ricerca" for the Sankey disciplines
+<text x="330" y="86" text-anchor="middle">Research</text>
+==
+<text x="330" y="86" text-anchor="middle">Definizione</text>
+
+@@ process diagram, second stage
+<text x="514" y="211">Collection</text>
+==
+<text x="514" y="211">Ricerca</text>
+
+@@ process list, first stage
+<h3>Research</h3>
+==
+<h3>Definizione</h3>
+
+@@ process list, second stage
+<h3>Collection</h3>
+==
+<h3>Ricerca</h3>

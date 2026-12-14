@@ -59,7 +59,7 @@ type="text/markdown" hreflang="en" href="https://nutgraf.studio/reports/index.ht
 @@ case studies heading
 <h2 id="flagship-heading">Our <em>flagship reports.</em></h2>
 ==
-<h2 id="flagship-heading">I nostri <em>report di punta.</em></h2>
+<h2 id="flagship-heading">I nostri <em>report.</em></h2>
 
 @@ live Sankey heading
 <h2 id="live-heading">The Sankey, <em>off the page.</em></h2>
@@ -69,7 +69,7 @@ type="text/markdown" hreflang="en" href="https://nutgraf.studio/reports/index.ht
 @@ dashboards heading
 <h2 id="dash-heading">PDF in. <em>Live report out.</em></h2>
 ==
-<h2 id="dash-heading">Entra un PDF. <em>Esce un live report.</em></h2>
+<h2 id="dash-heading">Riceviamo un PDF. <em>Vi restituiamo un live report.</em></h2>
 
 @@ process heading
 <h2 id="process-heading">From raw data to <em>final proof.</em></h2>
