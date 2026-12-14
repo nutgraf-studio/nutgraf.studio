@@ -9,7 +9,7 @@
 
 <title>Nutgraf — Data Design Studio | Design, Research &amp; Visualisation</title>
 <meta name="description" content="Nutgraf is a data design studio. We turn your data into charts, reports and maps your audience understands, remembers and acts on. For corporates, NGOs, institutions and research teams.">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Nutgraf.studio">
 <link rel="canonical" href="https://nutgraf.studio/">
 <link rel="alternate" hreflang="en" href="https://nutgraf.studio/">
@@ -58,6 +58,8 @@
   "image": "https://nutgraf.studio/og-image.jpg",
   "description": "Nutgraf is a data design studio. We turn client data into charts, graphics, reports, maps and interactive visualisations that audiences understand, remember and act on.",
   "email": "hello@nutgraf.studio",
+  "slogan": "We make your data impossible to ignore.",
+  "contactPoint": { "@type": "ContactPoint", "contactType": "sales", "email": "hello@nutgraf.studio", "areaServed": "Worldwide" },
   "sameAs": [
     "https://www.instagram.com/nutgraf.studio"
   ],
@@ -106,6 +108,7 @@
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": "https://nutgraf.studio/#website",
   "url": "https://nutgraf.studio/",
   "name": "Nutgraf.studio",
   "publisher": { "@id": "https://nutgraf.studio/#organization" },
@@ -1767,6 +1770,32 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
 .btn-solid { background: var(--black); color: var(--mint); }
 .btn-solid:hover, .btn-solid:focus-visible { box-shadow: 4px 4px 0 var(--violet); }
 
+/* Email links: Chrome with no mail app set up drops a mailto: click
+   without a word, so every click also copies the address and says so
+   here (see "Email links" in the script) */
+.mail-toast {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1.5rem;
+  z-index: 200;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0.75rem 1.25rem;
+  background: var(--black);
+  color: var(--mint);
+  border: 2px solid var(--black);
+  box-shadow: 4px 4px 0 var(--violet);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  overflow-wrap: break-word;
+  opacity: 0;
+  transform: translateY(1rem);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.mail-toast.show { opacity: 1; transform: none; }
+
 @media (max-width: 599px) {
   /* The one CTA button goes wide on phones instead of shrinking to
      its own text. */
@@ -1818,7 +1847,7 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
-  .service-card, .work-card, .btn { transition: none; }
+  .service-card, .work-card, .btn, .mail-toast { transition: none; }
 }
 
 /* ---------- Headline emphasis: violet marker underline on "stories" ----------
@@ -3229,6 +3258,32 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
       }
     });
   }, { threshold: 0.1 }).observe(fig);
+})();
+
+/* Email links: Chrome with no mail app set up drops a mailto: click
+   without a word. The click still asks for the mail app, and it also
+   copies the address and says so, so the visitor always has it. */
+(function () {
+  var toast = document.createElement('div');
+  toast.className = 'mail-toast';
+  toast.setAttribute('role', 'status');
+  document.body.appendChild(toast);
+  var timer;
+  function say(text) {
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function () { toast.classList.remove('show'); }, 5000);
+  }
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var address = decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]);
+      var copied = navigator.clipboard && window.isSecureContext
+        ? navigator.clipboard.writeText(address) : Promise.reject();
+      copied.then(function () { say(address + ' copied to your clipboard'); },
+                  function () { say('Write to us at ' + address); });
+    });
+  });
 })();
 </script>
 

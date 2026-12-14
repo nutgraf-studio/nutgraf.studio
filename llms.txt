@@ -1,16 +1,59 @@
 # Nutgraf.studio
 
-> Nutgraf is a data design studio. We turn client data into charts, graphics, reports, maps and interactive visualisations that audiences understand, remember and act on. We also run flagship workshops that teach teams data research, data design and data storytelling, built around state-of-the-art AI used well and safely.
+> Nutgraf is a data design studio. We turn client data into charts, graphics, reports, maps and interactive visualisations that audiences understand, remember and act on. We also run flagship workshops that teach teams data research, data design and data storytelling, built around state-of-the-art AI used well and safely, and we design data exhibitions for cultural diplomacy.
 
-Nutgraf works with newsrooms, NGOs, cultural institutions and public-sector clients including the BBC, the Financial Times, Médecins Sans Frontières, Afrobarometer and the Istituto Italiano di Cultura. Studio and workshops are available worldwide, on-site or remote.
+Nutgraf works with corporates, foundations, institutions, research networks and newsrooms, including the BBC, the Financial Times, Médecins Sans Frontières, Afrobarometer, the Istituto Italiano di Cultura, the Italian Trade Agency, PPC Group and the UiPath Foundation. Studio, workshops and exhibitions are available worldwide, on-site or remote.
 
 ## Pages
 
-- [Studio](https://nutgraf.studio/): Services, methodology and selected work — data design, research and reports, mapping and visualisations.
-- [Workshops](https://nutgraf.studio/workshops/): Flagship half-day-to-two-day workshops in data research, data design and data storytelling for teams, built around state-of-the-art AI. Includes format, pricing approach and frequently asked questions.
+- [Studio](https://nutgraf.studio/): Services, methodology, partners and selected work: data design, research and reports, mapping and visualisations.
+- [Workshops](https://nutgraf.studio/workshops/): Flagship workshops of half a day to four days in data research, data design and data storytelling for teams, built around state-of-the-art AI. Format, modules and frequently asked questions.
 - [Exhibitions](https://nutgraf.studio/exhibitions/): Data exhibitions for cultural diplomacy, designed for embassies, cultural institutes and trade agencies. Features Între noi, an exhibition on Italy and Romania told with data, with its film and photos.
 - [Reports](https://nutgraf.studio/reports/): Data visualisation reports, infographics and interactive dashboards: report design for flagship, annual and ESG reports, and PDF reports turned into dashboards. Features Afrobarometer's Beyond borders and Rețele Electrice România's 2024 sustainability report. Markdown version: https://nutgraf.studio/reports/index.html.md
 - [Italiano](https://nutgraf.studio/it/): the whole site in Italian, at /it/, /it/workshops/, /it/exhibitions/ and /it/reports/.
+
+## Services
+
+- Data design: charts and graphics an audience understands in seconds.
+- Research and reports: findings turned into publications stakeholders read, quote and share.
+- Mapping and visualisations: maps and interactive visuals an audience explores on its own and remembers.
+
+Disciplines: data design, data journalism, data visualisation, information design, mapping, research, creative coding. Sectors: media, NGOs, institutions, academia, corporate.
+
+## How the studio works
+
+The process is a loop, not a line, and every piece of work is tested against its audience:
+
+1. Research: frame the question before touching the data.
+2. Collection: gather the evidence from field data, public records, scraped and reported sources.
+3. Cleaning: structure, check and verify until the data can carry weight.
+4. Visualisation: give the finding its clearest, most honest visual form.
+5. Interpretation: work out what the numbers support, and what they don't.
+6. Feedback: test the work with its audience; what is learned starts the next loop.
+
+## Workshops
+
+Three modules, each with state-of-the-art AI running through it, and human verification, judgement and control over the client's own data:
+
+- Data research ("Find it, question it, trust it"): finding the numbers with frontier AI, interrogating the data for bias, gaps and uncertainty, verifying every claim.
+- Data design ("Give every finding its clearest form"): choosing the right visual form, prototyping with AI, designing for the glance.
+- Data storytelling ("Make it land, make it stick"): leading with the nutgraf, drafting with AI and editing like an editor, presenting to boards, funders, journalists or the public.
+
+Format: half a day to four days, at the client's office or remote, for four to twenty people, always on the team's own data. Participants need no data or design background. Pricing depends on scope, group size and format; Nutgraf sends a tailored proposal within a week of an enquiry to hello@nutgraf.studio.
+
+## Exhibitions
+
+Data exhibitions that turn the ties between two countries (trade, investment, students and workers, language and culture) into a show the public stops for. Made for embassies, cultural institutes, trade and investment agencies, chambers of commerce, foreign ministries, festivals and universities.
+
+Process: brief (which two countries, which story, which audience), research (official statistics and archives, every number sourced), design (panels legible from three metres and rewarding at thirty centimetres), opening (print-ready files, installation support, a film and a social kit).
+
+Case study: Între noi ("between us" in Romanian), Italy and Romania told with data. Nutgraf researched the numbers, designed the panels and curated the show; a 1:06 film follows visitors through the hall.
+
+## Selected work
+
+- Afrobarometer flagship report: editorial and chart design for the 2025 African Insights flagship report on citizen engagement, in English and French.
+- PPC Group ESG report: editorial design and data visualisation for PPC Group's ESG sustainability report.
+- Între noi: a data exhibition on the trade and cultural ties between Italy and Romania.
 
 ## Data reports, data visualisation and dashboards
 

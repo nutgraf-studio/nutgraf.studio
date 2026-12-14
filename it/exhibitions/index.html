@@ -21,7 +21,7 @@ setTimeout(function () {
 
 <title>Mostre di dati per la diplomazia culturale — Nutgraf</title>
 <meta name="description" content="Nutgraf progetta mostre di dati per ambasciate, istituti di cultura e agenzie per il commercio estero, e trasforma i legami tra due paesi in un racconto che il pubblico si ferma a guardare. Scoprite Între noi: Italia e Romania, raccontate con i dati.">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Nutgraf.studio">
 <link rel="canonical" href="https://nutgraf.studio/it/exhibitions/">
 <link rel="alternate" hreflang="en" href="https://nutgraf.studio/exhibitions/">
@@ -67,8 +67,8 @@ setTimeout(function () {
   "name": "Mostre di dati per la diplomazia culturale — Nutgraf",
   "description": "Nutgraf progetta mostre di dati per ambasciate, istituti di cultura e agenzie per il commercio estero, e trasforma i legami tra due paesi in un racconto che il pubblico si ferma a guardare.",
   "inLanguage": "it-IT",
-  "isPartOf": { "@type": "WebSite", "name": "Nutgraf.studio", "url": "https://nutgraf.studio/" },
-  "about": { "@id": "https://nutgraf.studio/#organization" },
+  "isPartOf": { "@type": "WebSite", "@id": "https://nutgraf.studio/#website", "name": "Nutgraf.studio", "url": "https://nutgraf.studio/" },
+  "about": { "@type": "Organization", "@id": "https://nutgraf.studio/#organization", "name": "Nutgraf.studio", "url": "https://nutgraf.studio/" },
   "primaryImageOfPage": "https://nutgraf.studio/it/exhibitions/og-image.jpg",
   "video": {
     "@type": "VideoObject",
@@ -78,7 +78,7 @@ setTimeout(function () {
     "contentUrl": "https://nutgraf.studio/exhibitions/media/intre-noi-film-1080.mp4",
     "uploadDate": "2026-10-16",
     "duration": "PT1M6S",
-    "creator": { "@id": "https://nutgraf.studio/#organization" }
+    "creator": { "@type": "Organization", "@id": "https://nutgraf.studio/#organization", "name": "Nutgraf.studio", "url": "https://nutgraf.studio/" }
   },
   "speakable": {
     "@type": "SpeakableSpecification",
@@ -903,6 +903,32 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
 .btn-mint { background: var(--mint); border-color: var(--mint); color: var(--black); }
 .btn-mint:hover, .btn-mint:focus-visible { box-shadow: 4px 4px 0 var(--violet); }
 
+/* Email links: Chrome with no mail app set up drops a mailto: click
+   without a word, so every click also copies the address and says so
+   here (see "Email links" in the script) */
+.mail-toast {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1.5rem;
+  z-index: 200;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0.75rem 1.25rem;
+  background: var(--black);
+  color: var(--mint);
+  border: 2px solid var(--black);
+  box-shadow: 4px 4px 0 var(--violet);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  overflow-wrap: break-word;
+  opacity: 0;
+  transform: translateY(1rem);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.mail-toast.show { opacity: 1; transform: none; }
+
 /* background-video pause control (WCAG 2.2.2) */
 .hero-toggle {
   position: absolute;
@@ -1467,7 +1493,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
   .js .tile > a, .js .tile img { clip-path: none; transform: none; transition: none; }
   .js .reel video, .reel-toggle { clip-path: none; transform: none; transition: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .btn, .film-card img, .tile img, .overlay, .film-player { transition: none; }
+  .btn, .film-card img, .tile img, .overlay, .film-player, .mail-toast { transition: none; }
 }
 </style>
 </head>
@@ -2609,6 +2635,32 @@ document.querySelectorAll('.overlay').forEach(function (d) {
   d.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowLeft') show(idx - 1);
     if (e.key === 'ArrowRight') show(idx + 1);
+  });
+})();
+
+/* Email links: Chrome with no mail app set up drops a mailto: click
+   without a word. The click still asks for the mail app, and it also
+   copies the address and says so, so the visitor always has it. */
+(function () {
+  var toast = document.createElement('div');
+  toast.className = 'mail-toast';
+  toast.setAttribute('role', 'status');
+  document.body.appendChild(toast);
+  var timer;
+  function say(text) {
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function () { toast.classList.remove('show'); }, 5000);
+  }
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var address = decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]);
+      var copied = navigator.clipboard && window.isSecureContext
+        ? navigator.clipboard.writeText(address) : Promise.reject();
+      copied.then(function () { say(address + ' copiato negli appunti'); },
+                  function () { say('Scriveteci a ' + address); });
+    });
   });
 })();
 </script>

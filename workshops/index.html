@@ -9,7 +9,7 @@
 
 <title>Data Design Workshops — Nutgraf | Research, Design &amp; Storytelling Training</title>
 <meta name="description" content="Nutgraf's flagship workshops teach teams data research, data design and data storytelling, built around state-of-the-art AI used well and safely. On-site or remote.">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Nutgraf.studio">
 <link rel="canonical" href="https://nutgraf.studio/workshops/">
 <link rel="alternate" hreflang="en" href="https://nutgraf.studio/workshops/">
@@ -56,7 +56,8 @@
       "position": 1,
       "name": "Data research",
       "description": "Finding, interrogating and verifying data with state-of-the-art AI: source hunting, bias and uncertainty checks, and verification workflows.",
-      "provider": { "@id": "https://nutgraf.studio/#organization" },
+      "provider": { "@type": "Organization", "@id": "https://nutgraf.studio/#organization", "name": "Nutgraf.studio", "url": "https://nutgraf.studio/" },
+      "offers": { "@type": "Offer", "category": "Paid" },
       "hasCourseInstance": {
         "@type": "CourseInstance",
         "courseMode": ["onsite", "online"],
@@ -68,7 +69,8 @@
       "position": 2,
       "name": "Data design",
       "description": "Turning findings into charts, maps and graphics: choosing the right visual form, prototyping with AI, and designing for the glance.",
-      "provider": { "@id": "https://nutgraf.studio/#organization" },
+      "provider": { "@type": "Organization", "@id": "https://nutgraf.studio/#organization", "name": "Nutgraf.studio", "url": "https://nutgraf.studio/" },
+      "offers": { "@type": "Offer", "category": "Paid" },
       "hasCourseInstance": {
         "@type": "CourseInstance",
         "courseMode": ["onsite", "online"],
@@ -80,7 +82,8 @@
       "position": 3,
       "name": "Data storytelling",
       "description": "Structuring reports, decks and articles so the finding lands first: the nutgraf method, drafting with AI, and presenting to any room.",
-      "provider": { "@id": "https://nutgraf.studio/#organization" },
+      "provider": { "@type": "Organization", "@id": "https://nutgraf.studio/#organization", "name": "Nutgraf.studio", "url": "https://nutgraf.studio/" },
+      "offers": { "@type": "Offer", "category": "Paid" },
       "hasCourseInstance": {
         "@type": "CourseInstance",
         "courseMode": ["onsite", "online"],
@@ -103,8 +106,8 @@
   "name": "Data Design Workshops — Nutgraf",
   "description": "Nutgraf's flagship workshops teach teams data research, data design and data storytelling, built around state-of-the-art AI used well and safely. On-site or remote.",
   "inLanguage": "en-GB",
-  "isPartOf": { "@type": "WebSite", "name": "Nutgraf.studio", "url": "https://nutgraf.studio/" },
-  "about": { "@id": "https://nutgraf.studio/#organization" },
+  "isPartOf": { "@type": "WebSite", "@id": "https://nutgraf.studio/#website", "name": "Nutgraf.studio", "url": "https://nutgraf.studio/" },
+  "about": { "@type": "Organization", "@id": "https://nutgraf.studio/#organization", "name": "Nutgraf.studio", "url": "https://nutgraf.studio/" },
   "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": ["h1", ".hero-sub", ".faq-item dt", ".faq-item dd"]
@@ -812,6 +815,32 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
   box-shadow: 4px 4px 0 var(--mint);
 }
 
+/* Email links: Chrome with no mail app set up drops a mailto: click
+   without a word, so every click also copies the address and says so
+   here (see "Email links" in the script) */
+.mail-toast {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1.5rem;
+  z-index: 200;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0.75rem 1.25rem;
+  background: var(--black);
+  color: var(--mint);
+  border: 2px solid var(--black);
+  box-shadow: 4px 4px 0 var(--violet);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  overflow-wrap: break-word;
+  opacity: 0;
+  transform: translateY(1rem);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.mail-toast.show { opacity: 1; transform: none; }
+
 /* ============================================================
    3. AI STANCE — one large typographic statement
    ============================================================ */
@@ -1057,7 +1086,7 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .btn { transition: none; }
+  .btn, .mail-toast { transition: none; }
 }
 </style>
 </head>
@@ -1929,6 +1958,32 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
     });
   }, { threshold: 0.15 });
   document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+})();
+
+/* Email links: Chrome with no mail app set up drops a mailto: click
+   without a word. The click still asks for the mail app, and it also
+   copies the address and says so, so the visitor always has it. */
+(function () {
+  var toast = document.createElement('div');
+  toast.className = 'mail-toast';
+  toast.setAttribute('role', 'status');
+  document.body.appendChild(toast);
+  var timer;
+  function say(text) {
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function () { toast.classList.remove('show'); }, 5000);
+  }
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var address = decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]);
+      var copied = navigator.clipboard && window.isSecureContext
+        ? navigator.clipboard.writeText(address) : Promise.reject();
+      copied.then(function () { say(address + ' copied to your clipboard'); },
+                  function () { say('Write to us at ' + address); });
+    });
+  });
 })();
 </script>
 

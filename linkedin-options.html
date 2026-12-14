@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nutgraf — LinkedIn logo &amp; cover options</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   NUTGRAF — LinkedIn company page: logo (400×400) + cover
+   (1128×191) options. Each take is one colour system applied to
+   both. ?solo=A&part=tile|cover shows a single asset at 0,0 at
+   its true pixel size, for headless export.
+   ============================================================ */
+:root {
+  --mint:   #9FF29A;
+  --violet: #7B7BF0;
+  --black:  #0A0A0A;
+  --cream:  #EDE9E1;
+  --white:  #FFFFFF;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-body);
+  background: #F3F2EF;
+  color: var(--black);
+  line-height: 1.5;
+}
+
+/* ---------- Review page ---------- */
+.page { max-width: 72rem; margin-inline: auto; padding: 3rem 1.5rem 5rem; }
+.page > header h1 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.05;
+}
+.page > header p { max-width: 44rem; margin-top: 0.75rem; color: #3a3a3a; }
+.take { margin-top: 4rem; }
+.take-head { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
+.take-head .letter {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 2.25rem;
+  line-height: 1;
+}
+.take-head h2 { font-family: var(--font-display); font-weight: 900; font-size: 1.5rem; letter-spacing: -0.02em; }
+.take-head p { flex-basis: 100%; color: #3a3a3a; max-width: 44rem; }
+
+/* In-context mock: the cover with the logo over its bottom-left
+   corner, the way a company page shows them (approximate). */
+.stage { margin-top: 1.25rem; }
+.mock {
+  width: 1128px;
+  transform-origin: 0 0;
+  background: var(--white);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.08);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+.mock-top { position: relative; }
+.mock-logo {
+  position: absolute;
+  left: 24px;
+  bottom: -64px;
+  width: 128px;
+  height: 128px;
+  border: 4px solid var(--white);
+  background: var(--white);
+  overflow: hidden;
+}
+.mock-logo svg { display: block; width: 100%; height: 100%; }
+.mock-body { padding: 76px 24px 24px; }
+.mock-body .name { font-size: 26px; font-weight: 600; color: #1a1a1a; }
+.mock-body .tagline { font-size: 16px; color: #1a1a1a; margin-top: 2px; }
+.mock-body .meta { font-size: 14px; color: #666; margin-top: 4px; }
+.mock-body .btns { margin-top: 14px; display: flex; gap: 8px; }
+.mock-body .btns span {
+  font-size: 16px; font-weight: 600; padding: 6px 18px; border-radius: 999px;
+  border: 1px solid #555; color: #333;
+}
+.mock-body .btns span:first-child { background: #333; color: var(--white); border-color: #333; }
+
+.files { margin-top: 1.25rem; display: flex; gap: 1.5rem; align-items: flex-end; flex-wrap: wrap; }
+.files figure { display: grid; gap: 0.4rem; }
+.files figcaption { font-size: 0.8125rem; color: #555; }
+.files .feed { display: flex; gap: 1rem; align-items: flex-end; }
+.files .feed svg { display: block; border-radius: 4px; }
+
+/* ---------- Assets ---------- */
+.tile { display: block; }
+.cover {
+  position: relative;
+  width: 1128px;
+  height: 191px;
+  overflow: hidden;
+}
+.cover .eyebrow {
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  line-height: 1;
+}
+.shard { transform-box: fill-box; transform-origin: center; }
+
+/* A — Crack: the nut breaking open along its seams, on black */
+.cv-a { background: var(--black); }
+.cv-a .text { position: absolute; left: 318px; top: 36px; }
+.cv-a .eyebrow { color: var(--mint); }
+.cv-a .wm { display: block; width: 300px; margin-top: 16px; }
+.cv-a .svc { margin-top: 16px; font-size: 18px; color: var(--cream); letter-spacing: 0.01em; }
+.cv-a .svc i { font-style: normal; color: var(--violet); padding: 0 0.35em; }
+.cv-a .nut { position: absolute; left: 770px; top: 0; width: 191px; height: 191px; overflow: visible; }
+
+/* B — Wordmark band: the repeating brand asset, as on YouTube */
+.cv-b { background: var(--mint); }
+.cv-b svg { display: block; }
+
+/* C — Editorial: the headline with the violet marker, on cream */
+.cv-c { background: var(--cream); }
+.cv-c .text { position: absolute; left: 318px; top: 34px; }
+.cv-c .eyebrow { color: var(--violet); }
+.cv-c h1 {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 44px;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--black);
+}
+.cv-c h1 em { font-style: italic; font-weight: 600; position: relative; white-space: nowrap; }
+.cv-c h1 em svg {
+  position: absolute;
+  left: -0.04em;
+  bottom: -0.14em;
+  width: 106%;
+  height: 0.3em;
+  overflow: visible;
+}
+.cv-c h1 em path { fill: none; stroke: var(--violet); stroke-width: 9; stroke-linecap: round; }
+.cv-c .chart { position: absolute; left: 812px; top: 0; }
+
+/* ---------- Solo export mode ---------- */
+body.solo { background: transparent; }
+body.solo .page { display: none; }
+body.solo #solo { position: fixed; left: 0; top: 0; }
+</style>
+</head>
+<body>
+
+<div id="solo"></div>
+
+<main class="page">
+  <header>
+    <h1>LinkedIn logo &amp; cover</h1>
+    <p>Three colour systems from the brand we already have, each applied to the company logo (400×400) and the cover (1128×191). The mock shows the logo over the cover’s bottom-left corner, roughly as LinkedIn lays it out on desktop; the left quarter of each cover is kept clear for it.</p>
+    <p><strong>Chosen 2026-10-30: B, Wordmark band.</strong> Exported as linkedin-logo.png, linkedin-cover.png and linkedin-cover@2x.png in the site root; A and C stay here as a record.</p>
+  </header>
+  <div id="takes"></div>
+</main>
+
+<script>
+/* Seam directions per shard, as in the menu bar logo (index.html). */
+const V = [[.86,-.51,1],[-.79,-.61,1],[.75,.66,1],[-.35,.94,1],[-.91,.42,-1],[.84,-.54,-1],[.12,.99,-1]];
+
+const TAKES = {
+  A: {
+    name: 'Crack',
+    note: 'Black tile with the mint nut, the mark as it is today with more room around it. The cover breaks the nut open along its seams beside the wordmark and the three services.',
+    tileBg: '#0A0A0A', tileFg: '#9FF29A'
+  },
+  B: {
+    name: 'Wordmark band',
+    note: 'Mint tile with the black nut. The cover is the stacked “nutgraf” band from the YouTube banner, so both channels match.',
+    tileBg: '#9FF29A', tileFg: '#0A0A0A'
+  },
+  C: {
+    name: 'Editorial',
+    note: 'Violet tile with the black nut. The cover carries the site headline on cream, with the violet marker under “impossible” and a small bar chart.',
+    tileBg: '#7B7BF0', tileFg: '#0A0A0A'
+  }
+};
+
+let SHARDS = [], WORD = [];
+
+function nut(fill, d = 0, rot = 0) {
+  return SHARDS.map((p, i) => {
+    const [ux, uy, s] = V[i];
+    const t = d ? ` style="transform:translate(${(ux * d).toFixed(1)}px,${(uy * d).toFixed(1)}px) rotate(${s * rot}deg)"` : '';
+    return `<path class="shard" fill="${fill}" d="${p}"${t}/>`;
+  }).join('');
+}
+function word(fill) {
+  return WORD.map(p => `<path fill="${fill}" d="${p}"/>`).join('');
+}
+
+/* The nut spans about 37–276 of the 312 tile; a 385-unit view
+   leaves it at ~62% of the logo so it holds up at feed size. */
+function tile(k, size = 400) {
+  const t = TAKES[k];
+  return `<svg class="tile" width="${size}" height="${size}" viewBox="-36.5 -36.5 385 385" xmlns="http://www.w3.org/2000/svg">
+    <rect x="-36.5" y="-36.5" width="385" height="385" fill="${t.tileBg}"/>${nut(t.tileFg)}</svg>`;
+}
+
+const WM_VIEW = '382 51 818 209';
+
+function coverA() {
+  return `<div class="cover cv-a">
+    <div class="text">
+      <div class="eyebrow">Data design studio</div>
+      <svg class="wm" viewBox="${WM_VIEW}" xmlns="http://www.w3.org/2000/svg">${word('#FFFFFF')}</svg>
+      <div class="svc">Reports<i>/</i>Workshops<i>/</i>Exhibitions</div>
+    </div>
+    <svg class="nut" viewBox="-14 -14 340 340" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="156.3" cy="156.5" r="121" fill="none" stroke="#7B7BF0" stroke-width="2" stroke-dasharray="3 8" stroke-linecap="round"/>
+      ${nut('#9FF29A', 24, 6)}
+    </svg>
+  </div>`;
+}
+
+/* Rows of the wordmark as in youtube-banner.png: one solid row with
+   ghosted rows above and below, 162 units apart. */
+function coverB() {
+  const k = 0.6, pitch = 162;
+  const tx = 564 - 790.9 * k;
+  const ty = 95.5 - 158.25 * k;
+  let rows = '';
+  for (const r of [-2, -1, 1, 2]) {
+    rows += `<g transform="translate(${tx.toFixed(1)} ${(ty + r * pitch * k).toFixed(1)}) scale(${k})">${word('rgba(10,10,10,0.17)')}</g>`;
+  }
+  rows += `<g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${k})">${word('#0A0A0A')}</g>`;
+  return `<div class="cover cv-b"><svg width="1128" height="191" viewBox="0 0 1128 191" xmlns="http://www.w3.org/2000/svg">${rows}</svg></div>`;
+}
+
+function coverC() {
+  const h = [38, 54, 46, 70, 62, 88, 80, 118];
+  const bw = 20, gap = 10, base = 158;
+  let bars = '';
+  h.forEach((v, i) => {
+    const last = i === h.length - 1;
+    bars += `<rect x="${i * (bw + gap)}" y="${base - v}" width="${bw}" height="${v}" fill="${last ? '#7B7BF0' : '#0A0A0A'}"/>`;
+  });
+  const w = h.length * (bw + gap) - gap;
+  return `<div class="cover cv-c">
+    <div class="text">
+      <div class="eyebrow">Data design studio</div>
+      <h1>We make your data<br><em>impossible<svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 26 C 70 10, 160 34, 294 16"/></svg></em> to ignore.</h1>
+    </div>
+    <svg class="chart" width="${w + 20}" height="191" viewBox="-10 0 ${w + 20} 191" xmlns="http://www.w3.org/2000/svg">
+      ${bars}
+      <line x1="-10" x2="${w + 10}" y1="${base}" y2="${base}" stroke="#0A0A0A" stroke-width="2"/>
+    </svg>
+  </div>`;
+}
+
+const COVERS = { A: coverA, B: coverB, C: coverC };
+
+function renderPage() {
+  let html = '';
+  for (const k of Object.keys(TAKES)) {
+    const t = TAKES[k];
+    html += `<section class="take" id="take-${k}">
+      <div class="take-head"><span class="letter">${k}</span><h2>${t.name}</h2><p>${t.note}</p></div>
+      <div class="stage"><div class="mock">
+        <div class="mock-top">${COVERS[k]()}<div class="mock-logo">${tile(k, 120)}</div></div>
+        <div class="mock-body">
+          <div class="name">Nutgraf</div>
+          <div class="tagline">Data design studio · Reports, workshops and exhibitions</div>
+          <div class="meta">Design Services</div>
+          <div class="btns"><span>Follow</span><span>Visit website</span></div>
+        </div>
+      </div></div>
+      <div class="files">
+        <figure>${tile(k, 200)}<figcaption>Logo, 400×400 (shown at half size)</figcaption></figure>
+        <figure><div class="feed">${tile(k, 48)}${tile(k, 32)}</div><figcaption>In the feed, 48 and 32 px</figcaption></figure>
+      </div>
+    </section>`;
+  }
+  document.getElementById('takes').innerHTML = html;
+  fit();
+}
+
+function fit() {
+  document.querySelectorAll('.stage').forEach(st => {
+    const m = st.querySelector('.mock');
+    const s = Math.min(1, st.clientWidth / 1128);
+    m.style.transform = `scale(${s})`;
+    st.style.height = (m.offsetHeight * s) + 'px';
+  });
+}
+addEventListener('resize', fit);
+
+fetch('logos/nutgraf-logo-white.svg').then(r => r.text()).then(src => {
+  const doc = new DOMParser().parseFromString(src, 'image/svg+xml');
+  SHARDS = [...doc.querySelectorAll('#mWt0cS path')].map(p => p.getAttribute('d'));
+  WORD = [...doc.querySelectorAll('svg > path')].map(p => p.getAttribute('d'));
+  const q = new URLSearchParams(location.search);
+  const solo = q.get('solo');
+  if (solo && TAKES[solo]) {
+    document.body.classList.add('solo');
+    document.getElementById('solo').innerHTML = q.get('part') === 'tile' ? tile(solo, 400) : COVERS[solo]();
+  } else {
+    renderPage();
+  }
+  document.fonts.ready.then(() => { document.body.dataset.ready = '1'; fit(); });
+});
+</script>
+</body>
+</html>

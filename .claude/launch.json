@@ -4,29 +4,97 @@
     {
       "name": "static-site",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8901"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8901"
+      ],
       "port": 8901,
       "autoPort": false
     },
     {
       "name": "static-site-alt",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8902"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8902"
+      ],
       "port": 8902,
       "autoPort": false
     },
     {
       "name": "static-site-3",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8903"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8903"
+      ],
       "port": 8903,
       "autoPort": false
     },
     {
       "name": "static-site-4",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8904"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8904"
+      ],
       "port": 8904,
+      "autoPort": false
+    },
+    {
+      "name": "atlante-della-sicurezza",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8905",
+        "--directory",
+        "atlante-della-sicurezza"
+      ],
+      "port": 8905,
+      "autoPort": false
+    },
+    {
+      "name": "atlante-della-sicurezza-2",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8906",
+        "--directory",
+        "atlante-della-sicurezza"
+      ],
+      "port": 8906,
+      "autoPort": false
+    },
+    {
+      "name": "atlante-della-sicurezza-3",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8907",
+        "--directory",
+        "atlante-della-sicurezza"
+      ],
+      "port": 8907,
+      "autoPort": false
+    },
+    {
+      "name": "jacopoottaviani",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8908",
+        "--directory",
+        "/Users/jacopo/Documents/Claude/Projects/JacopoOttaviani.com"
+      ],
+      "port": 8908,
       "autoPort": false
     }
   ]
