@@ -807,9 +807,13 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
     repeating-linear-gradient(to bottom, transparent 0 23px, rgba(10, 10, 10, 0.045) 23px 24px),
     var(--cream);
 }
-.hero-grid { display: grid; gap: 3rem; align-items: center; }
+/* full width, so the text column can be a size container (see .hero h1) */
+.hero-grid { display: grid; gap: 3rem; align-items: center; width: 100%; }
+.hero-copy { container-type: inline-size; }
 @media (min-width: 1024px) {
-  .hero-grid { grid-template-columns: 1.05fr 1fr; gap: 3.5rem; }
+  /* the text column takes "Bring us the data." at 84px from about 1265px
+     (640px wide at full width); the page stack takes the rest */
+  .hero-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3rem; }
 }
 .hero .kicker {
   display: inline-flex;
@@ -823,7 +827,7 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
   background: var(--violet);
 }
 .hero h1 {
-  /* four set lines: "Bring us / the data. / Leave with / the report."
+  /* three set lines: "Bring us the data. / Leave with / the report."
      Hero type scale shared by Home, Reports, Exhibitions and Workshops:
      10vw on phones, 84px from 840px, line-height 1.05
      so the marker underline clears the line below */
@@ -831,6 +835,13 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
   line-height: 1.05;
   letter-spacing: -0.025em;
 }
+/* "Bring us the data." stays on one line: the size never exceeds what the
+   text column (100cqi) holds, about 500px beside the page stack at 1024.
+   Fraunces gets wider per em as it gets smaller, so the cap is three
+   straight lines fitted to the measured widths, 2.5% to spare: 60px at
+   1024, 84px from about 1265, 31px on a 320px phone (the scale above
+   otherwise) */
+.hero h1 { font-size: min(clamp(1.875rem, 10vw, 5.25rem), max(calc(12.055cqi - 1.39px), calc(13.769cqi - 8.41px), calc(25.862cqi - 79.03px))); }
 .hero-line { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
 /* room for the marker underline under "report." */
 .hero-line:last-child { padding-bottom: 0.4em; margin-bottom: -0.4em; }
@@ -881,7 +892,6 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
 .js .loaded .hero-line > span { transform: none; transition: transform 1s var(--ease-out); }
 .js .loaded .hero-line:nth-child(2) > span { transition-delay: 0.08s; }
 .js .loaded .hero-line:nth-child(3) > span { transition-delay: 0.16s; }
-.js .loaded .hero-line:nth-child(4) > span { transition-delay: 0.24s; }
 .js .loaded .kicker, .js .loaded .hero-sub, .js .loaded .hero-actions {
   opacity: 1; transform: none;
   transition: opacity 0.8s ease, transform 0.8s var(--ease-out);
@@ -2345,8 +2355,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
     <div class="hero-copy">
       <span class="kicker">Report design · Data visualisation · Live reports</span>
       <h1 id="hero-heading">
-        <span class="hero-line"><span>Bring us</span></span>
-        <span class="hero-line"><span>the data.</span></span>
+        <span class="hero-line"><span>Bring us the data.</span></span>
         <span class="hero-line"><span><em>Leave with</em></span></span>
         <span class="hero-line"><span><em>the <span class="fx">report.<svg class="fx-underline-svg" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 26 C 70 10, 160 34, 294 16"/></svg></span></em></span></span>
       </h1>
