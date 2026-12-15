@@ -1,14 +1,12 @@
 # Italian edition: Exhibitions page markup that spans tags, scripts and URLs.
 # See scripts/build_it.py.
 
-@@ hero headline: three lines, the underline on the last
+@@ hero headline: two lines on desktop, the underline on the last (on phones the second line wraps)
         <span class="hero-line"><span>We turn your data</span></span>
-        <span class="hero-line"><span>into a <em>real-life</em></span></span>
-        <span class="hero-line"><span><em class="fx">experience.<svg
+        <span class="hero-line"><span>into a <em>real-life</em> <em class="fx">experience.<svg
 ==
         <span class="hero-line"><span>Trasformiamo i vostri dati</span></span>
-        <span class="hero-line"><span>in <em>esperienze</em></span></span>
-        <span class="hero-line"><span><em class="fx">da vivere.<svg
+        <span class="hero-line"><span>in <em>esperienze</em> <em class="fx">da vivere.<svg
 
 @@ case study tagline: the Italian title alone, no English gloss
 <p class="case-tag"><em lang="it">Italia e Romania, raccontate con i dati.</em> Italy and Romania, told with data.</p>
