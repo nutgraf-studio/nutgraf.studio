@@ -712,21 +712,9 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
 }
 .hero > .wrap { position: relative; z-index: 1; }
 .hero-grid { display: grid; gap: 2.5rem; align-items: center; }
-/* desktop: the headline runs across both columns on two lines, the
-   icosahedron sits beside the sub-line and the button */
 @media (min-width: 1024px) {
-  /* the last row takes the icosahedron's extra height, so the button
-     stays right under the sub-line */
-  .hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: auto auto auto auto 1fr; column-gap: 3rem; row-gap: 0; align-items: start; }
-  .hero-grid > div:first-child { display: contents; }
-  .hero .kicker { grid-column: 1 / -1; justify-self: start; }
-  .hero h1 { grid-column: 1 / -1; max-width: none; }
-  .hero-sub, .hero-actions { grid-column: 1; }
-  .hero-visual { grid-column: 2; grid-row: 3 / span 3; align-self: start; margin-top: 0.5rem; }
+  .hero-grid { grid-template-columns: 1.15fr 1fr; gap: 3rem; }
 }
-/* the desktop line break: "Teach your team / to speak data fluently." */
-.br-wide { display: none; }
-@media (min-width: 1024px) { .br-wide { display: inline; } }
 .hero .kicker { color: var(--black); margin-bottom: 1.25rem; }
 .hero h1 {
   color: var(--white);
@@ -736,8 +724,7 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
   font-size: clamp(1.875rem, 10vw, 5.25rem);
   line-height: 1.05;
   letter-spacing: -0.025em;
-  /* 15ch rags the headline as "Teach your team / to speak data / fluently."
-     below 1024px; on desktop it runs on two lines (see .br-wide) */
+  /* 15ch rags the headline as "Teach your team / to speak data / fluently." */
   max-width: 15ch;
 }
 .hero h1 em {
@@ -1175,7 +1162,7 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
   <div class="wrap hero-grid">
     <div>
       <span class="kicker">Flagship workshops</span>
-      <h1>Teach your team<br class="br-wide"> to speak data <em class="fx">fluently.<svg class="fx-underline-svg" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 26 C 70 10, 160 34, 294 16"/></svg></em></h1>
+      <h1>Teach your team to speak data <em class="fx">fluently.<svg class="fx-underline-svg" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 26 C 70 10, 160 34, 294 16"/></svg></em></h1>
       <p class="hero-sub">Flagship workshops in data research, data design and data storytelling, built around state-of-the-art AI, used well and used safely.</p>
       <div class="hero-actions">
         <a class="btn decode" href="#book"><span class="lbl">Book a workshop</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg></a>

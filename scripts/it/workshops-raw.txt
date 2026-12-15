@@ -15,15 +15,15 @@
   .nav-links .chip-more { display: none; }
 }
 
-@@ hero headline: the underline moves to "fluente", three short lines as in English on phones, two on desktop ("Il vostro team, fluente / nella lingua dei dati.", the break after "fluente")
-<h1>Teach your team<br class="br-wide"> to speak data <em class="fx">fluently.<svg
+@@ hero headline: the underline moves to "fluente", three short lines as in English
+<h1>Teach your team to speak data <em class="fx">fluently.<svg
 ==
 <h1>Il vostro team, <em class="fx">fluente<svg
 
 @@ hero headline, the end
 <path d="M6 26 C 70 10, 160 34, 294 16"/></svg></em></h1>
 ==
-<path d="M6 26 C 70 10, 160 34, 294 16"/></svg></em><br class="br-wide"> nella lingua dei dati.</h1>
+<path d="M6 26 C 70 10, 160 34, 294 16"/></svg></em> nella lingua dei dati.</h1>
 
 @@ FAQ: the last answer has a link inside
 <dd>Pricing depends on scope, group size and format. Email <a href="mailto:hello@nutgraf.studio">hello@nutgraf.studio</a> or use the "Book a workshop" button to tell us where your team struggles most, and we'll send a tailored proposal within a week.</dd>

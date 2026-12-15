@@ -808,19 +808,8 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
     var(--cream);
 }
 .hero-grid { display: grid; gap: 3rem; align-items: center; }
-/* desktop: the headline runs across both columns on two lines, the
-   page stack sits beside the sub-line and the button */
 @media (min-width: 1024px) {
-  /* the last row takes the stack's extra height, so the button stays
-     right under the sub-line */
-  .hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-rows: auto auto auto auto 1fr; column-gap: 3.5rem; row-gap: 0; align-items: start; }
-  .hero-copy { display: contents; }
-  .hero .kicker { grid-column: 1 / -1; justify-self: start; }
-  .hero h1 { grid-column: 1 / -1; }
-  .hero-sub, .hero-actions { grid-column: 1; }
-  /* the stack starts about 22.5rem down: on a short screen it shrinks so
-     the "Custom data visualisation" tag stays above the fold */
-  .hero-grid > .stack { grid-column: 2; grid-row: 3 / span 3; align-self: start; max-width: min(30rem, calc((100svh - 22.5rem) * 1.3)); margin-top: 1.5rem; }
+  .hero-grid { grid-template-columns: 1.05fr 1fr; gap: 3.5rem; }
 }
 .hero .kicker {
   display: inline-flex;
@@ -834,8 +823,7 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
   background: var(--violet);
 }
 .hero h1 {
-  /* four set lines below 1024px, "Bring us / the data. / Leave with /
-     the report."; on desktop they pair up on two (see .br-wide).
+  /* four set lines: "Bring us / the data. / Leave with / the report."
      Hero type scale shared by Home, Reports, Exhibitions and Workshops:
      10vw on phones, 84px from 840px, line-height 1.05
      so the marker underline clears the line below */
@@ -845,15 +833,8 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
 }
 .hero-line { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
 /* room for the marker underline under "report." */
-.hero-line:last-child { padding-bottom: 0.4em; margin-bottom: -0.4em; padding-right: 0.2em; }
+.hero-line:last-child { padding-bottom: 0.4em; margin-bottom: -0.4em; }
 .hero-line > span { display: inline-block; }
-/* desktop: each set line keeps its own mask, and they pair up on two
-   lines, "Bring us the data. / Leave with the report." */
-.br-wide { display: none; }
-@media (min-width: 1024px) {
-  .br-wide { display: inline; }
-  .hero-line { display: inline-block; vertical-align: top; }
-}
 
 /* ---------- Headline emphasis: hand-drawn underline (home-page pattern) ---------- */
 .fx { position: relative; white-space: nowrap; }
@@ -896,13 +877,11 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
 
 /* copy rises in on load */
 .js .hero-line > span { transform: translateY(110%); }
-/* the last line's mask is taller (room for the underline), so it starts lower */
-.js .hero-line:last-child > span { transform: translateY(150%); }
 .js .hero .kicker, .js .hero-sub, .js .hero-actions { opacity: 0; transform: translateY(1rem); }
 .js .loaded .hero-line > span { transform: none; transition: transform 1s var(--ease-out); }
-.js .loaded .hero-line:nth-of-type(2) > span { transition-delay: 0.08s; }
-.js .loaded .hero-line:nth-of-type(3) > span { transition-delay: 0.16s; }
-.js .loaded .hero-line:nth-of-type(4) > span { transition-delay: 0.24s; }
+.js .loaded .hero-line:nth-child(2) > span { transition-delay: 0.08s; }
+.js .loaded .hero-line:nth-child(3) > span { transition-delay: 0.16s; }
+.js .loaded .hero-line:nth-child(4) > span { transition-delay: 0.24s; }
 .js .loaded .kicker, .js .loaded .hero-sub, .js .loaded .hero-actions {
   opacity: 1; transform: none;
   transition: opacity 0.8s ease, transform 0.8s var(--ease-out);
@@ -2287,7 +2266,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
   .js .hero-line > span, .js .hero .kicker, .js .hero-sub, .js .hero-actions,
   .js .stack:not(.dealt) .sheet, .js .stack:not(.dealt) .callout { opacity: 1; transform: translateZ(var(--z, 0)) rotate(var(--r, 0deg)); transition: none; }
-  .js .hero-line > span, .js .hero-line:last-child > span, .js .hero .kicker, .js .hero-sub, .js .hero-actions { transform: none; }
+  .js .hero-line > span, .js .hero .kicker, .js .hero-sub, .js .hero-actions { transform: none; }
   .js .ruler { clip-path: none; }
   .stack-inner, .sheet, .callout { transition: none; }
   .fx-underline-svg path { animation: none; stroke-dashoffset: 0; }
@@ -2367,7 +2346,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
       <span class="kicker">Report design · Data visualisation · Live reports</span>
       <h1 id="hero-heading">
         <span class="hero-line"><span>Bring us</span></span>
-        <span class="hero-line"><span>the data.</span></span><br class="br-wide">
+        <span class="hero-line"><span>the data.</span></span>
         <span class="hero-line"><span><em>Leave with</em></span></span>
         <span class="hero-line"><span><em>the <span class="fx">report.<svg class="fx-underline-svg" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 26 C 70 10, 160 34, 294 16"/></svg></span></em></span></span>
       </h1>

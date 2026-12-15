@@ -759,10 +759,8 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
 }
 .hero-line { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
 /* extra room so the marker underline isn't clipped by overflow: hidden */
-.hero-line:last-child { padding-bottom: 0.42em; margin-bottom: -0.42em; padding-right: 0.2em; }
+.hero-line:last-child { padding-bottom: 0.42em; margin-bottom: -0.42em; }
 .hero-line > span { display: inline-block; text-wrap: balance; }
-/* "real-life" never breaks at its hyphen */
-.hero-line em { white-space: nowrap; }
 
 /* ---------- Headline emphasis: mint marker underline (home-page pattern) ---------- */
 .fx { position: relative; white-space: nowrap; }
@@ -851,6 +849,7 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
 .js.open .hero-line > span { transform: none; transition: transform 1.1s var(--ease-out); }
 .js.open .hero-line:nth-child(1) > span { transition-delay: 0.65s; }
 .js.open .hero-line:nth-child(2) > span { transition-delay: 0.75s; }
+.js.open .hero-line:nth-child(3) > span { transition-delay: 0.85s; }
 .js.open .hero .kicker,
 .js.open .hero-sub,
 .js.open .hero-actions,
@@ -1605,7 +1604,8 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
       <span class="kicker">Mostre</span>
       <h1 id="hero-heading">
         <span class="hero-line"><span>Trasformiamo i vostri dati</span></span>
-        <span class="hero-line"><span>in <em>esperienze</em> <em class="fx">da vivere.<svg class="fx-underline-svg" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 26 C 70 10, 160 34, 294 16"/></svg></em></span></span>
+        <span class="hero-line"><span>in <em>esperienze</em></span></span>
+        <span class="hero-line"><span><em class="fx">da vivere.<svg class="fx-underline-svg" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 26 C 70 10, 160 34, 294 16"/></svg></em></span></span>
       </h1>
       <p class="hero-sub">Come abbiamo fatto con la mostra per l’Ambasciata d’Italia in Romania, progettiamo mostre di dati per ambasciate, istituti di cultura e agenzie per il commercio estero, e trasformiamo i legami tra due paesi in un racconto che il pubblico si ferma a guardare.</p>
       <div class="hero-actions">
