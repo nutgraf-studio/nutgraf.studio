@@ -609,6 +609,10 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
   min-height: max(34rem, 100svh);
   display: grid;
   align-items: end;
+  /* the copy (row 2) sits low but not on the floor: of the room left over,
+     two thirds go above it and one third below. On a short window there is
+     none left, and the copy rests on its bottom padding as before */
+  grid-template-rows: minmax(0, 2fr) auto minmax(0, 1fr);
   /* the same clearance under the nav as the workshops hero */
   padding-top: 6rem;
   overflow: hidden;
@@ -722,6 +726,7 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
 
 /* copy */
 .hero-content {
+  grid-row: 2;
   position: relative;
   z-index: 1;
   width: 100%;
