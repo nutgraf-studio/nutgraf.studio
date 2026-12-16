@@ -757,6 +757,20 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
   line-height: 1.05;
   letter-spacing: -0.025em;
 }
+/* the text column is a size container for the cap below */
+.hero-content > div:first-child { container-type: inline-size; }
+/* phones and tablets: "Trasformiamo i vostri dati" breaks after
+   "Trasformiamo" and "in esperienze da vivere." stays whole: the size never
+   exceeds what the text column (100cqi) holds, three straight lines fitted
+   to its measured width, 2.5% to spare (25px on a 320px phone, 32px at
+   390, 74px at 768) */
+.hero h1 { font-size: min(clamp(1.875rem, 10vw, 5.25rem), max(calc(9.862cqi - 1.7px), calc(11.472cqi - 9.82px), calc(25.316cqi - 108.55px))); }
+/* desktop: two lines. "Trasformiamo i vostri dati" (917px at 84px) stays
+   whole in the 944px column; a straight line fitted to its measured width,
+   2.5% to spare, keeps it whole with a scrollbar too (82px) */
+@media (min-width: 1024px) {
+  .hero h1 { font-size: min(5.25rem, calc(18.433cqi - 89.38px)); }
+}
 .hero-line { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
 /* extra room so the marker underline isn't clipped by overflow: hidden */
 .hero-line:last-child { padding-bottom: 0.42em; margin-bottom: -0.42em; }
@@ -1604,8 +1618,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
       <span class="kicker">Mostre</span>
       <h1 id="hero-heading">
         <span class="hero-line"><span>Trasformiamo i vostri dati</span></span>
-        <span class="hero-line"><span>in <em>esperienze</em></span></span>
-        <span class="hero-line"><span><em class="fx">da vivere.<svg class="fx-underline-svg" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 26 C 70 10, 160 34, 294 16"/></svg></em></span></span>
+        <span class="hero-line"><span><em>in esperienze</em> <em class="fx">da vivere.<svg class="fx-underline-svg" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 26 C 70 10, 160 34, 294 16"/></svg></em></span></span>
       </h1>
       <p class="hero-sub">Come abbiamo fatto con la mostra per l’Ambasciata d’Italia in Romania, progettiamo mostre di dati per ambasciate, istituti di cultura e agenzie per il commercio estero, e trasformiamo i legami tra due paesi in un racconto che il pubblico si ferma a guardare.</p>
       <div class="hero-actions">

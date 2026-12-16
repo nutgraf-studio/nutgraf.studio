@@ -15,6 +15,20 @@
   .nav-links .chip-more { display: none; }
 }
 
+@@ hero headline size: beside the icosahedron the text column is 496px at 1024, and "lingua dei dati." (511px at 84px) would go on a fourth line, so up to about 1076px the Italian size follows the column; English keeps the shared scale
+.hero h1 em {
+  font-style: normal;
+==
+/* desktop: beside the icosahedron the text column is 496px at 1024, and
+   "lingua dei dati." (511px at 84px) would go on a fourth line. Up to
+   about 1076px the size follows the column (100cqi): a straight line
+   fitted to the measured width of that line, 2.5% to spare, 75px at 1024 */
+@media (min-width: 1024px) {
+  .hero h1 { font-size: min(5.25rem, calc(32.52cqi - 86.44px)); }
+}
+.hero h1 em {
+  font-style: normal;
+
 @@ hero headline: the underline moves to "fluente", three short lines as in English
 <h1>Teach your team to speak data <em class="fx">fluently.<svg
 ==

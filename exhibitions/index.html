@@ -749,6 +749,13 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
   line-height: 1.05;
   letter-spacing: -0.025em;
 }
+/* the text column is a size container for the cap below */
+.hero-content > div:first-child { container-type: inline-size; }
+/* phones: "We turn your data" stays on one line, so the size never exceeds
+   what the text column (100cqi) holds: a straight line fitted to its
+   measured width, 2.5% to spare (30.5px on a 320px phone, 38.7px at 390);
+   from about 420px the scale above applies */
+.hero h1 { font-size: min(clamp(1.875rem, 10vw, 5.25rem), calc(11.758cqi - 1.48px)); }
 .hero-line { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
 /* extra room so the marker underline isn't clipped by overflow: hidden */
 .hero-line:last-child { padding-bottom: 0.42em; margin-bottom: -0.42em; }

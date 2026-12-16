@@ -723,7 +723,10 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
   padding-bottom: 4rem;
 }
 .hero > .wrap { position: relative; z-index: 1; }
-.hero-grid { display: grid; gap: 2.5rem; align-items: center; }
+/* full width, so the text column can be a size container (the Italian
+   headline's desktop size follows it) */
+.hero-grid { display: grid; gap: 2.5rem; align-items: center; width: 100%; }
+.hero-grid > div:first-child { container-type: inline-size; }
 @media (min-width: 1024px) {
   .hero-grid { grid-template-columns: 1.15fr 1fr; gap: 3rem; }
 }
@@ -738,6 +741,13 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
   letter-spacing: -0.025em;
   /* 15ch rags the headline as "Teach your team / to speak data / fluently." */
   max-width: 15ch;
+}
+/* desktop: beside the icosahedron the text column is 496px at 1024, and
+   "lingua dei dati." (511px at 84px) would go on a fourth line. Up to
+   about 1076px the size follows the column (100cqi): a straight line
+   fitted to the measured width of that line, 2.5% to spare, 75px at 1024 */
+@media (min-width: 1024px) {
+  .hero h1 { font-size: min(5.25rem, calc(32.52cqi - 86.44px)); }
 }
 .hero h1 em {
   font-style: normal;

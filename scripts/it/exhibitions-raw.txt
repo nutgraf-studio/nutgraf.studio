@@ -1,14 +1,33 @@
 # Italian edition: Exhibitions page markup that spans tags, scripts and URLs.
 # See scripts/build_it.py.
 
-@@ hero headline: three lines, the underline on the last
+@@ hero headline: two lines in Italian, "Trasformiamo i vostri dati / in esperienze da vivere.", the break before "in", which is set like the rest of its line (not bold); the underline on "da vivere."
         <span class="hero-line"><span>We turn your data</span></span>
         <span class="hero-line"><span>into a <em>real-life</em></span></span>
         <span class="hero-line"><span><em class="fx">experience.<svg
 ==
         <span class="hero-line"><span>Trasformiamo i vostri dati</span></span>
-        <span class="hero-line"><span>in <em>esperienze</em></span></span>
-        <span class="hero-line"><span><em class="fx">da vivere.<svg
+        <span class="hero-line"><span><em>in esperienze</em> <em class="fx">da vivere.<svg
+
+@@ hero headline size: on desktop the two lines stay two, "Trasformiamo i vostri dati" (917px at 84px) whole in the 944px column; below 1024px the first line breaks after "Trasformiamo" and "in esperienze da vivere." stays whole, so the size follows the text column there (32px at 390, 74px at 768)
+/* phones: "We turn your data" stays on one line, so the size never exceeds
+   what the text column (100cqi) holds: a straight line fitted to its
+   measured width, 2.5% to spare (30.5px on a 320px phone, 38.7px at 390);
+   from about 420px the scale above applies */
+.hero h1 { font-size: min(clamp(1.875rem, 10vw, 5.25rem), calc(11.758cqi - 1.48px)); }
+==
+/* phones and tablets: "Trasformiamo i vostri dati" breaks after
+   "Trasformiamo" and "in esperienze da vivere." stays whole: the size never
+   exceeds what the text column (100cqi) holds, three straight lines fitted
+   to its measured width, 2.5% to spare (25px on a 320px phone, 32px at
+   390, 74px at 768) */
+.hero h1 { font-size: min(clamp(1.875rem, 10vw, 5.25rem), max(calc(9.862cqi - 1.7px), calc(11.472cqi - 9.82px), calc(25.316cqi - 108.55px))); }
+/* desktop: two lines. "Trasformiamo i vostri dati" (917px at 84px) stays
+   whole in the 944px column; a straight line fitted to its measured width,
+   2.5% to spare, keeps it whole with a scrollbar too (82px) */
+@media (min-width: 1024px) {
+  .hero h1 { font-size: min(5.25rem, calc(18.433cqi - 89.38px)); }
+}
 
 @@ case study tagline: the Italian title alone, no English gloss
 <p class="case-tag"><em lang="it">Italia e Romania, raccontate con i dati.</em> Italy and Romania, told with data.</p>
