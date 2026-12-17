@@ -11,10 +11,10 @@
 ==
 </svg></em><br>ai vostri&nbsp;dati.</h1>
 
-@@ hero film: the loops live next to the English home
-v.src = 'media/intre-noi-loop-piero-' + size + '.mp4';
+@@ hero film: the loops live next to the English home (three file names in the script)
+'media/intre-noi-loop-piero-
 ==
-v.src = '/media/intre-noi-loop-piero-' + size + '.mp4';
+'/media/intre-noi-loop-piero-
 
 @@ reports card headline
 <h3>Bring us the data.<br>Leave with the report.</h3>

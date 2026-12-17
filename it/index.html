@@ -2001,9 +2001,11 @@ html.menu-open .menu-drawer { transform: none; visibility: visible; }
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       var v = document.getElementById('hero-video');
       function mq(q) { return window.matchMedia(q).matches; }
-      var size = mq('(orientation: portrait) and (max-width: 900px)') ? 'portrait'
-               : mq('(max-width: 900px)') ? '720' : '1080';
-      v.src = '/media/intre-noi-loop-piero-' + size + '.mp4';
+      // Whole file names only: Google reads paths out of scripts, and a
+      // name glued together from pieces showed up as a 404 for the stub.
+      v.src = mq('(orientation: portrait) and (max-width: 900px)') ? '/media/intre-noi-loop-piero-portrait.mp4'
+            : mq('(max-width: 900px)') ? '/media/intre-noi-loop-piero-720.mp4'
+            : '/media/intre-noi-loop-piero-1080.mp4';
       var inView = true;
       function play() {
         if (!inView) return;
